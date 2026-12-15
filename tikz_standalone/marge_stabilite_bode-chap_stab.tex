@@ -1,5 +1,6 @@
 \documentclass[tikz,border=3pt]{standalone}
 \input{preamble/tikz}
+\usepackage{amsmath}
 \usepackage{siunitx}
 \usepackage{siunitxfmv}
 \begin{document}
@@ -64,12 +65,12 @@
     \def\ddd{9.1}
     \addplot [col3, mark = *]  coordinates {(\ttt,{-2.5*atan2(\ttt,1)})} {};
     \draw[col3,dashed] (1e-2,{-2.5*atan2(\ttt,1)}) 
-        node[left] {$\phi(\omega_{c0})$} -- (\ttt,{-2.5*atan2(\ttt,1)}) ;
+        node[left] {$\phi(\omega_{0\text{dB}})$} -- (\ttt,{-2.5*atan2(\ttt,1)}) ;
     \draw[black,dashed] (1e-2,-180) node[left] {-180$\degreeSI$} -- (1e2,-180) ;
     \draw[dblarw={col1}{2pt}{2pt}] (axis cs:\ttt,-180) --
     node[midway,left] {$M_\phi$} (axis cs:\ttt,{-2.5*atan2(\ttt,1)});
     \end{axis}
-    \draw[col3,dashed] ($(pt1)+(-1,0)$)node[above]{$\omega_{c0}$}--+(0,-6.5cm);
+    \draw[col3,dashed] ($(pt1)+(-1,0)$)node[above]{$\omega_{0\text{dB}}$}--+(0,-6.5cm);
 \end{tikzpicture}
 
 \end{document}

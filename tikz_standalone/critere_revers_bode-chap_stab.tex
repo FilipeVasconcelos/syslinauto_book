@@ -1,6 +1,7 @@
 \documentclass[tikz,border=3pt]{standalone}
 
 \input{preamble/tikz}
+\usepackage{amsmath}
 \usepackage{siunitx}
 \usepackage{siunitxfmv}
 
@@ -75,15 +76,15 @@
     \addplot [col1, mark = *]  coordinates {(3,{-2.5*atan2(3,1)})} {};
     \addplot [col4, mark = *]  coordinates {(\ddd,{-2.5*atan2(\ddd,1)})} {};
     \draw[col3,dashed] (1e-2,{-2.5*atan2(\ttt,1)}) 
-    node[left] {$\phi(\omega_{c0})$} -- (\ttt,{-2.5*atan2(\ttt,1)}) ;
+    node[left] {$\phi(\omega_{0\text{dB}})$} -- (\ttt,{-2.5*atan2(\ttt,1)}) ;
     \draw[col4,dashed]  (1e-2,{-2.5*atan2(\ddd,1)}) 
-    node[left] {$\phi(\omega_{c0})$} -- (\ddd,{-2.5*atan2(\ddd,1)}) ;
+    node[left] {$\phi(\omega_{0\text{dB}})$} -- (\ddd,{-2.5*atan2(\ddd,1)}) ;
     \draw[black,dashed] (1e-2,-180) node[left] {-180$\degreeSI$} -- (1e2,-180) ;
     \end{axis}
-    \draw[col3,dashed] ($(pt1)+(-1,0)$) node[above]{$\omega_{c0}$}--+(0,-7.5cm);
+    \draw[col3,dashed] ($(pt1)+(-1,0)$) node[above]{$\omega_{0\text{dB}}$}--+(0,-7.5cm);
     \draw[col1,dashed] ($(pt1)+(0,0)$)  node[above,text width=1cm,align=center] 
-    {$\omega_{c0}$} -- + (0,-7.5cm) ;
-    \draw[col4,dashed] ($(pt1)+(0.9,0)$)node[above]{$\omega_{c0}$}--+(0,-7.5cm);
+    {$\omega_{0\text{dB}}$} -- + (0,-7.5cm) ;
+    \draw[col4,dashed] ($(pt1)+(0.9,0)$)node[above]{$\omega_{0\text{dB}}$}--+(0,-7.5cm);
 \end{tikzpicture}
 
 \end{document}

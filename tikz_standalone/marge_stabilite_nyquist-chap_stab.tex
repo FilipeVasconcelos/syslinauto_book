@@ -1,5 +1,6 @@
 \documentclass[tikz,border=3pt]{standalone}
 \input{preamble/tikz}
+\usepackage{amsmath}
 \input{preamble/fmv}
 \begin{document}
 \begin{tikzpicture}
@@ -57,7 +58,7 @@
     \coordinate (p2) at (axis cs: -1.0,0.0);
     \coordinate (p3) at (axis cs: -0.47,0);
     \addplot[col3, mark = *] coordinates {(-0.47,0)} {};
-    \node [above left,xshift=-1.2ex]  at (p1) {$H_{BO}(j\omega_{c0})$};
+    \node [above left,xshift=-1.2ex]  at (p1) {$H_{BO}(j\omega_{0\text{dB}})$};
     \draw[col1,thick] (axis cs: \cth,\sth) -- (o); 
     \pic[draw,col1,
          dblarw={col1}{2pt}{2pt},

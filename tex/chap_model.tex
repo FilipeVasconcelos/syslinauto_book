@@ -64,7 +64,7 @@ de leurs réponses temporelles.
 \subsection{Définition d'un système du premier ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du premier ordre!définition}
+\index{Systeme du premier ordre@Système du premier ordre!definition@définition}
 Un système du premier ordre est un système régi par une équation
 différentielle linéaire à coefficients constants du premier ordre 
 (c.-à-d. $n=1$ pour l'\cref{eq-difflci}), de la forme générale :
@@ -89,7 +89,7 @@ si l'entrée et la sortie sont de même nature.
 \subsection{Fonction de transfert d'un système du premier ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du premier ordre!fonction de transfert}
+\index{Systeme du premier ordre@Système du premier ordre!fonction de transfert}
 La transformée de Laplace de l'\cref{eq-1er}, dans les conditions de 
 Heaviside, nous donne :
 \[
@@ -139,7 +139,7 @@ du premier ordre aux signaux usuels présentés au chapitre~\cref{chap-slci}.
 \subsubsection{Réponse impulsionnelle}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du premier ordre!réponse impulsionnelle}
+\index{Systeme du premier ordre@Système du premier ordre!reponse impulsionnelle@réponse impulsionnelle}
 Nous considérons une excitation impulsionnelle de la forme :
 \[
 e(t)=E_0\delta(t),
@@ -190,7 +190,7 @@ d'un système du premier ordre:
 %-------------------------------------------------------------------------------
 Cette réponse correspond à une simple exponentielle décroissante pour $\tau>0$.
 La~\cref{fig-1er_imp} présente la réponse impulsionnelle d'un système 
-du premier ordre pour différentes valeurs de la constante de temps $\tau$.
+du premier ordre pour différentes valeurs de la constante de temps\index{Constante de temps} $\tau$.
 On observe que pour $t\to\infty$, la valeur de $s(t)$ tend vers 0, ce qui 
 est caractéristique d'un système stable. Nous pouvons donc considérer que 
 $\tau$ est strictement positif pour une question de stabilité.  
@@ -236,7 +236,7 @@ considère que le signal est nul).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Réponse indicielle}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du premier ordre!réponse indicielle}
+\index{Systeme du premier ordre@Système du premier ordre!reponse indicielle@réponse indicielle}
 Pour déterminer la réponse indicielle, nous considérons une entrée 
 $e(t)$ en échelon telle que :
 \[
@@ -304,7 +304,7 @@ t_m=-\tau\log{\dfrac{0.1}{0.9}}\sim2.2\tau
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Réponse à une rampe}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du premier ordre!réponse à une rampe}
+\index{Systeme du premier ordre@Système du premier ordre!reponse a une rampe@réponse à une rampe}
 Nous considérons maintenant une excitation rampe de la forme:
 \[
 e(t)=E_0\cdot r(t)=E_0 t\cdot u(t) 
@@ -356,21 +356,21 @@ temporelle $s(t)$. On constate alors que $s'(0)=0$ quelque soit $\tau$.
 \subsection{Définition d'un système du second ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du second ordre!définition}
+\index{Systeme du second ordre@Système du second ordre!definition@définition}
 Un système du second ordre est un système régi par une équation 
 différentielle du second ordre de forme générale :
 \[
 \devi{s(t)}{2}+2\xi\omega_0\devi{s(t)}{}+\omega^2_0s(t)=K\omega^2_0e(t)
 \]
 où $\xi>0$ est le coefficient d'amortissement, $K$ le gain statique et 
-$\omega_0>0$ la pulsation propre du système. Cette pulsation est celle de 
+$\omega_0>0$ la pulsation propre\index{Pulsation propre} du système. Cette pulsation est celle de 
 l'oscillateur harmonique équivalent sans amortissement ($\xi=0$).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Fonction de transfert d'un système du second ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du second ordre!fonction de transfert}
+\index{Systeme du second ordre@Système du second ordre!fonction de transfert}
 La transformée de Laplace de l'équation différentielle est, lorsque les CI 
 sont toutes nulles :
 \[
@@ -407,9 +407,9 @@ et ainsi de la valeur du taux d'amortissement $\xi$ définissant les
 différents régimes d'un système du second ordre :
 %-------------------------------------------------------------------------------
 \begin{itemize}
-    \item Régime apériodique pour $\xi>1$
-    \item Régime apériodique critique pour $\xi=1$
-    \item Régime pseudo-périodique pour $0<\xi<1$
+    \item Régime apériodique\index{Regime@Régime!aperiodique@apériodique} pour $\xi>1$
+    \item Régime apériodique critique\index{Regime@Régime!critique} pour $\xi=1$
+    \item Régime pseudo-périodique\index{Regime@Régime!pseudo-periodique@pseudo-périodique} pour $0<\xi<1$
 \end{itemize}
 %-------------------------------------------------------------------------------
 à noter que le cas $\xi=0$ correspond à un régime périodique associé à 
@@ -438,8 +438,8 @@ ne sera donc pas traité.
      \includegraphics[width=0.3\textwidth]{poles_double.pdf}}}\\
     \midrule
         Régime pseudo-périodique \[0<\xi<1\]                               & 
-        Deux pôles complexes conjugués \[p_{1,2}=-\alpha\pm j\omega_d\]         
-    avec $\alpha=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$         &
+        Deux pôles complexes conjugués \[p_{1,2}=-\sigma\pm j\omega_d\]         
+    avec $\sigma=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$         &
     {\tikzset{external/export=false}
      \raisebox{-.5\height}{
      \includegraphics[width=0.3\textwidth]{poles_complexes.pdf}}}\\
@@ -472,7 +472,7 @@ graphiques de ces réponses temporelles à l'\cref{annexe-2nd}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Réponse impulsionnelle}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du second ordre!réponse impulsionnelle}
+\index{Systeme du second ordre@Système du second ordre!reponse impulsionnelle@réponse impulsionnelle}
 La réponse impulsionnelle d'un système du second ordre est, dans le domaine 
 de Laplace, donnée par :
 \[
@@ -559,12 +559,12 @@ S(p)=\dfrac{K\omega^2_0}{(p-p_1)(p-p_2)} =
 \dfrac{\omega^2_0}{(p+\xi\omega_0-j\omega_0\sqrt{1-\xi^2})
 (p+\xi\omega_0+j\omega_0\sqrt{1-\xi^2})}
 \]
-en posant $\alpha=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$, 
+en posant $\sigma=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$, 
 la sortie $S(p)$ devient :
 \[
-S(p)=\dfrac{K\omega^2_0}{(p+\alpha-j\omega_d)(p+\alpha+j\omega_d)} = 
-     \dfrac{K\omega^2_0}{(p+\alpha)^2+\omega^2_d}=
-     \dfrac{K\omega_d}{1-\xi^2}\cdot\dfrac{\omega_d}{(p+\alpha)^2+\omega^2_d}
+S(p)=\dfrac{K\omega^2_0}{(p+\sigma-j\omega_d)(p+\sigma+j\omega_d)} = 
+     \dfrac{K\omega^2_0}{(p+\sigma)^2+\omega^2_d}=
+     \dfrac{K\omega_d}{1-\xi^2}\cdot\dfrac{\omega_d}{(p+\sigma)^2+\omega^2_d}
 \]
 La transformée de Laplace inverse de $S(p)$ (cf. ligne 30 du tableau 
 de l'\cref{annexe-lap}), nous donne la forme générale de la réponse 
@@ -587,7 +587,7 @@ impulsionnelle d'un système du second ordre en régime pseudo-périodique :
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Réponse indicielle\label{subsubsec-2nd_ind}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du second ordre!réponse indicielle}
+\index{Systeme du second ordre@Système du second ordre!reponse indicielle@réponse indicielle}
 La réponse indicielle d'un système du second ordre est, dans le domaine 
 de Laplace, donnée par :
 \[
@@ -667,40 +667,40 @@ La sortie $S(p)$ dans le domaine de Laplace s'écrit :
 %= \dfrac{\omega^2_0}{(p-\xi\omega_0-j\omega_0\sqrt{1-\xi^2})
 %(p-\xi\omega_0+j\omega_0\sqrt{1-\xi^2})}\cdot\dfrac{1}{p}
 %\]
-%en posant $\alpha=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$ ,
+%en posant $\sigma=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$ ,
 %$S(p)$ devient :
 %\[
-%S(p)=\dfrac{\omega^2_0}{(p-\alpha-j\omega_d)(p-\alpha+j\omega_d)}
-%\cdot\dfrac{1}{p} = \dfrac{\omega^2_0}{(p-\alpha)^2+\omega^2_d}
+%S(p)=\dfrac{\omega^2_0}{(p-\sigma-j\omega_d)(p-\sigma+j\omega_d)}
+%\cdot\dfrac{1}{p} = \dfrac{\omega^2_0}{(p-\sigma)^2+\omega^2_d}
 %\cdot\dfrac{1}{p}
 %\]
 \[
-S(p)=\dfrac{K\omega^2_0}{(p+\alpha)^2+\omega^2_d}\cdot\dfrac{E_0}{p}
+S(p)=\dfrac{K\omega^2_0}{(p+\sigma)^2+\omega^2_d}\cdot\dfrac{E_0}{p}
 \]
-où l'on a posé $\alpha=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$.
+où l'on a posé $\sigma=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$.
 
 Décomposons $S(p)$ en éléments simples,
 \[
-S(p)=\dfrac{A}{p} + \dfrac{B(p+\alpha)+C}{(p+\alpha)^2+\omega^2_d}
+S(p)=\dfrac{A}{p} + \dfrac{B(p+\sigma)+C}{(p+\sigma)^2+\omega^2_d}
 \]
 procédons par évaluation pour $A$:
 \[
-A=pS(p)\Big|_{p=0}=\dfrac{KE_0\omega^2_0}{\alpha^2+\omega^2_d}=KE_0
+A=pS(p)\Big|_{p=0}=\dfrac{KE_0\omega^2_0}{\sigma^2+\omega^2_d}=KE_0
 \]
 et identification pour B et C :
 %-------------------------------------------------------------------------------
 \begin{align*}
-    &KE_0((p+\alpha)^2+\omega^2_d) + Bp^2+\alpha Bp+Cp = KE_0\omega^2_0 \\
-    \iff & KE_0p^2+2KE_0\alpha p+KE_0(\alpha^2+\omega^2_d) + Bp^2+\alpha Bp+Cp 
+    &KE_0((p+\sigma)^2+\omega^2_d) + Bp^2+\sigma Bp+Cp = KE_0\omega^2_0 \\
+    \iff & KE_0p^2+2KE_0\sigma p+KE_0(\sigma^2+\omega^2_d) + Bp^2+\sigma Bp+Cp 
     = KE_0\omega^2_0 \\ 
     \iff & 
     \begin{cases}
       B+KE_0 = 0 \\ 
-      2KE_0\alpha+\alpha B+C=0
+      2KE_0\sigma+\sigma B+C=0
     \end{cases} \\
     \iff & \begin{cases}
             B=-KE_0     \\
-            C=-KE_0\alpha
+            C=-KE_0\sigma
             \end{cases}
 \end{align*}
 %-------------------------------------------------------------------------------
@@ -708,12 +708,12 @@ on obtient alors :
 %-------------------------------------------------------------------------------
 \begin{align*}
     S(p)&=KE_0\left(\dfrac{1}{p} - 
-          \dfrac{(p+\alpha)}{(p+\alpha)^2+\omega^2_d} - 
-          \dfrac{\alpha}{(p+\alpha)^2+\omega^2_d}\right) \\
+          \dfrac{(p+\sigma)}{(p+\sigma)^2+\omega^2_d} - 
+          \dfrac{\sigma}{(p+\sigma)^2+\omega^2_d}\right) \\
     S(p)&=KE_0\left(\dfrac{1}{p} - 
-          \dfrac{(p+\alpha)}{(p+\alpha)^2+\omega^2_d} - 
+          \dfrac{(p+\sigma)}{(p+\sigma)^2+\omega^2_d} - 
           \dfrac{\xi}{\sqrt{1-\xi^2}} 
-          \dfrac{\omega_d}{(p+\alpha)^2+\omega^2_d}\right)
+          \dfrac{\omega_d}{(p+\sigma)^2+\omega^2_d}\right)
 \end{align*}
 %-------------------------------------------------------------------------------
 La transformée de Laplace inverse de $S(p)$ (cf. lignes 3, 30 et 
@@ -722,12 +722,12 @@ la réponse indicielle :
 %-------------------------------------------------------------------------------
 \begin{align*}
     s(t) &= KE_0\left(1 - 
-            e^{-\alpha t}\cos{(\omega_d t)} - 
+            e^{-\sigma t}\cos{(\omega_d t)} - 
             \dfrac{\xi}{\sqrt{1-\xi^2}} 
-            e^{-\alpha t}\sin{(\omega_d t)}\right) \\
+            e^{-\sigma t}\sin{(\omega_d t)}\right) \\
     s(t) &= KE_0\left( 1- 
             \dfrac{1}{\sqrt{1-\xi^2}} 
-            e^{-\alpha t}
+            e^{-\sigma t}
             \left ( \sqrt{1-\xi^2}\cos{(\omega_d t)} 
             + \xi\sin{(\omega_d t)}\right)\right) \\
 \end{align*}
@@ -743,7 +743,7 @@ on obtient :
 \[
 s(t) = KE_0 \left( 1- 
        \dfrac{1}{\sqrt{1-\xi^2}} 
-       e^{-\alpha t}
+       e^{-\sigma t}
        \left(\sin{\phi}\cos{(\omega_d t)} + 
        \cos\phi\sin{(\omega_d t)}\right) \right)
 \]
@@ -772,7 +772,7 @@ du second ordre en régime pseudo-périodique s'écrit :
 %-------------------------------------------------------------------------------
 Il est maintenant possible d'interpréter les différentes grandeurs 
 introduites. En effet, cette réponse a la forme d'une sinuso\"ide 
-de pulsation $\omega_d$ (dite pseudo-pulsation), de phase $\phi$ et 
+de pulsation $\omega_d$ (dite pseudo-pulsation)\index{Pseudo-pulsation}, de phase $\phi$ et 
 amortie par une exponentielle décroissante dépendant de $\xi$.
 La~\cref{fig-2nd_pp} présente cette réponse indicielle du régime 
 pseudo-périodique pour différentes valeurs du taux d'amortissement pour 
@@ -780,7 +780,7 @@ une pulsation propre $\omega_0=1$. Nous constatons que comme attendu,
 l'amplitude des oscillations augmente lorsque le taux d'amortissement diminue.
 %\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\paragraph{Dépassement et temps de réponse à 5\%}
+\paragraph{Dépassement et temps de réponse à 5\%}\index{Depassement@Dépassement}\index{Systeme du second ordre@Système du second ordre!depassement@dépassement}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Certaines propriétés de la réponse indicielle dans le régime pseudo-périodique 
 sont fortement dépendantes du taux d'amortissement. C'est le cas du 
@@ -796,7 +796,7 @@ il nous faut d'abord déterminer le temps du premier maximum $t_1$.
     \caption{Définition du dépassement observé dans le cas de la réponse 
              indicielle en régime pseudo-périodique d'un système du second 
              ordre. Les deux enveloppes correspondent aux exponentielles 
-             décroissantes $1+e^{-\alpha t}$ et $1-e^{-\alpha t}$. 
+             décroissantes $1+e^{-\sigma t}$ et $1-e^{-\sigma t}$. 
              \label{fig-2nd_depassement_1}}
 \end{figure}
 %-------------------------------------------------------------------------------
@@ -810,7 +810,7 @@ il nous faut d'abord déterminer le temps du premier maximum $t_1$.
 %-------------------------------------------------------------------------------
 Pour cela il suffit de déterminer le temps pour lequel la dérivée 
 du signal $s(t)$ s'annule. On calcul alors un temps $t_1$ à $T_d/2$ 
-où $T_d$ est la pseudo-période défini à partir de la 
+où $T_d$ est la pseudo-période\index{Pseudo-periode@Pseudo-période} défini à partir de la 
 pseudo-pulsation $\omega_d$. 
 On a alors :
 %-------------------------------------------------------------------------------
@@ -833,10 +833,10 @@ pseudo-périodique (\Cref{eq-2-3_2nd}) :
 \begin{align*}
     s(t_1) &= KE_0\left(1 - 
     \dfrac{1}{\sqrt{1-\xi^2}} 
-    e^{-\alpha t_1}\sin{(\omega_d t_1+\phi)}\right) \\
+    e^{-\sigma t_1}\sin{(\omega_d t_1+\phi)}\right) \\
     s(t_1) &= KE_0\left(1 - \dfrac{1}{\sqrt{1-\xi^2}} 
-    e^{-\alpha\pi/\omega_d}\sin{(\pi+\phi)}\right) \\
-    s(t_1) &= KE_0\left(1 + e^{-\alpha\pi/\omega_d}\right)
+    e^{-\sigma\pi/\omega_d}\sin{(\pi+\phi)}\right) \\
+    s(t_1) &= KE_0\left(1 + e^{-\sigma\pi/\omega_d}\right)
 \end{align*}
 %-------------------------------------------------------------------------------
 Le dépassement est donc donné par l'expression : 
@@ -853,7 +853,7 @@ et le $k$-ème dépassement $D_k$ est lui donné par :
 %-------------------------------------------------------------------------------
 La~\cref{fig-2nd_depassement_2} présente cette relation entre le 
 dépassement  et le taux d'amortissement. Il est possible d'utiliser 
-cette figure comme un abaque\footnote{Les abaques sont très répandus 
+cette figure comme un abaque\index{Abaque!temps de reponse et depassement@temps de réponse et dépassement}\footnote{Les abaques sont très répandus 
 en automatique. Ils permettent de s'affranchir de nombreux calculs 
 en lisant des valeurs directement sur un graphique.} 
 facilitant le calcul du dépassement connaissant le taux d'amortissement 
@@ -900,7 +900,7 @@ temps de réponse pour $\xi\sim 0.7$
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Réponse à une rampe}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du second ordre!réponse à une rampe}
+\index{Systeme du second ordre@Système du second ordre!reponse a une rampe@réponse à une rampe}
 La réponse à une rampe d'un système du second ordre est, dans le domaine 
 de Laplace, donnée par
 \[
@@ -1010,45 +1010,45 @@ posons $p_1=-1/\tau$, la réponse devient :
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \'Ecrivons la sortie $S(p)$ sous la forme:
 \[
-S(p)=\dfrac{K\omega_0^2}{(p+\alpha)^2+\omega_d^2}\cdot\dfrac{E_0}{p^2},
+S(p)=\dfrac{K\omega_0^2}{(p+\sigma)^2+\omega_d^2}\cdot\dfrac{E_0}{p^2},
 \]
-où, rappelons que $\alpha=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$.
+où, rappelons que $\sigma=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$.
 
 La décomposition en éléments simples de $S(p)$ s'écrit:
 \[
-S(p)=\dfrac{A}{p}+\dfrac{B}{p^2}+\dfrac{C(p+\alpha)+D}{(p+\alpha)^2+\omega_d^2}.
+S(p)=\dfrac{A}{p}+\dfrac{B}{p^2}+\dfrac{C(p+\sigma)+D}{(p+\sigma)^2+\omega_d^2}.
 \] 
 Procédons par évaluation pour obtenir le coefficient $B$:
 \[
-B=p^2S(p)\Big|_{p=0}=\dfrac{KE_0\omega_0^2}{\alpha^2+\omega_d^2}=KE_0,
+B=p^2S(p)\Big|_{p=0}=\dfrac{KE_0\omega_0^2}{\sigma^2+\omega_d^2}=KE_0,
 \]
-où $\alpha^2+\omega_d^2=\omega_0^2$ par définition.
+où $\sigma^2+\omega_d^2=\omega_0^2$ par définition.
 
 Par identification du numérateur,
 on obtient les relations suivantes sur les coefficients:
 \[
 \begin{cases}
     p^3:\,\,\,\,\,A+C=0\\
-    p^2:\,\,\,\,\,B+2A\alpha+C\alpha+D=0\\
-    p^1:\,\,\,\,\,2B\alpha+A(\alpha^2+\omega_d^2)=0
+    p^2:\,\,\,\,\,B+2A\sigma+C\sigma+D=0\\
+    p^1:\,\,\,\,\,2B\sigma+A(\sigma^2+\omega_d^2)=0
 \end{cases}
 \]
 On a alors :
 %-------------------------------------------------------------------------------
 \begin{align*}
-    A&=-\dfrac{2\alpha}{\alpha^2+\omega_d^2}\\
+    A&=-\dfrac{2\sigma}{\sigma^2+\omega_d^2}\\
     B&=-\dfrac{2\xi}{\omega_0}KE_0\\
     C=-A&=\dfrac{2\xi}{\omega_0}KE_0\\
-    D=-B-A\alpha&=KE_0\left(\dfrac{2\xi}{\omega_0}\alpha-1\right)=KE_0(2\xi^2-1)
+    D=-B-A\sigma&=KE_0\left(\dfrac{2\xi}{\omega_0}\sigma-1\right)=KE_0(2\xi^2-1)
 \end{align*}
 %-------------------------------------------------------------------------------
 La sortie $S(p)$ s'écrit donc :
 \[
 S(p)=KE_0\left(\dfrac{1}{p^2}-\dfrac{2\xi}{\omega_0}\cdot
                \dfrac{1}{p}+\dfrac{2\xi}{\omega_0}\cdot
-			   \dfrac{p+\alpha}{(p+\alpha)^2+\omega_d^2}+
+			   \dfrac{p+\sigma}{(p+\sigma)^2+\omega_d^2}+
 			   \dfrac{2\xi^2-1}{\omega_d}\cdot\dfrac{\omega_d}
-			   {(p+\alpha)^2+\omega_d^2}\right)
+			   {(p+\sigma)^2+\omega_d^2}\right)
 \]
 La transformée de Laplace inverse de $S(p)$ (cf. lignes 3, 4, 30 
 et 31 du tableau de l'\cref{annexe-lap}), nous permet de déterminer la 
@@ -1057,8 +1057,8 @@ réponse à une rampe du régime pseudo-périodique :
 \begin{align*}
     s(t)=KE_0\left(t-\dfrac{2\xi}{\omega_0}+
     \dfrac{2\xi\sqrt{1-\xi^2}}{\omega_d}
-    e^{-\alpha t}\cos{\omega_d t}+
-    \dfrac{2\xi^2-1}{\omega_d}e^{-\alpha t}\sin{\omega_d t}
+    e^{-\sigma t}\cos{\omega_d t}+
+    \dfrac{2\xi^2-1}{\omega_d}e^{-\sigma t}\sin{\omega_d t}
     \right)\\
 \end{align*}
 %-------------------------------------------------------------------------------
@@ -1080,7 +1080,7 @@ on obtient :
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
 s(t)=KE_0\left(t-\dfrac{2\xi}{\omega_0}+
-	     \dfrac{2\xi}{\omega_d}e^{-\alpha t}\sin{(\omega_d t+2\phi)}\right)
+	     \dfrac{2\xi}{\omega_d}e^{-\sigma t}\sin{(\omega_d t+2\phi)}\right)
 \end{bequation}
 %-------------------------------------------------------------------------------
 \begin{figure}[!t]
@@ -1174,7 +1174,7 @@ s(t)=KE_0u(t)
 \subsection{Intégrateur pur}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Intégrateur pur}
+\index{Integrateur pur@Intégrateur pur}
 Dans le cas où l'équation différentielle régissant le système est de la forme :
 \[
 \devi{s(t)}{}=Ke(t)
@@ -1204,7 +1204,7 @@ Autrement dit, le système est \textbf{instable}.
 \subsection{Dérivateur pur}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Dérivateur pur}
+\index{Derivateur pur@Dérivateur pur}
 Dans le cas où l'équation différentielle régissant le système est de la forme :
 \[
 s(t)=K\devi{e(t)}{}
@@ -1354,7 +1354,7 @@ de chacune des performances attendues par non système asservi.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Identification d'un modèle de comportement}
+\section{Identification d'un modèle de comportement}\index{Identification}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1362,13 +1362,13 @@ de chacune des performances attendues par non système asservi.
 %mathématiques et leurs caractéristiques. Ces modèles sont 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Formule de Bureau}
+\subsection{Formule de Bureau}\index{Identification!formule de Bureau}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \acplhp
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Modèle de Ziegler-Nichols}
+\subsection{Modèle de Ziegler-Nichols}\index{Identification!modele de Ziegler-Nichols@modèle de Ziegler-Nichols}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-------------------------------------------------------------------------------
@@ -1381,7 +1381,7 @@ de chacune des performances attendues par non système asservi.
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Modèle de Strejc}
+\subsection{Modèle de Strejc}\index{Identification!modele de Strejc@modèle de Strejc}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \acplhp
@@ -1394,7 +1394,7 @@ de chacune des performances attendues par non système asservi.
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Modèle de Broïda}
+\subsection{Modèle de Broïda}\index{Identification!modele de Broida@modèle de Broïda}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Le modèle de Broïda permet de déterminer les paramètres de la fonction de

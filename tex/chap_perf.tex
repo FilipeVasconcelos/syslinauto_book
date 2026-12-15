@@ -18,7 +18,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Les performances qui vont nous intéresser dans 
-ce chapitre sont la \textbf{précision} et la \textbf{rapidité}.
+ce chapitre sont la \textbf{précision}\index{Precision@Précision} et la \textbf{rapidité}\index{Rapidite@Rapidité}.
 Après avoir défini formellement ces performances en boucle ouverte, 
 nous allons déterminer l'effet de l'asservissement sur chacune de 
 ces performances. \textbf{Dans les deux cas, nous allons observer que 
@@ -44,19 +44,19 @@ On distingue deux cas selon le régime de la réponse, en effet :
 %-------------------------------------------------------------------------------
 \begin{itemize}
     \item en régime permanent, cet écart $\epsilon_s$ est nommé 
-		  \textbf{erreur statique; }
+		  \textbf{erreur statique; }\index{Precision@Précision!erreur statique}
     \item en régime transitoire, cet écart $\epsilon(t)=e(t)-s(t)$ est 
-		  nommé \textbf{erreur dynamique.}
+		  nommé \textbf{erreur dynamique.}\index{Precision@Précision!erreur dynamique}
 \end{itemize}
 %-------------------------------------------------------------------------------
 De plus, selon le type de sollicitation on parle de :
 %-------------------------------------------------------------------------------
 \begin{itemize}
-	\item l'\textbf{erreur indicielle} ou l'erreur de position, qui est 
+	\item l'\textbf{erreur indicielle}\index{Precision@Précision!erreur indicielle (de position)} ou l'erreur de position, qui est 
 		  l'erreur statique de la réponse indicielle;
-	\item l'\textbf{erreur de poursuite} ou erreur de vitesse, qui est 
+	\item l'\textbf{erreur de poursuite}\index{Precision@Précision!erreur de poursuite (de vitesse)} ou erreur de vitesse, qui est 
 		  l'erreur statique de la réponse à une rampe;
-	\item l'\textbf{erreur en accélération}, qui est l'erreur statique 
+	\item l'\textbf{erreur en accélération}\index{Precision@Précision!erreur en acceleration@erreur en accélération}, qui est l'erreur statique 
 		  de la réponse à une parabole.
 \end{itemize}
 %-------------------------------------------------------------------------------
@@ -64,7 +64,7 @@ Concrètement, pour étudier l'erreur statique on cherche la limite à l'infini
 de $\epsilon(t)$ ou encore en appliquant le théorème de la valeur finale :
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
-\epsilon_S=\epsilon(\infty)=\lim\limits_{t\to\infty} e(t)-s(t)
+\epsilon_s=\epsilon(\infty)=\lim\limits_{t\to\infty} e(t)-s(t)
 	            =\lim\limits_{p\to 0} p\big(E(p)-S(p)\big)
 \end{bequation}
 %-------------------------------------------------------------------------------
@@ -302,10 +302,10 @@ L'écart est alors donné par
 \[
 \epsilon(p)=E(p)-S(p)=\left(1-H_{P=0}\right)E(p)-H_{E=0}P(p)
 \]
-ou encore en notant $\epsilon_S(p)=\left(1-H_{P=0}\right)E(p)$ et 
+ou encore en notant $\epsilon_E(p)=\left(1-H_{P=0}\right)E(p)$ et 
 $\epsilon_P(p)=-H_{E=0}P(p)$
 \[
-    \epsilon(p)=\epsilon_S(p) + \epsilon_P(p)
+    \epsilon(p)=\epsilon_E(p) + \epsilon_P(p)
 \]
 Le premier terme correspond à l'écart de l'asservissement que nous avons 
 déjà étudié précédemment, le second terme, que l'on 
@@ -442,8 +442,8 @@ de performance.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Dans la pratique, on caractérise la rapidité d'une réponse temporelle par 
-l'intermédiaire de deux valeurs : $t_{5\%}$ le \textbf{temps de réponse à 5\%}
-et $t_m$ le \textbf{temps de montée}. 
+l'intermédiaire de deux valeurs : $t_{5\%}$ le \textbf{temps de réponse à 5\%}\index{Temps de reponse a 5@Temps de réponse à 5\%}
+et $t_m$ le \textbf{temps de montée}\index{Temps de montee@Temps de montée}. 
 On rappel ici les définitions de ces deux temps ainsi que 
 les résultats obtenues au~\cref{chap-model} pour les systèmes modèles.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -697,7 +697,7 @@ fréquence donnant un lieu à un gain de -x\si{\dB} est appelée la bande
 passante à -x\si{\dB}.
 Nous avons montrer au~\cref{chap-repfreq} que la fréquence de coupure $\omega_c$
 d'un système du premier ordre donné lieu un gain de -3\si{\dB} 
-(par rapport au gain statique). Cette bande passante à -3\si{\dB} permet 
+(par rapport au gain statique). Cette bande passante\index{Bande passante} à -3\si{\dB} permet 
 de quantifier les fréquences pour lesquelles le gain de la réponse harmonique 
 n'est pas grandement modifié. 
 %-------------------------------------------------------------------------------
