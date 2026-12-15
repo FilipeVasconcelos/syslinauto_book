@@ -25,9 +25,9 @@ On étudiera en détail trois correcteurs:
 \begin{itemize}
     \item Avance de phase: 
 \[
-    C(p)=C_{AV}(p)=K_d\dfrac{1+\alpha\tau_d p}{1+\tau_d p}
+    C(p)=C_{AV}(p)=K_d\dfrac{1+a\tau_d p}{1+\tau_d p}
 \]
-    avec $K_d$ le gain proportionnel, $\alpha>1$ et $\tau_d$ les paramètres 
+    avec $K_d$ le gain proportionnel, $a>1$ et $\tau_d$ les paramètres 
     du correcteur.
     \item Proportionnel et Intégral : 
 \[ 
@@ -57,7 +57,7 @@ harmoniques et temporelles.
 \question{Tracer le diagramme de Bode de la boucle ouverte non corrigée}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\question{Déterminer la pulsation $\omega_{\SI{0}{\dB}}$, telle que le gain 
+\question{Déterminer la pulsation $\omega_{0\text{dB}}$, telle que le gain 
           de la fonction de transfert en boucle ouverte soit égale à 
           \SI{0}{\dB}. Remarque: on pourra l'établir précisément par le calcul
           ou par la mesure sur le diagramme de Bode précédent.}
@@ -90,12 +90,12 @@ de phase $M_\phi$ de \SI{60}{\degree}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{À partir des relations suivantes, déterminer les paramètres 
-$(\alpha,\tau_d,K_d)$ du correcteur à avance de phase}
+$(a,\tau_d,K_d)$ du correcteur à avance de phase}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \[
-    \alpha=\dfrac{1+\sin\phi_d}{1-\sin\phi_d}\quad\quad
-    \tau_d=\dfrac{1}{\omega_0\sqrt\alpha}\quad\quad~
-    K_d=\dfrac{G_d}{\sqrt\alpha}
+    a=\dfrac{1+\sin\phi_d}{1-\sin\phi_d}\quad\quad
+    \tau_d=\dfrac{1}{\omega_0\sqrt{a}}\quad\quad~
+    K_d=\dfrac{G_d}{\sqrt{a}}
 \]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{Donner la forme numérique de la fonction de transfert du correcteur 
@@ -113,7 +113,7 @@ $(\alpha,\tau_d,K_d)$ du correcteur à avance de phase}
 On souhaite maintenant rendre le système précis à l'aide de l'effet intégral
 Cependant, on veut également garantir de nouveau une marge de phase $M_\phi$ de 
 \SI{60}{\degree}. Pour maintenir le système stable, il faut donc centrer le 
-correcteur PI à une pulsation $\omega_0<\omega_{\SI{0}{\dB}}$
+correcteur PI à une pulsation $\omega_0<\omega_{0\text{dB}}$
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{Déterminer l'intervalle des pulsations pour laquelle la marge de 
           phase $M_\phi$ de \SI{60}{\degree} est accessible}
@@ -155,7 +155,7 @@ La méthodologie est la suivante :
 \begin{itemize}
     \item Le correcteur à avance de phase amène un déphasage $\phi_d$ compris 
           en \SI{0}{\degree} et \SI{90}{\degree}. 
-          Pour ce déphasage, on détermine les paramètres $\alpha$, $\tau_d$ et 
+          Pour ce déphasage, on détermine les paramètres $a$, $\tau_d$ et 
           $K_d$ pour que le gain de ce correcteur soit égal à \SI{0}{\dB} 
           à la pulsation de coupure $\omega_c$.
     \item Le correcteur PI en série amène un déphasage négatif $\phi_i$ compris 

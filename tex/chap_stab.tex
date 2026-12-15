@@ -187,29 +187,29 @@ Soit une fonction de transfert $H(p)$ présentant quatre pôles :
 \begin{itemize}
     \item un pôle réel simple $p_1$,
     \item un pôle réel double $p_2$,
-    \item deux pôles complexes conjugués $p_{3,4}=\alpha\pm\jw$
+    \item deux pôles complexes conjugués $p_{3,4}=\sigma\pm\jw$
 \end{itemize}
 %-------------------------------------------------------------------------------
 tel que :
 \[
     H(p)=\dfrac{N(p)}{(p-p_1)(p-p_2)^2(p-p_3)(p-p_4)}.
 \]
-En notant que $(p-p_3)(p-p_4)=(p-\alpha)^2+\omega^2$, 
+En notant que $(p-p_3)(p-p_4)=(p-\sigma)^2+\omega^2$, 
 la décomposition en éléments simples de la réponse impulsionnelle $S(p)$ 
 dans le domaine de Laplace devient :
 \[
     S(p)=\dfrac{A}{p-p_1}
         +\dfrac{B}{p-p_2}
         +\dfrac{C}{(p-p_2)^2}
-        +\dfrac{Dp+E}{(p-\alpha)^2+\omega^2}
+        +\dfrac{Dp+E}{(p-\sigma)^2+\omega^2}
 \]
 La transformée inverse de cette expression est de la forme:
 \[
     s(t)=\left(Ae^{p_1t}
               +Be^{p_2t}
               +Cte^{p_2t}
-              +De^{\alpha t}\cos{\omega t}
-              +\dfrac{\alpha D+E}{\alpha}e^{\alpha t}\sin{\omega t}\right)u(t)
+              +De^{\sigma t}\cos{\omega t}
+              +\dfrac{\sigma D+E}{\sigma}e^{\sigma t}\sin{\omega t}\right)u(t)
 \]
 Il apparaît clair que les pôles doivent être à parties réelles strictement 
 négatives pour que les exponentielles, présentes dans la réponse temporelle, 
@@ -1002,8 +1002,8 @@ critique, nous définissons les marges de stabilité.
 %-------------------------------------------------------------------------------
 \begin{bdefinition}{Marge de phase}\index{Marge de stabilite@Marge de stabilité!marge de phase}
 La marge de phase $M_{\phi}$ est définie par :
-$M_\phi=\pi+\arg{H_{BO}(j\omega_{c0})}$ où $\omega_{c0}$ est la pulsation de 
-coupure pour laquelle le gain naturel $G(\omega_{c0})=|H_{BO}(j\omega_{c0})|=1$
+$M_\phi=\pi+\arg{H_{BO}(j\omega_{0\text{dB}})}$ où $\omega_{0\text{dB}}$ est la pulsation de 
+coupure pour laquelle le gain naturel $G(\omega_{0\text{dB}})=|H_{BO}(j\omega_{0\text{dB}})|=1$
 ( ou encore 0~\si{\dB} ) 
 \end{bdefinition}
 %-------------------------------------------------------------------------------
@@ -1016,7 +1016,7 @@ coupure pour laquelle le gain naturel $G(\omega_{c0})=|H_{BO}(j\omega_{c0})|=1$
 \begin{bdefinition}{Marge de gain}\index{Marge de stabilite@Marge de stabilité!marge de gain}
 La marge de gain $M_G$ est définir par $M_G=-20\log{|H(j\omega_\pi)|}$ où 
 $\omega_{\pi}$ est la pulsation pour laquelle le déphasage vaut 
--180\degreeSI $\phi(\omega_\pi)=\arg{(H_{BO}(j\omega_{c0}))}=-\pi$
+-180\degreeSI $\phi(\omega_\pi)=\arg{(H_{BO}(j\omega_\pi))}=-\pi$
 ou autrement l'argument du point critique dans le plan complexe.
 \end{bdefinition}
 %-------------------------------------------------------------------------------
@@ -1040,9 +1040,9 @@ partie imaginaire nulle ($\omega_\pi$) et on calcul directement la marge de gain
 en dB par la relation $M_G=-20\log{|H(j\omega_\pi)|}$.
 Pour déterminer la marge de phase graphiquement, on trace le cercle de rayon 1 
 (en module). L'intersection avec le lieu de Nyquist de la fonction de transfert 
-en boucle ouverte vous permet d'obtenir $H_{BO}(j\omega_{c0})$
+en boucle ouverte vous permet d'obtenir $H_{BO}(j\omega_{0\text{dB}})$
 et on détermine l'angle entre l'axe des réels et le segment passant par le point
-$H_{BO}(j\omega_{c0})$ et l'origine.
+$H_{BO}(j\omega_{0\text{dB}})$ et l'origine.
 %-------------------------------------------------------------------------------
 \begin{figure}[!h]
     \centering
@@ -1408,8 +1408,8 @@ Soit une fonction de transfert en boucle ouverte $H_1(p)$ telle que :
 \end{marginfigure}
 %-------------------------------------------------------------------------------
 On cherche à déterminer si le systèmes est stable en boucle fermée par le
-critère de Nyquist. La FTBO ne présente aucun pôle à partie réelles positives
-donc $P=0$. Traçons maintenant, le lieu de Nyquist complet de la FTBO. Celui-ci
+critère de Nyquist. La~\gls{ftbo} ne présente aucun pôle à partie réelles positives
+donc $P=0$. Traçons maintenant, le lieu de Nyquist complet de la~\gls{ftbo}. Celui-ci
 n'entoure pas le point critique ($N=0$) (cf. \cref{fig-h1}).
 
 Nous obtenons donc, par application du critère de Nyquist :

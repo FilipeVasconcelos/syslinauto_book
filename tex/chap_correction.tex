@@ -560,10 +560,10 @@ d'améliorer la précision et le comportement dynamique du système.
 Le correcteur à avance de phase (AP) est défini par la fonction de transfert :
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
-    C_{\text{AP}}(p)=k_p\dfrac{1+\alpha\tau p}{1+\tau p} 
+    C_{\text{AP}}(p)=k_p\dfrac{1+a\tau p}{1+\tau p} 
 \end{bequation}
 %-------------------------------------------------------------------------------
-avec $\alpha>1$.
+avec $a>1$.
 %-------------------------------------------------------------------------------
 \begin{center}
 \includegraphics[width=0.47\textwidth]{bode_avancedephase_gain_chap_correction.pdf}
@@ -571,53 +571,53 @@ avec $\alpha>1$.
 \end{center}
 %-------------------------------------------------------------------------------
 Le maximum de la phase se trouve à la moyenne géométrique du segment 
-$\left[\dfrac{1}{\alpha\tau},\dfrac{1}{\alpha}\right]$ (l’échelle étant 
+$\left[\dfrac{1}{a\tau},\dfrac{1}{\tau}\right]$ (l’échelle étant 
 logarithmique ceux sont les rapports qui sont égaux)
 \[
-    \omega_m^2=\dfrac{1}{\alpha\tau^2}
+    \omega_m^2=\dfrac{1}{a\tau^2}
 \]
 ou encore 
 \[
-    \omega_m=\dfrac{1}{\sqrt{\alpha}\tau}
+    \omega_m=\dfrac{1}{\sqrt{a}\tau}
 \]
-Pour $k_p=1$, $\alpha=5$ et $\tau=1$ on a alors 
+Pour $k_p=1$, $a=5$ et $\tau=1$ on a alors 
 $\omega_m=\SI{1}{\sqrt{5}}\sim\SI{0.44}{\radian\per\second}$.
 \[
     \phi(\omega)=\arg{(C_{\text{AP}}(\jw))}
-                =\arctan{\alpha\tau\omega_m}-\arctan{\tau\omega_m}
+                =\arctan{a\tau\omega_m}-\arctan{\tau\omega_m}
 \]
 
 \[
-    \phi_m=\phi(\omega_m)=\arctan{\alpha\tau\omega_m}-\arctan{\tau\omega_m}
+    \phi_m=\phi(\omega_m)=\arctan{a\tau\omega_m}-\arctan{\tau\omega_m}
 \]
-en utilisant la relation trigonométrique pour $\tan{(a-b)}$ et en posant 
-$a=\arctan{\alpha\tau\omega_m}$ et $b=\arctan{\tau\omega_m}$, on écrit:
+en utilisant la relation trigonométrique pour $\tan{(\theta_1-\theta_2)}$ et en posant 
+$\theta_1=\arctan{a\tau\omega_m}$ et $\theta_2=\arctan{\tau\omega_m}$, on écrit:
 \[
-    \tan{\phi(\omega_m)}=\dfrac{\alpha\tau\omega_m-\tau\omega_m}
-                               {1+\alpha\tau^2\omega_m^2}
-                        =\dfrac{\alpha-1}{2\sqrt{\alpha}}
+    \tan{\phi(\omega_m)}=\dfrac{a\tau\omega_m-\tau\omega_m}
+                               {1+a\tau^2\omega_m^2}
+                        =\dfrac{a-1}{2\sqrt{a}}
 \]
 donc on a :
 \[
-    \phi_m=\arctan{\left(\dfrac{\alpha-1}{2\sqrt{\alpha}}\right)}
+    \phi_m=\arctan{\left(\dfrac{a-1}{2\sqrt{a}}\right)}
 \]
 Une autre forme possible est également donnée par 
 (en notant que $\sin\arctan{x}=\dfrac{x}{\sqrt{1+x^2}}$):
 \[
-    \phi_m=\arcsin{\left(\dfrac{\alpha-1}{\alpha+1}\right)}
+    \phi_m=\arcsin{\left(\dfrac{a-1}{a+1}\right)}
 \]
 On remarquera que le maximum ne dépend pas de $\tau$.
-Pour $\alpha=5$, $\phi_m=\SI{41.8}{\degree}$.
+Pour $a=5$, $\phi_m=\SI{41.8}{\degree}$.
 
 Le gain pour la pulsation $\omega_m$ est donné par:
 \[
-    C_{\text{AP},\si{\dB}}(j\omega_m)=10\log{(1+\alpha^2\tau^2\omega_m^2)}-
+    C_{\text{AP},\si{\dB}}(j\omega_m)=10\log{(1+a^2\tau^2\omega_m^2)}-
                                10\log{(1+\tau^2\omega_m^2)}
 \]
-puisque $\tau^2\omega_m^2=\dfrac{1}{\alpha}$.
+puisque $\tau^2\omega_m^2=\dfrac{1}{a}$.
 \[
     C_{\text{AP},\si{\dB}}(j\omega_m)=
-    10\log{1+\alpha}-10\log{\dfrac{1+\alpha}{\alpha}}=10\log{\alpha}
+    10\log{1+a}-10\log{\dfrac{1+a}{a}}=10\log{a}
 \]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -636,7 +636,7 @@ dans une boucle de contre-réaction unitaire.
 On souhaite corrigé ce système pour qu'il présente une marge de stabilité de
 \SI{55}{\degree}, un temps de réponse à 5\% de moins de \SI{5}{\second} et 
 un premier dépassement inférieur à 20\% pour la réponse indicielle.
-%alpha=6 \tau=0.4
+%a=6 \tau=0.4
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %\question{\textbf{Que peut-on dire de la précision, la rapidité, le dépassement
 %et la stabilité du système en boucle fermée sans correction.}}
@@ -675,7 +675,7 @@ de Bode de la boucle ouverte non corrigée.
 %-------------------------------------------------------------------------------
 On utilise maintenant un correcteur à avance de phase.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\question{\textbf{Déterminer les paramètres $\alpha$ et $\tau$ du correcteur 
+%\question{\textbf{Déterminer les paramètres $a$ et $\tau$ du correcteur 
 %tel que la marge de phase finale soit de l'ordre de \SI{55}{\degree}}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 On cherche $\phi_m$ tel que
@@ -684,23 +684,23 @@ On cherche $\phi_m$ tel que
 \]
 où $\phi_m$ est la phase maximale apportée par le correcteur à avance de phase
 tel que:
-$\phi_m=\arcsin{\left(\dfrac{\alpha-1}{\alpha+1}\right)}$.
+$\phi_m=\arcsin{\left(\dfrac{a-1}{a+1}\right)}$.
 
-Donc on cherche $\alpha$ tel que $\phi_m=\SI{43.7}{\degree}$
+Donc on cherche $a$ tel que $\phi_m=\SI{43.7}{\degree}$
 \[
-    \alpha=\dfrac{1+\sin\phi_m}{1-\sin\phi_m}=5.47
+    a=\dfrac{1+\sin\phi_m}{1-\sin\phi_m}=5.47
 \]
-On souhaite ajouter cette phase à la pulsation $\omega_{\SI{0}{\dB}}$, il faut 
+On souhaite ajouter cette phase à la pulsation $\omega_{0\text{dB}}$, il faut 
 donc que $\tau$ (le paramètre du correcteur) soit définit tel que
 \[
-    \omega_m=\omega_{\SI{0}{\dB}}
+    \omega_m=\omega_{0\text{dB}}
 \]
 ou encore
 \[
-    \dfrac{1}{\sqrt{\alpha}\tau}=\omega_{\SI{0}{\dB}}
+    \dfrac{1}{\sqrt{a}\tau}=\omega_{0\text{dB}}
 \]
 \[
-    \tau=\dfrac{1}{\sqrt{\alpha}\omega_{\SI{0}{\dB}}}=\SI{0.43}{\second}
+    \tau=\dfrac{1}{\sqrt{a}\omega_{0\text{dB}}}=\SI{0.43}{\second}
 \]
 Traçons le diagramme de Bode de la boucle fermée corrigée pour $K_P=1$
 %-------------------------------------------------------------------------------
@@ -710,7 +710,7 @@ Traçons le diagramme de Bode de la boucle fermée corrigée pour $K_P=1$
 \end{center}
 %-------------------------------------------------------------------------------
 Le diagramme ci-dessous nous permet de déterminer la valeur $K_P$ du correcteur
-pour que le gain s'annule (en décibel) à la pulsation $\omega_{\SI{0}{\dB}}$.
+pour que le gain s'annule (en décibel) à la pulsation $\omega_{0\text{dB}}$.
 
 On a alors 
 \[
@@ -765,8 +765,8 @@ $\omega_m=\SI{1}{\sqrt{5}}\sim\SI{0.44}{\radian\per\second}$.
 \[
     \phi_m=\phi(\omega_m)=\arctan{\tau\omega_m}-\arctan{\beta\tau\omega_m}
 \]
-en utilisant la relation trigonométrique pour $\tan{(a-b)}$ et 
-en posant $a=\arctan{\tau\omega_m}$ et $b=\arctan{\beta\tau\omega_m}$, 
+en utilisant la relation trigonométrique pour $\tan{(\theta_1-\theta_2)}$ et 
+en posant $\theta_1=\arctan{\tau\omega_m}$ et $\theta_2=\arctan{\beta\tau\omega_m}$, 
 on écrit:
 \[
     \tan{\phi(\omega_m)}=\dfrac{\tau\omega_m-\beta\tau\omega_m}
@@ -850,10 +850,10 @@ de transfert :
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
     C_{\text{RAP}}(p)=k_p\dfrac{1+\tau_r p}{1+\beta\tau_r p}\cdot
-               \dfrac{1+\alpha\tau_a p}{1+\tau_a p}
+               \dfrac{1+a\tau_a p}{1+\tau_a p}
 \end{bequation}
 %-------------------------------------------------------------------------------
-avec $\alpha>1$ et $\beta>1$. On prendra $\alpha=\beta$.
+avec $a>1$ et $\beta>1$. On prendra $a=\beta$.
 %-------------------------------------------------------------------------------
 \begin{center}
 \includegraphics
@@ -887,7 +887,7 @@ D      & $k_p$ & = & amortissement ↑, stabilité ↑, bruit ↑ \\
 PI     & $k_p\!\left(1+\dfrac{1}{\tau_i p}\right)$ & erreur indicielle nulle 
        & compromis précision / stabilité \\
 PD     & $k_p(1+\tau_d p)$ & améliorée & amortissement ↑, rapidité ↑, bruit ↑ \\
-Avance & $k\dfrac{1+\tau p}{1+\alpha \tau p},\,0<\alpha<1$ & = 
+Avance & $k_p\dfrac{1+a\tau p}{1+\tau p},\,a>1$ & = 
        & rapidité ↑, stabilité ↑ \\
 Retard & $\dfrac{1+\tau p}{1+\beta \tau p},\,\beta>1$ & améliorée & 
          rapidité ↓, stabilité ↓ \\

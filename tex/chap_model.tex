@@ -438,8 +438,8 @@ ne sera donc pas traité.
      \includegraphics[width=0.3\textwidth]{poles_double.pdf}}}\\
     \midrule
         Régime pseudo-périodique \[0<\xi<1\]                               & 
-        Deux pôles complexes conjugués \[p_{1,2}=-\alpha\pm j\omega_d\]         
-    avec $\alpha=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$         &
+        Deux pôles complexes conjugués \[p_{1,2}=-\sigma\pm j\omega_d\]         
+    avec $\sigma=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$         &
     {\tikzset{external/export=false}
      \raisebox{-.5\height}{
      \includegraphics[width=0.3\textwidth]{poles_complexes.pdf}}}\\
@@ -559,12 +559,12 @@ S(p)=\dfrac{K\omega^2_0}{(p-p_1)(p-p_2)} =
 \dfrac{\omega^2_0}{(p+\xi\omega_0-j\omega_0\sqrt{1-\xi^2})
 (p+\xi\omega_0+j\omega_0\sqrt{1-\xi^2})}
 \]
-en posant $\alpha=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$, 
+en posant $\sigma=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$, 
 la sortie $S(p)$ devient :
 \[
-S(p)=\dfrac{K\omega^2_0}{(p+\alpha-j\omega_d)(p+\alpha+j\omega_d)} = 
-     \dfrac{K\omega^2_0}{(p+\alpha)^2+\omega^2_d}=
-     \dfrac{K\omega_d}{1-\xi^2}\cdot\dfrac{\omega_d}{(p+\alpha)^2+\omega^2_d}
+S(p)=\dfrac{K\omega^2_0}{(p+\sigma-j\omega_d)(p+\sigma+j\omega_d)} = 
+     \dfrac{K\omega^2_0}{(p+\sigma)^2+\omega^2_d}=
+     \dfrac{K\omega_d}{1-\xi^2}\cdot\dfrac{\omega_d}{(p+\sigma)^2+\omega^2_d}
 \]
 La transformée de Laplace inverse de $S(p)$ (cf. ligne 30 du tableau 
 de l'\cref{annexe-lap}), nous donne la forme générale de la réponse 
@@ -667,40 +667,40 @@ La sortie $S(p)$ dans le domaine de Laplace s'écrit :
 %= \dfrac{\omega^2_0}{(p-\xi\omega_0-j\omega_0\sqrt{1-\xi^2})
 %(p-\xi\omega_0+j\omega_0\sqrt{1-\xi^2})}\cdot\dfrac{1}{p}
 %\]
-%en posant $\alpha=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$ ,
+%en posant $\sigma=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$ ,
 %$S(p)$ devient :
 %\[
-%S(p)=\dfrac{\omega^2_0}{(p-\alpha-j\omega_d)(p-\alpha+j\omega_d)}
-%\cdot\dfrac{1}{p} = \dfrac{\omega^2_0}{(p-\alpha)^2+\omega^2_d}
+%S(p)=\dfrac{\omega^2_0}{(p-\sigma-j\omega_d)(p-\sigma+j\omega_d)}
+%\cdot\dfrac{1}{p} = \dfrac{\omega^2_0}{(p-\sigma)^2+\omega^2_d}
 %\cdot\dfrac{1}{p}
 %\]
 \[
-S(p)=\dfrac{K\omega^2_0}{(p+\alpha)^2+\omega^2_d}\cdot\dfrac{E_0}{p}
+S(p)=\dfrac{K\omega^2_0}{(p+\sigma)^2+\omega^2_d}\cdot\dfrac{E_0}{p}
 \]
-où l'on a posé $\alpha=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$.
+où l'on a posé $\sigma=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$.
 
 Décomposons $S(p)$ en éléments simples,
 \[
-S(p)=\dfrac{A}{p} + \dfrac{B(p+\alpha)+C}{(p+\alpha)^2+\omega^2_d}
+S(p)=\dfrac{A}{p} + \dfrac{B(p+\sigma)+C}{(p+\sigma)^2+\omega^2_d}
 \]
 procédons par évaluation pour $A$:
 \[
-A=pS(p)\Big|_{p=0}=\dfrac{KE_0\omega^2_0}{\alpha^2+\omega^2_d}=KE_0
+A=pS(p)\Big|_{p=0}=\dfrac{KE_0\omega^2_0}{\sigma^2+\omega^2_d}=KE_0
 \]
 et identification pour B et C :
 %-------------------------------------------------------------------------------
 \begin{align*}
-    &KE_0((p+\alpha)^2+\omega^2_d) + Bp^2+\alpha Bp+Cp = KE_0\omega^2_0 \\
-    \iff & KE_0p^2+2KE_0\alpha p+KE_0(\alpha^2+\omega^2_d) + Bp^2+\alpha Bp+Cp 
+    &KE_0((p+\sigma)^2+\omega^2_d) + Bp^2+\sigma Bp+Cp = KE_0\omega^2_0 \\
+    \iff & KE_0p^2+2KE_0\sigma p+KE_0(\sigma^2+\omega^2_d) + Bp^2+\sigma Bp+Cp 
     = KE_0\omega^2_0 \\ 
     \iff & 
     \begin{cases}
       B+KE_0 = 0 \\ 
-      2KE_0\alpha+\alpha B+C=0
+      2KE_0\sigma+\sigma B+C=0
     \end{cases} \\
     \iff & \begin{cases}
             B=-KE_0     \\
-            C=-KE_0\alpha
+            C=-KE_0\sigma
             \end{cases}
 \end{align*}
 %-------------------------------------------------------------------------------
@@ -708,12 +708,12 @@ on obtient alors :
 %-------------------------------------------------------------------------------
 \begin{align*}
     S(p)&=KE_0\left(\dfrac{1}{p} - 
-          \dfrac{(p+\alpha)}{(p+\alpha)^2+\omega^2_d} - 
-          \dfrac{\alpha}{(p+\alpha)^2+\omega^2_d}\right) \\
+          \dfrac{(p+\sigma)}{(p+\sigma)^2+\omega^2_d} - 
+          \dfrac{\sigma}{(p+\sigma)^2+\omega^2_d}\right) \\
     S(p)&=KE_0\left(\dfrac{1}{p} - 
-          \dfrac{(p+\alpha)}{(p+\alpha)^2+\omega^2_d} - 
+          \dfrac{(p+\sigma)}{(p+\sigma)^2+\omega^2_d} - 
           \dfrac{\xi}{\sqrt{1-\xi^2}} 
-          \dfrac{\omega_d}{(p+\alpha)^2+\omega^2_d}\right)
+          \dfrac{\omega_d}{(p+\sigma)^2+\omega^2_d}\right)
 \end{align*}
 %-------------------------------------------------------------------------------
 La transformée de Laplace inverse de $S(p)$ (cf. lignes 3, 30 et 
@@ -722,12 +722,12 @@ la réponse indicielle :
 %-------------------------------------------------------------------------------
 \begin{align*}
     s(t) &= KE_0\left(1 - 
-            e^{-\alpha t}\cos{(\omega_d t)} - 
+            e^{-\sigma t}\cos{(\omega_d t)} - 
             \dfrac{\xi}{\sqrt{1-\xi^2}} 
-            e^{-\alpha t}\sin{(\omega_d t)}\right) \\
+            e^{-\sigma t}\sin{(\omega_d t)}\right) \\
     s(t) &= KE_0\left( 1- 
             \dfrac{1}{\sqrt{1-\xi^2}} 
-            e^{-\alpha t}
+            e^{-\sigma t}
             \left ( \sqrt{1-\xi^2}\cos{(\omega_d t)} 
             + \xi\sin{(\omega_d t)}\right)\right) \\
 \end{align*}
@@ -743,7 +743,7 @@ on obtient :
 \[
 s(t) = KE_0 \left( 1- 
        \dfrac{1}{\sqrt{1-\xi^2}} 
-       e^{-\alpha t}
+       e^{-\sigma t}
        \left(\sin{\phi}\cos{(\omega_d t)} + 
        \cos\phi\sin{(\omega_d t)}\right) \right)
 \]
@@ -796,7 +796,7 @@ il nous faut d'abord déterminer le temps du premier maximum $t_1$.
     \caption{Définition du dépassement observé dans le cas de la réponse 
              indicielle en régime pseudo-périodique d'un système du second 
              ordre. Les deux enveloppes correspondent aux exponentielles 
-             décroissantes $1+e^{-\alpha t}$ et $1-e^{-\alpha t}$. 
+             décroissantes $1+e^{-\sigma t}$ et $1-e^{-\sigma t}$. 
              \label{fig-2nd_depassement_1}}
 \end{figure}
 %-------------------------------------------------------------------------------
@@ -833,10 +833,10 @@ pseudo-périodique (\Cref{eq-2-3_2nd}) :
 \begin{align*}
     s(t_1) &= KE_0\left(1 - 
     \dfrac{1}{\sqrt{1-\xi^2}} 
-    e^{-\alpha t_1}\sin{(\omega_d t_1+\phi)}\right) \\
+    e^{-\sigma t_1}\sin{(\omega_d t_1+\phi)}\right) \\
     s(t_1) &= KE_0\left(1 - \dfrac{1}{\sqrt{1-\xi^2}} 
-    e^{-\alpha\pi/\omega_d}\sin{(\pi+\phi)}\right) \\
-    s(t_1) &= KE_0\left(1 + e^{-\alpha\pi/\omega_d}\right)
+    e^{-\sigma\pi/\omega_d}\sin{(\pi+\phi)}\right) \\
+    s(t_1) &= KE_0\left(1 + e^{-\sigma\pi/\omega_d}\right)
 \end{align*}
 %-------------------------------------------------------------------------------
 Le dépassement est donc donné par l'expression : 
@@ -1010,45 +1010,45 @@ posons $p_1=-1/\tau$, la réponse devient :
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \'Ecrivons la sortie $S(p)$ sous la forme:
 \[
-S(p)=\dfrac{K\omega_0^2}{(p+\alpha)^2+\omega_d^2}\cdot\dfrac{E_0}{p^2},
+S(p)=\dfrac{K\omega_0^2}{(p+\sigma)^2+\omega_d^2}\cdot\dfrac{E_0}{p^2},
 \]
-où, rappelons que $\alpha=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$.
+où, rappelons que $\sigma=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$.
 
 La décomposition en éléments simples de $S(p)$ s'écrit:
 \[
-S(p)=\dfrac{A}{p}+\dfrac{B}{p^2}+\dfrac{C(p+\alpha)+D}{(p+\alpha)^2+\omega_d^2}.
+S(p)=\dfrac{A}{p}+\dfrac{B}{p^2}+\dfrac{C(p+\sigma)+D}{(p+\sigma)^2+\omega_d^2}.
 \] 
 Procédons par évaluation pour obtenir le coefficient $B$:
 \[
-B=p^2S(p)\Big|_{p=0}=\dfrac{KE_0\omega_0^2}{\alpha^2+\omega_d^2}=KE_0,
+B=p^2S(p)\Big|_{p=0}=\dfrac{KE_0\omega_0^2}{\sigma^2+\omega_d^2}=KE_0,
 \]
-où $\alpha^2+\omega_d^2=\omega_0^2$ par définition.
+où $\sigma^2+\omega_d^2=\omega_0^2$ par définition.
 
 Par identification du numérateur,
 on obtient les relations suivantes sur les coefficients:
 \[
 \begin{cases}
     p^3:\,\,\,\,\,A+C=0\\
-    p^2:\,\,\,\,\,B+2A\alpha+C\alpha+D=0\\
-    p^1:\,\,\,\,\,2B\alpha+A(\alpha^2+\omega_d^2)=0
+    p^2:\,\,\,\,\,B+2A\sigma+C\sigma+D=0\\
+    p^1:\,\,\,\,\,2B\sigma+A(\sigma^2+\omega_d^2)=0
 \end{cases}
 \]
 On a alors :
 %-------------------------------------------------------------------------------
 \begin{align*}
-    A&=-\dfrac{2\alpha}{\alpha^2+\omega_d^2}\\
+    A&=-\dfrac{2\sigma}{\sigma^2+\omega_d^2}\\
     B&=-\dfrac{2\xi}{\omega_0}KE_0\\
     C=-A&=\dfrac{2\xi}{\omega_0}KE_0\\
-    D=-B-A\alpha&=KE_0\left(\dfrac{2\xi}{\omega_0}\alpha-1\right)=KE_0(2\xi^2-1)
+    D=-B-A\sigma&=KE_0\left(\dfrac{2\xi}{\omega_0}\sigma-1\right)=KE_0(2\xi^2-1)
 \end{align*}
 %-------------------------------------------------------------------------------
 La sortie $S(p)$ s'écrit donc :
 \[
 S(p)=KE_0\left(\dfrac{1}{p^2}-\dfrac{2\xi}{\omega_0}\cdot
                \dfrac{1}{p}+\dfrac{2\xi}{\omega_0}\cdot
-			   \dfrac{p+\alpha}{(p+\alpha)^2+\omega_d^2}+
+			   \dfrac{p+\sigma}{(p+\sigma)^2+\omega_d^2}+
 			   \dfrac{2\xi^2-1}{\omega_d}\cdot\dfrac{\omega_d}
-			   {(p+\alpha)^2+\omega_d^2}\right)
+			   {(p+\sigma)^2+\omega_d^2}\right)
 \]
 La transformée de Laplace inverse de $S(p)$ (cf. lignes 3, 4, 30 
 et 31 du tableau de l'\cref{annexe-lap}), nous permet de déterminer la 
@@ -1057,8 +1057,8 @@ réponse à une rampe du régime pseudo-périodique :
 \begin{align*}
     s(t)=KE_0\left(t-\dfrac{2\xi}{\omega_0}+
     \dfrac{2\xi\sqrt{1-\xi^2}}{\omega_d}
-    e^{-\alpha t}\cos{\omega_d t}+
-    \dfrac{2\xi^2-1}{\omega_d}e^{-\alpha t}\sin{\omega_d t}
+    e^{-\sigma t}\cos{\omega_d t}+
+    \dfrac{2\xi^2-1}{\omega_d}e^{-\sigma t}\sin{\omega_d t}
     \right)\\
 \end{align*}
 %-------------------------------------------------------------------------------
@@ -1080,7 +1080,7 @@ on obtient :
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
 s(t)=KE_0\left(t-\dfrac{2\xi}{\omega_0}+
-	     \dfrac{2\xi}{\omega_d}e^{-\alpha t}\sin{(\omega_d t+2\phi)}\right)
+	     \dfrac{2\xi}{\omega_d}e^{-\sigma t}\sin{(\omega_d t+2\phi)}\right)
 \end{bequation}
 %-------------------------------------------------------------------------------
 \begin{figure}[!t]
