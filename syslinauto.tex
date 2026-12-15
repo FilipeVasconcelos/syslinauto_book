@@ -359,6 +359,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \thispagestyle{empty}
 \input{tex/pagedegarde}
+\glsaddall% ici plutôt qu'avant les glossaires : ses \write y créaient une page blanche
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \clearpage
@@ -396,6 +397,7 @@
 \include{tex/chap_etat}                %9 Représentation d'état.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\KOMAoptions{open=any}% annexes et pages finales : pas de page blanche avant chaque chapitre
 \begin{appendices}
 \input{tex/annexe_alphagrec}           %A Alphabet grec
 \include{tex/annexe_usi}               %B Unités du Système International 
@@ -431,7 +433,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \clearpage
-\glsaddall
 \renewcommand{\glsnamefont}[1]{\textbf{#1}}
 \doublespacing
 \printglossary[title={Acronymes},type=\acronymtype]
@@ -444,17 +445,15 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %LAST PAGE 
-\cleartoleftpage
-$\,$
+\cleartoleftpage% 4e de couverture sur une page paire (verso)
 \thispagestyle{empty}
-\begin{titlepage}
-    \AddToShipoutPictureBG*{%
-    \AtPageLowerLeft{%
-        \includegraphics
-        [width=\paperwidth,height=\paperheight]{fig/cover/quatrieme_page.eps}%
-                    }%
-    }
-\end{titlepage}
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{%
+    \includegraphics
+    [width=\paperwidth,height=\paperheight]{fig/cover/quatrieme_page.eps}%
+                }%
+}
+\mbox{}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \end{document}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
