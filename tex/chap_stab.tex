@@ -101,8 +101,8 @@ bornées par des systèmes stable ou instable.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Instabilité des systèmes asservis! phénomène de pompage}
-\index{Phénomène de pompage}
+\index{Instabilite des systemes asservis@Instabilité des systèmes asservis!phenomene de pompage@phénomène de pompage}
+\index{Phenomene de pompage@Phénomène de pompage|see{Instabilité des systèmes asservis}}
 Nous avons vu au~\cref{chap-asservis} que l'asservissement permettait de
 rendre stable un système intrinsèquement instable. C'est le cas notamment d'un 
 intégrateur pur qui lorsque placé dans une boucle de contre-réaction devient
@@ -245,7 +245,7 @@ Pour des pôles à parties réelles négatives, les réponses tendent toutes ver
 mais à des vitesses différentes. Plus le pôle est éloigné de l'axe des 
 imaginaires (plus la valeurs absolu de la partie réelle est importante) 
 plus rapide sera la convergence vers 0. Les pôles plus proche de l'axe des 
-imaginaires sont qualifiés de \textbf{pôles dominants}
+imaginaires sont qualifiés de \textbf{pôles dominants}\index{Poles dominants@Pôles dominants}
 (cf. \cref{sec-rapidite}).
 %-------------------------------------------------------------------------------
 \begin{criteria}{Condition fondamentale de stabilité}
@@ -307,7 +307,7 @@ construction graphique des lieux d'Evans (cf.~\Cref{annexe-evans})
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Critère algébrique de Routh-Hurwitz
-\index{Critère de stabilité! de Routh-Hurwitz}}
+\index{Critere de stabilite@Critère de stabilité!de Routh-Hurwitz}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -319,7 +319,7 @@ du système asservi.
 \]
 avec $N(p)$ et $D(p)$ deux polynômes en $p$.
 Pour appliquer le critère fondamentale de stabilité à cette fonction de 
-transfert, il nous faut étudier \textbf{le polynôme caractéristique}:
+transfert, il nous faut étudier \textbf{le polynôme caractéristique}\index{Polynome caracteristique@Polynôme caractéristique}:
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
     D(p)&=0 \nonumber\\
@@ -372,7 +372,7 @@ pour appliquer une condition supplémentaire.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Dans le cas où la condition nécessaire est respectée et $n>2$, il faut 
-construire le \textbf{tableau de Routh} à partir des coefficients de l'équation 
+construire le \textbf{tableau de Routh}\index{Critere de stabilite@Critère de stabilité!de Routh-Hurwitz!tableau de Routh} à partir des coefficients de l'équation 
 caractéristique de la fonction de transfert en boucle fermée.
 \newpage
 \restoregeometry
@@ -708,7 +708,7 @@ système soit stable en boucle fermée est donc :
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Critère de stabilité du revers\index{Critère de stabilité! du revers}}
+\section{Critère de stabilité du revers\index{Critere de stabilite@Critère de stabilité!du revers}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -881,7 +881,7 @@ réponse harmonique du système en boucle ouverte (cf.~\Cref{chap-repfreq}).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Critère du revers dans le plan de Nyquist
-\index{Critère de stabilité! du revers! dans le plan de Nyquist}}
+\index{Critere de stabilite@Critère de stabilité!du revers!dans le plan de Nyquist}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Pour énoncer le critère du revers dans le plan de Nyquist. Il nous faut tracer
@@ -919,7 +919,7 @@ Nous pouvons maintenant formuler le critère du revers du lieu de Nyquist :
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Critère du revers dans le plan de Black
-\index{Critère de stabilité! du revers! dans le plan de Black}}
+\index{Critere de stabilite@Critère de stabilité!du revers!dans le plan de Black}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Dans le plan de Black (c.-à-d. le gain en ordonnée \si{\dB} et le déphasage
@@ -949,7 +949,7 @@ stable, instable et critique.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Critère du revers dans le plan de Bode
-\index{Critère de stabilité! du revers! dans le plan de Bode}}
+\index{Critere de stabilite@Critère de stabilité!du revers!dans le plan de Bode}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Il est possible d'appliquer le critère du revers au lieu de transfert de Bode
@@ -1000,7 +1000,7 @@ critique, nous définissons les marges de stabilité.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-------------------------------------------------------------------------------
-\begin{bdefinition}{Marge de phase}
+\begin{bdefinition}{Marge de phase}\index{Marge de stabilite@Marge de stabilité!marge de phase}
 La marge de phase $M_{\phi}$ est définie par :
 $M_\phi=\pi+\arg{H_{BO}(j\omega_{c0})}$ où $\omega_{c0}$ est la pulsation de 
 coupure pour laquelle le gain naturel $G(\omega_{c0})=|H_{BO}(j\omega_{c0})|=1$
@@ -1013,7 +1013,7 @@ coupure pour laquelle le gain naturel $G(\omega_{c0})=|H_{BO}(j\omega_{c0})|=1$
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-------------------------------------------------------------------------------
-\begin{bdefinition}{Marge de gain}
+\begin{bdefinition}{Marge de gain}\index{Marge de stabilite@Marge de stabilité!marge de gain}
 La marge de gain $M_G$ est définir par $M_G=-20\log{|H(j\omega_\pi)|}$ où 
 $\omega_{\pi}$ est la pulsation pour laquelle le déphasage vaut 
 -180\degreeSI $\phi(\omega_\pi)=\arg{(H_{BO}(j\omega_{c0}))}=-\pi$
@@ -1090,7 +1090,7 @@ ouverte. Pour obtenir la marge de gain $M_G$, on
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Critère de Nyquist\index{Critère de stabilité!de Nyquist}}
+\section{Critère de Nyquist\index{Critere de stabilite@Critère de stabilité!de Nyquist}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1370,7 +1370,7 @@ fonction de transfert $1+H_{BO}$ ne présente pas de zéros à partie réelle
 positive. Il nous est possible d'établir l'énoncé suivant :
 %-------------------------------------------------------------------------------
 \begin{btheorem}{\'Enoncé du critère de Nyquist
-    \index{Critère de Nyquist}} 
+    \index{Critere de stabilite@Critère de stabilité!de Nyquist}\index{Critere de Nyquist@Critère de Nyquist|see{Critère de stabilité}}} 
 D'après le principe de l'argument de Cauchy, appliqué à $H_{BO}(p)$ avec le 
 contour de Nyquist (ou de Bromwich si nécessaire). Un système est stable en 
 boucle fermée si 

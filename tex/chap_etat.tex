@@ -17,7 +17,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Représentation d'\'Etat}
+\index{Representation d'etat@Représentation d'état}
 Le présent chapitre n'est qu'une initiation la représentation d'état des 
 systèmes dynamiques qui est une approche extrêmement riche en résultats et 
 en applications. Nous ne faisons qu'effleurer les notions pour
@@ -45,7 +45,7 @@ multivariables par l'approche fréquentielle, mais les problèmes deviennent
 très rapidement difficile à étudier pour un grand nombre d'entrée et de sortie.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Système multivariable\index{Système!multivariable}}
+\subsection{Système multivariable\index{Systeme@Système!multivariable}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Au contraire des systèmes monovariables, les systèmes multivariables présentent
@@ -183,8 +183,8 @@ de fluence suivant :
 \subsection{\'Equation d'état et équation de sortie}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Représentation d'\'Etat!\'Equation d'état}
-\index{Représentation d'\'Etat!\'Equation de sortie}
+\index{Representation d'etat@Représentation d'état!equation d'etat@équation d'état}
+\index{Representation d'etat@Représentation d'état!equation de sortie@équation de sortie}
 L'étude d'un système dynamique basée sur une approche fréquentielle (c.-à-d. 
 dans le domaine de Laplace) est pratique dans le cas des systèmes continus, 
 linéaires et monovariables. \textbf{La représentation d'état} des systèmes 
@@ -228,11 +228,11 @@ où $\boldsymbol{A}$ et $\boldsymbol{B}$ sont des matrices dans le cas
 général.
 Dans le cas où le système est monovariable et donc que $s(t)$ et $e(t)$ sont
 de simples fonctions, $\boldsymbol{A}$ est une matrice que l'on nomme la 
-\textbf{matrice d'évolution}, et $\boldsymbol{B}$ est le 
+\textbf{matrice d'évolution}\index{Representation d'etat@Représentation d'état!matrice d'evolution@matrice d'évolution}, et $\boldsymbol{B}$ est le 
 \textbf{vecteur commande}.
 
 La sortie d'un système dynamique $\bds(t)$ est un vecteur (dans le cas général) 
-qui dépend à la fois du vecteur d'entrée $\bde (t)$ et du vecteur d'état 
+qui dépend à la fois du vecteur d'entrée $\bde (t)$ et du vecteur d'état\index{Representation d'etat@Représentation d'état!vecteur d'etat@vecteur d'état} 
 $\bdx (t)$. La relation entre ces vecteurs est donnée par 
 \textbf{l'équation de sortie} ou \textbf{équation de mesure}:
 %-------------------------------------------------------------------------------
@@ -269,7 +269,7 @@ Notons, que cette expression fait intervenir l'exponentielle d'une matrice.
 \subsection{Représentation en schéma bloc}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Représentation d'\'Etat!Schéma-bloc}
+\index{Representation d'etat@Représentation d'état!schema-bloc@schéma-bloc}
 Pour un système monovariable, les équations d'état et de sortie, ne présentent
 que des fonctions simples en entrée $e(t)$ et sortie $s(t)$.
 \[
@@ -298,7 +298,7 @@ l'action directe de l'entrée sur la sortie est nulle $\boldsymbol{D=0}$.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Représentation d'\'Etat!Lien avec la fonction de transfert}
+\index{Representation d'etat@Représentation d'état!lien avec la fonction de transfert}
 Bien évidemment, il existe un lien entre la fonction de transfert et la 
 représentation d'état. Le passage de la représentation d'état à la fonction
 de transfert, nous permettra d'extrapoler les résultats de l'approche 
@@ -341,7 +341,7 @@ Pour laquelle, on reconnaît la fonction de transfert $H(p)=\frac{S(p)}{E(p)}$ :
 %-------------------------------------------------------------------------------
 Ce résultat nous permet d'extrapoler un résultat important de l'approche 
 fréquentielle aux propriétés de la matrice $\boldsymbol{A}$. En effet, les
-valeurs propres de $\boldsymbol{A}$ sont telles que 
+valeurs propres\index{Representation d'etat@Représentation d'état!valeurs propres} de $\boldsymbol{A}$ sont telles que 
 $\left(p\boldsymbol{I}-\boldsymbol{A}\right)=\boldsymbol{0}$. Puisque ce terme 
 se trouve au dénominateur de la fonction de transfert~\cref{eq-passageFT-RE},
 les valeurs propres se trouvent être les pôles du système dynamique de l'étude.
@@ -357,7 +357,7 @@ Tous les résultats obtenus sur les pôles de la fonction de transfert peuvent
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système!masse-ressort}
+\index{Systeme@Système!masse-ressort}
 Pour terminer ce chapitre, nous allons appliquer l'approche de représentation
 d'état nouvellement introduite au système masse-ressort que nous avons 
 plusieurs fois rencontré dans ce document. 

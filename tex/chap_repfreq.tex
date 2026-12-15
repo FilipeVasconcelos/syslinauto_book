@@ -18,7 +18,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Dans ce chapitre, nous allons établir la forme de la réponse d'un \gls{slci}~à 
-une entrée sinuso\"idale, dite \textbf{réponse harmonique} en régime permanent.
+une entrée sinuso\"idale, dite \textbf{réponse harmonique}\index{Reponse harmonique@Réponse harmonique} en régime permanent.
 Nous présenterons ensuite en détail les différentes représentations graphiques 
 qui constitueront l'\textbf{analyse fréquentielle} de cette réponse harmonique.
 Nous verrons en fin de chapitre une étude analytique du transitoire 
@@ -146,7 +146,7 @@ nous la noterons donc $\phi(\omega)$ par la suite.
 \subsection{Réponse harmonique dans le domaine temporel}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du premier ordre!réponse harmonique dans le domaine temporel}
+\index{Systeme du premier ordre@Système du premier ordre!reponse harmonique dans le domaine temporel@réponse harmonique dans le domaine temporel}
 Considérons un \gls{slci}~défini par une fonction de transfert $H(p)$ du 
 premier ordre (\Cref{eq-ft1er}) de forme canonique:
 \[
@@ -260,13 +260,13 @@ points de coordonnées $(\omega, \phi(\omega),G(\omega))$.
 \subsection{Diagramme de Bode}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Diagramme! de Bode}
+\index{Diagramme!de Bode}
 Le diagramme de Bode permet de représenter le comportement fréquentielle 
 d'un système quelconque en fonction de la fréquence d'excitation en entrée. 
 Il se compose de deux graphiques :
 %-------------------------------------------------------------------------------
 \begin{itemize}
-    \item[i)] le tracé du gain en décibel en fonction de la pulsation $\omega$:
+    \item[i)] le tracé du gain en décibel\index{Decibel@Décibel} en fonction de la pulsation $\omega$:
 %-------------------------------------------------------------------------------
         \begin{bequation}[ams align] 
             G_{dB}(\omega)=20\log{G(\omega)}=20\log{|H(\jw)|} 
@@ -320,7 +320,7 @@ Le diagramme de Bode de $H(\jw)$ est la somme de deux diagrammes indépendants:
 \subsection{Diagramme de Nyquist}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Diagramme! de Nyquist}
+\index{Diagramme!de Nyquist}
 %-------------------------------------------------------------------------------
 \begin{figure}[!b]
     \centering
@@ -364,7 +364,7 @@ $\omega\rightarrow+\infty$.
 \subsection{Diagramme de Black-Nichols}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Diagramme! de Black-Nichols}
+\index{Diagramme!de Black-Nichols}
 Le diagramme de Black\footnote{Il également appelé diagramme 
 de Black-Nichols ou simplement Nichols dans le monde anglo-saxon.} 
 consiste à tracer le gain en décibel $G_{dB}(\omega)$ en fonction de 
@@ -448,7 +448,7 @@ usuels :
           asymptotique pour $\omega\rightarrow 0$ et 
           $\omega\rightarrow +\infty$.
     \item[vi)] Tracer le diagramme de Bode \textbf{réel} et le diagramme 
-          de Bode \textbf{asymptotique} sur un graphe semi-logarithmique.
+          de Bode \textbf{asymptotique}\index{Diagramme!de Bode!asymptotique} sur un graphe semi-logarithmique.
 \end{itemize}
 %-------------------------------------------------------------------------------
 \newpage
@@ -494,7 +494,7 @@ d'entrée.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Diagramme de Bode d'un intégrateur pur}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Intégrateur pur!diagramme de Bode}
+\index{Integrateur pur@Intégrateur pur!diagramme de Bode}
 La fonction de transfert d'un intégrateur pur est de la forme 
 $H(\jw)=\frac{K}{\jw}$, le gain est donc simplement donné par 
 \[
@@ -532,7 +532,7 @@ pulsation de l'entrée.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Diagramme de Bode d'un dérivateur pur}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Dérivateur pur!diagramme de Bode}
+\index{Derivateur pur@Dérivateur pur!diagramme de Bode}
 La fonction de transfert d'un dérivateur pur est de la forme $H(\jw)=K\jw$,
 le gain est donc simplement donné par 
 \[
@@ -606,7 +606,7 @@ retard de temps $\tau$ donné.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Diagramme de Bode d'un système du premier ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du premier ordre!diagramme de Bode}
+\index{Systeme du premier ordre@Système du premier ordre!diagramme de Bode}
 Un système du premier ordre présente une fonction de transfert de la forme:
 %-------------------------------------------------------------------------------
 \begin{align}
@@ -641,7 +641,7 @@ $\omega_c=\frac{1}{\tau}$ qui délimite ces deux domaines.
 \`A cette fréquence, le gain en décibel est de $G_{dB}(\omega_c)=20\log{K}-3$ 
 et la phase $\phi(\omega)=\arctan{(1)}=\frac{\pi}{4}$.
 Le gain de -3dB est la valeur approximative de $20\log{\sqrt{2}}$, communément
-utilisée pour définir la \textbf{fréquence de coupure}.
+utilisée pour définir la \textbf{fréquence de coupure}\index{Pulsation de coupure}.
 
 \`A basse fréquence, c'est à dire lorsque $\tau\omega\ll1$ ou 
 encore $\omega\ll\omega_0$, le gain et la phase se comporte comme, 
@@ -802,7 +802,7 @@ régime apériodique.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Diagramme de Bode d'un système second d'ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du second ordre!diagramme de Bode}
+\index{Systeme du second ordre@Système du second ordre!diagramme de Bode}
 La fonction de transfert d'un système du second ordre (\Cref{eq-2nd_ft}) 
 est donnée par :
 %-------------------------------------------------------------------------------
@@ -890,7 +890,7 @@ prochaine partie.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Phénomène de résonance}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Phénomène de résonance}
+\index{Phenomene de resonance@Phénomène de résonance}
 Le gain d'un système du second ordre présente un maximum pour certaines valeurs 
 du taux d'amortissement $\xi$. Nous allons établir en détail les différentes 
 grandeurs caractéristiques de ce phénomène de résonance. 
@@ -929,7 +929,7 @@ taux d'amortissement est
     \xi<\dfrac{\sqrt{2}}{2}
 \end{bequation}
 %-------------------------------------------------------------------------------
-La \textbf{pulsation de résonance} est donc définie par : 
+La \textbf{pulsation de résonance}\index{Pulsation de resonance@Pulsation de résonance}\index{Phenomene de resonance@Phénomène de résonance!pulsation de resonance@pulsation de résonance} est donc définie par : 
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
     \omega_r=\omega_0\sqrt{1-2\xi^2}.
@@ -939,7 +939,7 @@ La valeur du gain maximal est obtenue à la pulsation de résonance,
 \[
 G(\omega_r)=\dfrac{K}{2\xi\sqrt{1-\xi^2}},
 \]
-ce qui permet de définir le \textbf{facteur de surtension} $Q$ qui est le 
+ce qui permet de définir le \textbf{facteur de surtension}\index{Facteur de surtension} $Q$ qui est le 
 rapport entre le maximum atteint par le gain et la valeur de l'asymptote 
 à basse fréquence, d'où 
 %-------------------------------------------------------------------------------
@@ -1292,7 +1292,7 @@ lorsque $\omega\to\infty$, de ce fait nous le trouverons jamais seul.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Diagramme de Nyquist d'un système du premier ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du premier ordre!diagramme de Nyquist}
+\index{Systeme du premier ordre@Système du premier ordre!diagramme de Nyquist}
 La fonction de transfert d'un système du premier ordre s'écrit:
 \[
 H(\jw)=\dfrac{K}{1+j\tau\omega}
@@ -1370,7 +1370,7 @@ de rayon $K/2$
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Diagramme de Nyquist d'un système du second ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du second ordre!diagramme de Nyquist}
+\index{Systeme du second ordre@Système du second ordre!diagramme de Nyquist}
 La fonction de transfert d'un système du second ordre s'écrit:
 \[
 H(\jw)=\dfrac{K\omega_0^2}{(\omega_0^2-\omega^2)+j2\xi\omega_0\omega}

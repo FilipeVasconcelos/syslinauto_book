@@ -64,7 +64,7 @@ de leurs réponses temporelles.
 \subsection{Définition d'un système du premier ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du premier ordre!définition}
+\index{Systeme du premier ordre@Système du premier ordre!definition@définition}
 Un système du premier ordre est un système régi par une équation
 différentielle linéaire à coefficients constants du premier ordre 
 (c.-à-d. $n=1$ pour l'\cref{eq-difflci}), de la forme générale :
@@ -89,7 +89,7 @@ si l'entrée et la sortie sont de même nature.
 \subsection{Fonction de transfert d'un système du premier ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du premier ordre!fonction de transfert}
+\index{Systeme du premier ordre@Système du premier ordre!fonction de transfert}
 La transformée de Laplace de l'\cref{eq-1er}, dans les conditions de 
 Heaviside, nous donne :
 \[
@@ -139,7 +139,7 @@ du premier ordre aux signaux usuels présentés au chapitre~\cref{chap-slci}.
 \subsubsection{Réponse impulsionnelle}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du premier ordre!réponse impulsionnelle}
+\index{Systeme du premier ordre@Système du premier ordre!reponse impulsionnelle@réponse impulsionnelle}
 Nous considérons une excitation impulsionnelle de la forme :
 \[
 e(t)=E_0\delta(t),
@@ -190,7 +190,7 @@ d'un système du premier ordre:
 %-------------------------------------------------------------------------------
 Cette réponse correspond à une simple exponentielle décroissante pour $\tau>0$.
 La~\cref{fig-1er_imp} présente la réponse impulsionnelle d'un système 
-du premier ordre pour différentes valeurs de la constante de temps $\tau$.
+du premier ordre pour différentes valeurs de la constante de temps\index{Constante de temps} $\tau$.
 On observe que pour $t\to\infty$, la valeur de $s(t)$ tend vers 0, ce qui 
 est caractéristique d'un système stable. Nous pouvons donc considérer que 
 $\tau$ est strictement positif pour une question de stabilité.  
@@ -236,7 +236,7 @@ considère que le signal est nul).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Réponse indicielle}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du premier ordre!réponse indicielle}
+\index{Systeme du premier ordre@Système du premier ordre!reponse indicielle@réponse indicielle}
 Pour déterminer la réponse indicielle, nous considérons une entrée 
 $e(t)$ en échelon telle que :
 \[
@@ -304,7 +304,7 @@ t_m=-\tau\log{\dfrac{0.1}{0.9}}\sim2.2\tau
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Réponse à une rampe}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du premier ordre!réponse à une rampe}
+\index{Systeme du premier ordre@Système du premier ordre!reponse a une rampe@réponse à une rampe}
 Nous considérons maintenant une excitation rampe de la forme:
 \[
 e(t)=E_0\cdot r(t)=E_0 t\cdot u(t) 
@@ -356,21 +356,21 @@ temporelle $s(t)$. On constate alors que $s'(0)=0$ quelque soit $\tau$.
 \subsection{Définition d'un système du second ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du second ordre!définition}
+\index{Systeme du second ordre@Système du second ordre!definition@définition}
 Un système du second ordre est un système régi par une équation 
 différentielle du second ordre de forme générale :
 \[
 \devi{s(t)}{2}+2\xi\omega_0\devi{s(t)}{}+\omega^2_0s(t)=K\omega^2_0e(t)
 \]
 où $\xi>0$ est le coefficient d'amortissement, $K$ le gain statique et 
-$\omega_0>0$ la pulsation propre du système. Cette pulsation est celle de 
+$\omega_0>0$ la pulsation propre\index{Pulsation propre} du système. Cette pulsation est celle de 
 l'oscillateur harmonique équivalent sans amortissement ($\xi=0$).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Fonction de transfert d'un système du second ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du second ordre!fonction de transfert}
+\index{Systeme du second ordre@Système du second ordre!fonction de transfert}
 La transformée de Laplace de l'équation différentielle est, lorsque les CI 
 sont toutes nulles :
 \[
@@ -407,9 +407,9 @@ et ainsi de la valeur du taux d'amortissement $\xi$ définissant les
 différents régimes d'un système du second ordre :
 %-------------------------------------------------------------------------------
 \begin{itemize}
-    \item Régime apériodique pour $\xi>1$
-    \item Régime apériodique critique pour $\xi=1$
-    \item Régime pseudo-périodique pour $0<\xi<1$
+    \item Régime apériodique\index{Regime@Régime!aperiodique@apériodique} pour $\xi>1$
+    \item Régime apériodique critique\index{Regime@Régime!critique} pour $\xi=1$
+    \item Régime pseudo-périodique\index{Regime@Régime!pseudo-periodique@pseudo-périodique} pour $0<\xi<1$
 \end{itemize}
 %-------------------------------------------------------------------------------
 à noter que le cas $\xi=0$ correspond à un régime périodique associé à 
@@ -472,7 +472,7 @@ graphiques de ces réponses temporelles à l'\cref{annexe-2nd}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Réponse impulsionnelle}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du second ordre!réponse impulsionnelle}
+\index{Systeme du second ordre@Système du second ordre!reponse impulsionnelle@réponse impulsionnelle}
 La réponse impulsionnelle d'un système du second ordre est, dans le domaine 
 de Laplace, donnée par :
 \[
@@ -587,7 +587,7 @@ impulsionnelle d'un système du second ordre en régime pseudo-périodique :
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Réponse indicielle\label{subsubsec-2nd_ind}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du second ordre!réponse indicielle}
+\index{Systeme du second ordre@Système du second ordre!reponse indicielle@réponse indicielle}
 La réponse indicielle d'un système du second ordre est, dans le domaine 
 de Laplace, donnée par :
 \[
@@ -772,7 +772,7 @@ du second ordre en régime pseudo-périodique s'écrit :
 %-------------------------------------------------------------------------------
 Il est maintenant possible d'interpréter les différentes grandeurs 
 introduites. En effet, cette réponse a la forme d'une sinuso\"ide 
-de pulsation $\omega_d$ (dite pseudo-pulsation), de phase $\phi$ et 
+de pulsation $\omega_d$ (dite pseudo-pulsation)\index{Pseudo-pulsation}, de phase $\phi$ et 
 amortie par une exponentielle décroissante dépendant de $\xi$.
 La~\cref{fig-2nd_pp} présente cette réponse indicielle du régime 
 pseudo-périodique pour différentes valeurs du taux d'amortissement pour 
@@ -780,7 +780,7 @@ une pulsation propre $\omega_0=1$. Nous constatons que comme attendu,
 l'amplitude des oscillations augmente lorsque le taux d'amortissement diminue.
 %\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\paragraph{Dépassement et temps de réponse à 5\%}
+\paragraph{Dépassement et temps de réponse à 5\%}\index{Depassement@Dépassement}\index{Systeme du second ordre@Système du second ordre!depassement@dépassement}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Certaines propriétés de la réponse indicielle dans le régime pseudo-périodique 
 sont fortement dépendantes du taux d'amortissement. C'est le cas du 
@@ -810,7 +810,7 @@ il nous faut d'abord déterminer le temps du premier maximum $t_1$.
 %-------------------------------------------------------------------------------
 Pour cela il suffit de déterminer le temps pour lequel la dérivée 
 du signal $s(t)$ s'annule. On calcul alors un temps $t_1$ à $T_d/2$ 
-où $T_d$ est la pseudo-période défini à partir de la 
+où $T_d$ est la pseudo-période\index{Pseudo-periode@Pseudo-période} défini à partir de la 
 pseudo-pulsation $\omega_d$. 
 On a alors :
 %-------------------------------------------------------------------------------
@@ -853,7 +853,7 @@ et le $k$-ème dépassement $D_k$ est lui donné par :
 %-------------------------------------------------------------------------------
 La~\cref{fig-2nd_depassement_2} présente cette relation entre le 
 dépassement  et le taux d'amortissement. Il est possible d'utiliser 
-cette figure comme un abaque\footnote{Les abaques sont très répandus 
+cette figure comme un abaque\index{Abaque!temps de reponse et depassement@temps de réponse et dépassement}\footnote{Les abaques sont très répandus 
 en automatique. Ils permettent de s'affranchir de nombreux calculs 
 en lisant des valeurs directement sur un graphique.} 
 facilitant le calcul du dépassement connaissant le taux d'amortissement 
@@ -900,7 +900,7 @@ temps de réponse pour $\xi\sim 0.7$
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Réponse à une rampe}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système du second ordre!réponse à une rampe}
+\index{Systeme du second ordre@Système du second ordre!reponse a une rampe@réponse à une rampe}
 La réponse à une rampe d'un système du second ordre est, dans le domaine 
 de Laplace, donnée par
 \[
@@ -1174,7 +1174,7 @@ s(t)=KE_0u(t)
 \subsection{Intégrateur pur}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Intégrateur pur}
+\index{Integrateur pur@Intégrateur pur}
 Dans le cas où l'équation différentielle régissant le système est de la forme :
 \[
 \devi{s(t)}{}=Ke(t)
@@ -1204,7 +1204,7 @@ Autrement dit, le système est \textbf{instable}.
 \subsection{Dérivateur pur}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Dérivateur pur}
+\index{Derivateur pur@Dérivateur pur}
 Dans le cas où l'équation différentielle régissant le système est de la forme :
 \[
 s(t)=K\devi{e(t)}{}
@@ -1354,7 +1354,7 @@ de chacune des performances attendues par non système asservi.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Identification d'un modèle de comportement}
+\section{Identification d'un modèle de comportement}\index{Identification}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1362,13 +1362,13 @@ de chacune des performances attendues par non système asservi.
 %mathématiques et leurs caractéristiques. Ces modèles sont 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Formule de Bureau}
+\subsection{Formule de Bureau}\index{Identification!formule de Bureau}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \acplhp
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Modèle de Ziegler-Nichols}
+\subsection{Modèle de Ziegler-Nichols}\index{Identification!modele de Ziegler-Nichols@modèle de Ziegler-Nichols}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-------------------------------------------------------------------------------
@@ -1381,7 +1381,7 @@ de chacune des performances attendues par non système asservi.
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Modèle de Strejc}
+\subsection{Modèle de Strejc}\index{Identification!modele de Strejc@modèle de Strejc}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \acplhp
@@ -1394,7 +1394,7 @@ de chacune des performances attendues par non système asservi.
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Modèle de Broïda}
+\subsection{Modèle de Broïda}\index{Identification!modele de Broida@modèle de Broïda}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Le modèle de Broïda permet de déterminer les paramètres de la fonction de
