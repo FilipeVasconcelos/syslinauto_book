@@ -174,7 +174,7 @@ m\devi{z(t)}{2}+b\devi{z(t)}{}+kz(t)=f(t)
 où $m$ est la masse, $b$ le coefficient d'amortissement visqueux et $k$ la
 constante de raideur du ressort. Ce système peut être considéré comme
 un système dont l'entrée est la force $f(t)$ et la sortie est la position
-$x(t)$ de la masse.
+$z(t)$ de la masse.
 %-------------------------------------------------------------------------------
 \begin{marginfigure}
     \centering
@@ -191,8 +191,8 @@ de la transformée de Laplace de l'équation différentielle de ce système.}
 donner sa forme canonique}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\question{Identifier la solution algébrique $Z(p)$ pour une cette 
-sollicitation}
+\question{Identifier la solution algébrique $Z(p)$ pour une impulsion de 
+Dirac $f(t)=\delta(t)$}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{En comparant, la solution algébrique précédente à la forme 
 \[
@@ -224,7 +224,7 @@ un amortissement visqueux $b=\SI{0.894}{\kilogram\per\second}$.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{Tracer la réponse $z(t)$ et déterminer le temps pour que la masse 
-retourne à son position d'équilibre (à 5\% de son déplacement maximal)}
+retourne à sa position d'équilibre (à 5\% de son déplacement maximal)}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \clearpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -248,7 +248,8 @@ $H(p)$ associée à cette équation différentielle}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{Déterminer les paramètres $K$ et $\tau$ en fonction des coefficients
-$a_i$ et $b_i$ de tels sorte que $H(p)$ s'écrivent sous la forme}
+$a_i$ et $b_i$ de telle sorte que $H(p)$ s'écrive sous la forme 
+$H(p)=\dfrac{K}{1+\tau p}$}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{Déterminer les dimensions de ces paramètres quelques soient celles 
@@ -326,5 +327,5 @@ $s(0)=\left.\devi{s(t)}{}\right|_{t=0}=0$ et $e(t)=e^{-3t}$.}
 $s(0)=\left.\devi{s(t)}{}\right|_{t=0}=0$ et $e(t)=e^{-2t}$.}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{$\devi{s(t)}{2}+\devi{s(t)}{}+s(t)=e(t)$ avec
-$s(0)=\left.\devi{s(t)}{}\right|_{t=0}=0$ et $e(t)=1$.}
+$s(0)=\left.\devi{s(t)}{}\right|_{t=0}=0$ et $e(t)=u(t)$.}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
