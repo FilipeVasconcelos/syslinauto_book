@@ -634,7 +634,7 @@ On se donne un procédé de fonction de transfert $H(p)$ telle que
 dans une boucle de contre-réaction unitaire.
 
 On souhaite corrigé ce système pour qu'il présente une marge de stabilité de
-\SI{55}{\degree}, un temps de réponse à 5\% de moins de \SI{6}{\second} et 
+\SI{55}{\degree}, un temps de réponse à 5\% de moins de \SI{5}{\second} et 
 un premier dépassement inférieur à 20\% pour la réponse indicielle.
 %a=6 \tau=0.4
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -716,6 +716,13 @@ On a alors
 \[
     K_P=10^{-\dfrac{7.16}{20}}=0.44
 \]
+Avec cette valeur, la simulation donne $M_\phi=\SI{54.9}{\degree}$ et un 
+dépassement de 17,5\%, mais un temps de réponse à 5\% de \SI{5.04}{\second}, 
+juste au-dessus de l'exigence. Un léger ajustement du gain, $K_P=0.46$, 
+donne $M_\phi=\SI{54.5}{\degree}$, un dépassement de 17,9\% et 
+$t_{5\%}=\SI{4.86}{\second}$ : la méthode fournit un point de départ, que 
+l'on affine ensuite par simulation.
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %\question{\textbf{Comparer les réponses indicielles du système 
 %corrigé et non corrigé}}
