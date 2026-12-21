@@ -2,9 +2,19 @@
 # Échoue si une référence est indéfinie, un label dupliqué ou si bibtex signale une erreur.
 name: PDF
 
-# Lancée sur les PR seulement (le merge ne relance pas la CI) et pas quand seuls
-# des fichiers de documentation changent. Lancement manuel possible (Run workflow).
+# Lancée sur les PR (pas quand seuls des fichiers de documentation changent).
+# Sur master, elle ne tourne que si les figures TikZ, le préambule ou ce fichier
+# changent, et seulement pour remplir le cache des figures (les caches d'une PR
+# ne sont pas visibles des autres PR, ceux de master le sont). Lancement manuel
+# possible (Run workflow).
 on:
+  push:
+    branches: [master]
+    paths:
+      - 'tikz_standalone/**'
+      - 'preamble/**'
+      - 'makefile_standalone'
+      - '.github/workflows/pdf.yml'
   pull_request:
     paths-ignore:
       - '**.md'
@@ -65,6 +75,7 @@ jobs:
         run: make -f makefile_standalone -j"$(nproc)"
 
       - name: Livre complet
+        if: github.event_name != 'push'
         run: |
           rm -f includeonly.local
           pdflatex -shell-escape -interaction=nonstopmode syslinauto
@@ -73,6 +84,7 @@ jobs:
           pdflatex -shell-escape -interaction=nonstopmode syslinauto
 
       - name: Contrôles
+        if: github.event_name != 'push'
         run: |
           status=0
           if grep -q "error message" syslinauto.blg; then
@@ -88,7 +100,7 @@ jobs:
           exit $status
 
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && github.event_name != 'push'
         with:
           name: syslinauto-pdf
           path: |
