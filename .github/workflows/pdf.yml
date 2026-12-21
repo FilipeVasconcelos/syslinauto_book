@@ -1,0 +1,66 @@
+# Compile le livre complet et publie le PDF comme artefact.
+# Échoue si une référence est indéfinie, un label dupliqué ou si bibtex signale une erreur.
+name: PDF
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pdf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: TeX Live et Pygments
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            texlive-latex-extra texlive-science texlive-lang-french texlive-pictures \
+            texlive-fonts-extra texlive-font-utils texlive-bibtex-extra python3-pygments make
+
+      - name: Packages locaux (preamble/ et FilipeVasconcelos/texmf)
+        run: |
+          d="$(kpsewhich -var-value TEXMFHOME)/tex/latex"
+          mkdir -p "$d"
+          git clone --depth 1 https://github.com/FilipeVasconcelos/texmf.git /tmp/texmf-fmv
+          cp -r /tmp/texmf-fmv/tex/latex/* "$d"
+          cp preamble/*.sty "$d"
+          kpsewhich tikzfmv.sty tcoloresme.sty
+
+      - name: Figures TikZ
+        run: make -f makefile_standalone -j"$(nproc)"
+
+      - name: Livre complet
+        run: |
+          rm -f includeonly.local
+          make pdf bibtex makeindex makeglossaries
+          pdflatex -shell-escape -interaction=nonstopmode syslinauto
+          pdflatex -shell-escape -interaction=nonstopmode syslinauto
+
+      - name: Contrôles
+        run: |
+          status=0
+          if grep -q "error message" syslinauto.blg; then
+            echo "::error::bibtex signale des erreurs"; grep -B2 -A3 "I was expecting\|error" syslinauto.blg; status=1
+          fi
+          if grep -E "Reference .* undefined|Citation .* undefined" syslinauto.log; then
+            echo "::error::références ou citations indéfinies"; status=1
+          fi
+          if grep -E "Label .* multiply defined" syslinauto.log; then
+            echo "::error::labels définis plusieurs fois"; status=1
+          fi
+          grep "Output written" syslinauto.log
+          exit $status
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: syslinauto-pdf
+          path: |
+            syslinauto.pdf
+            syslinauto.log
+            syslinauto.blg
