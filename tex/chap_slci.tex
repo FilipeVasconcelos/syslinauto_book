@@ -189,9 +189,6 @@ Un système est dit linéaire s'il respecte les deux principes suivants:
 %-------------------------------------------------------------------------------
         avec $\alpha\ \text{et}\ \beta\in\mathbb{R}$, ou un nombre quelconques 
         d'entrées.
-        %\[ 
-        % s(t)=\sum_{k}^n \alpha_ks_k(t)
-        %\]
 \end{itemize}
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -288,12 +285,6 @@ son équation différentielle sera alors de la forme :
 \[
     a_2\devi{s(t)}{2}+a_1\devi{s(t)}{}+a_0 s(t)=b_0e(t)
 \]
-%ou encore pour un système d'ordre $n=3$, de classe 
-%$c=1$ et avec $m=1$, l'équation différentielle sera de la forme :
-%\[
-%    a_3\devi{s(t)}{3}+a_2\devi{s(t)}{2}+a_1\devi{s(t)}{}
-%    =b_0e(t)+b_1\devi{e(t)}{}
-%\]
 \input{re/newgeometry}
 \captionsetup{width=0.9\linewidth,labelfont=bf}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -342,8 +333,6 @@ $n=$1, $m=0$, $a_1=R$, $a_0=\dfrac{1}{C}$.
 Nous laissons au lecteur la résolution de cette équation différentielle 
 par une approche direct classique. Sa résolution utilisant la transformée 
 de Laplace, est présenté en exercice à la fin de ce chapitre.
-%Nous la rencontrerons à nouveau au~\cref{chap-model}, après avoir 
-%présenté la méthode générale pour la résolution de ce type d'équation.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Système masse-ressort\label{para-masse_ressort}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -413,7 +402,6 @@ Il existe cependant d'autres types de signaux qui sont très souvent confondus
 du cas de signaux en temps continu}. Les signaux en temps discret
 sont généralement abordées lors d'un cours 
 avancé d'automatique en cycle ingénieur.
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Propriétés des signaux continus}
@@ -512,7 +500,6 @@ sollicitation constante et une sollicitation oscillante).
 \subsection{Signaux usuels rencontrés\ldots\label{sec-signaux_usuels}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%Nous aurons l'occasion de rencontrer de nombreuses fois certains signaux.
 Certains signaux sont des briques de base pour la construction de
 signaux plus complexes. Il est alors essentiel de bien les caractériser.
 Ici, nous distinguons les signaux généralement utilisés en 
@@ -684,9 +671,6 @@ Le signal périodique sinuso\"idal $s(t)$ est la fonction telle que :
 \]
 avec $A$ son amplitude, $\omega$ sa pulsation (en \si{\radian\per\second}) 
 et $\phi$ sa phase (\si{\radian}).
-%La pulsation permet de définir la fréquence $f=\dfrac{\omega}{2\pi}$ 
-%en \si{\hertz}, elle même liée à la période $T=\dfrac{1}{f}$ en 
-%\si{\second}.
 %-------------------------------------------------------------------------------
 \begin{marginfigure}
     \centering
@@ -1451,7 +1435,6 @@ forme de la réponse $S(p)$ dans le domaine de Laplace.
 %-------------------------------------------------------------------------------
 \begin{align*}
     S(p)\left(p^2+2p+1\right)+p&=\dfrac{1}{p} \\
-    %S(p)\left(p+1\right)^2 &= \dfrac{1-p^2}{p}\\
     S(p)&= \dfrac{1-p^2}{p\left(p+1\right)^2}
 \end{align*}
 %-------------------------------------------------------------------------------
@@ -1540,9 +1523,6 @@ par le schéma-bloc suivant :
     \includegraphics[width=0.4\textwidth]{sb_bloc_FT-chap_slci.pdf}
 \end{center}
 %-------------------------------------------------------------------------------
-%Cette relation entre la sortie et l'entrée du système dans le domaine de 
-%Laplace provient directement de la relation temporelle associée à l'équation 
-%différentielle du phénomène physique mis en jeu.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Lien entre fonction de transfert et réponse impulsionnelle}
@@ -1566,7 +1546,6 @@ dans le cas de l'équation~\ref{eq-she},
     s(t)=\laplacei{S(p)}=\laplacei{H(p)E(p)}
     =\int_{-\infty}^{+\infty}h(t-\tau)e(\tau)\dd{\tau}
 \]
-%\newpage
 ou encore,
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
@@ -1598,8 +1577,6 @@ permet de faire apparaître les intégrateurs purs du système. La forme
 factorisée utilise les racines de la fraction rationnelle définissant la 
 fonction de transfert. Pour montrer l'équivalence de ces représentations 
 nous allons les construire à partir de la forme générale de l'\cref{eq-ftgen}.
-%et de la connaissance des racines de polynômes de la fraction rationnelle 
-%définissant la fonction de transfert.
 
 Une fonction de transfert peut être vue comme le fraction de deux polynômes 
 (formellement une fraction rationnelle) : un polynôme au numérateur $N(p)$ 
