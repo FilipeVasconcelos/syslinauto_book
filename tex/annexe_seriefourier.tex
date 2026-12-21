@@ -8,13 +8,74 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\emph{transformée de Laplace d'une fonction périodique et $f(t)$ de 
-période $T$} :
-\[
-        F(p) = \dfrac{F_0(p)}{1-e^{-Tp}}
-\]
+% Peigne de Dirac (la lettre cyrillique "cha" demanderait une police T2A)
+\newcommand{\peigne}{\mathrm{I\mkern-3mu I\mkern-3mu I}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Transformée de Laplace d'un signal périodique}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\index{Transformee de Laplace@Transformée de Laplace!d'un signal periodique@d'un signal périodique}
+La transformée de Laplace d'un signal causal $f(t)$, périodique de 
+période $T$ pour $t\geq0$, s'écrit :
+%-------------------------------------------------------------------------------
+\begin{bequation}[ams align]
+    F(p) = \dfrac{F_0(p)}{1-e^{-pT}}\label{eq-lap_periodique}
+\end{bequation}
+%-------------------------------------------------------------------------------
 où $F_0(p)$ est la transformée de Laplace du motif $f_0(t)$ égal à 
-$f(t)$ sur le segment $[0,T]$ et nul partout ailleurs.
+$f(t)$ sur l'intervalle $[0,T[$ et nul partout ailleurs.
+
+Pour démontrer cette relation, on introduit le 
+\textbf{peigne de Dirac}\index{Peigne de Dirac}, noté $\peigne_T(t)$, 
+constitué d'une infinité d'impulsions de Dirac espacées d'une période $T$. 
+Le signal étant causal, on ne conserve que les impulsions telles que 
+$t\geq0$\footnote{Le peigne de Dirac est usuellement défini par une somme sur 
+tous les entiers relatifs $k\in\mathbb{Z}$. Le signal obtenu est alors 
+périodique sur $\mathbb{R}$ tout entier.} :
+\[
+    \peigne_T(t)=\sum_{k=0}^{+\infty}\delta(t-kT)
+\]
+Le produit de convolution du motif $f_0(t)$ par une impulsion de Dirac 
+retardée de $kT$ s'écrit :
+\[
+    (f_0*\delta_{kT})(t)
+    =\int_{-\infty}^{+\infty}f_0(t-\tau)\delta(\tau-kT)\dd{\tau}
+    =f_0(t-kT)
+\]
+où $\delta_{kT}(t)=\delta(t-kT)$. Autrement dit, \textbf{le produit de 
+convolution par une impulsion de Dirac retardée consiste à retarder le motif.}
+Le signal périodique, qui est la somme des motifs retardés de $kT$, est donc 
+le produit de convolution du motif par le peigne de Dirac :
+\[
+    f(t)=\sum_{k=0}^{+\infty}f_0(t-kT)=(f_0*\peigne_T)(t)
+\]
+La transformée de Laplace transforme le produit de convolution en un simple 
+produit (\cref{annexe-lap}), on obtient alors :
+\[
+    F(p)=F_0(p)\,\laplace{\peigne_T(t)}
+\]
+Il reste à déterminer la transformée de Laplace du peigne de Dirac. 
+Par linéarité et en appliquant le théorème du retard en $t$ à chacune des 
+impulsions, avec $\laplace{\delta(t)}=1$ :
+\[
+    \laplace{\peigne_T(t)}=\sum_{k=0}^{+\infty}\laplace{\delta(t-kT)}
+    =\sum_{k=0}^{+\infty}e^{-kpT}
+    =\sum_{k=0}^{+\infty}\left(e^{-pT}\right)^k
+\]
+On reconnaît dans cette dernière expression une série géométrique de premier 
+terme 1 et de raison $e^{-pT}$. Celle-ci converge si $|e^{-pT}|<1$, 
+c'est-à-dire lorsque la partie réelle de $p$ est strictement positive, et sa 
+somme est :
+\[
+    \laplace{\peigne_T(t)}=\dfrac{1}{1-e^{-pT}}
+\]
+En multipliant par la transformée du motif $F_0(p)$, on retrouve bien 
+l'\cref{eq-lap_periodique}. 
+Remarquons alors que \textbf{rendre périodique un motif dans le domaine 
+temporel consiste à diviser par $1-e^{-pT}$ dans le domaine de Laplace.}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
