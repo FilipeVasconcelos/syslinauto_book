@@ -30,9 +30,6 @@ dans un cas usuel.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%L'excitation d'un \SLCI~par une entrée sinuso\"idale donne lieu, en régime 
-%permanent, à une réponse harmonique dépendant de la fréquence d'excitation. 
-%Nous allons ici établir la forme de cette réponse.
 Soit un \gls{slci}~défini par une fonction de transfert $H(p)$ auquel on 
 applique une entrée sinuso\"idale $e(t)$ tel que :
 \[
@@ -55,7 +52,9 @@ S(p)=H(p)\dfrac{E_0\omega}{p^2+\omega^2}
 \]
 Les pôles de la fonction de transfert $H(p)$ donnent lieu au 
 régime transitoire alors que les pôles de l'excitation donnent 
-lieu au régime permanent. 
+lieu au régime permanent. Le régime transitoire ne s'éteint, et le régime 
+permanent n'existe, que si $H(p)$ est stable (pôles à partie réelle 
+strictement négative). 
 Les deux pôles de l'excitation sont $p_{1,2}=\pm\jw$. La forme factorisée 
 s'écrit alors:
 \[
@@ -220,10 +219,8 @@ tracer la réponse temporelle pour toutes les pulsations que l'on souhaite
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\subsection{Réponse harmonique dans le domaine fréquentielle}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\acpl
 \newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -314,7 +311,6 @@ Le diagramme de Bode de $H(\jw)$ est la somme de deux diagrammes indépendants:
 \[
 \mathrm{Bode}(total)=\mathrm{Bode}(1)+\mathrm{Bode}(2)
 \]
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Diagramme de Nyquist}
@@ -356,9 +352,6 @@ respectivement l'angle avec l'axe des réels et la distance à l'origine
 des parties réel et imaginaire de $H(\jw)$, en considérant les pulsations 
 négatives, c'est à dire entre $\omega\rightarrow-\infty$ et 
 $\omega\rightarrow+\infty$.
-%\clearpage
-%\restoregeometry
-%\captionsetup{width=0.9\linewidth}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Diagramme de Black-Nichols}
@@ -383,8 +376,6 @@ Fonction de Transfert en Boucle ouverte (FTBO).
               (1914–1997) ingénieur américain.}
 \end{marginfigure}
 %-------------------------------------------------------------------------------
-%(moins important dans une premiere découverte des \SLCI.
-%Il pourra être introduit séparément dans le cas des systèmes asservis.)
 %-------------------------------------------------------------------------------
 \begin{figure}[!h]
     \centering
@@ -648,7 +639,7 @@ Le gain de -3dB est la valeur approximative de $20\log{\sqrt{2}}$, communément
 utilisée pour définir la \textbf{fréquence de coupure}\index{Pulsation de coupure}.
 
 \`A basse fréquence, c'est à dire lorsque $\tau\omega\ll1$ ou 
-encore $\omega\ll\omega_0$, le gain et la phase se comporte comme, 
+encore $\omega\ll\omega_c$, le gain et la phase se comportent comme, 
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align*]
     G_{dB}(\omega)&\sim20\log{K} \\
@@ -656,10 +647,10 @@ encore $\omega\ll\omega_0$, le gain et la phase se comporte comme,
 \end{bequation} 
 %-------------------------------------------------------------------------------
 \`A haute fréquence, c'est à dire lorsque $\tau\omega\gg1$ ou 
-encore $\omega\gg\omega_0$, le gain et la phase se comporte comme,
+encore $\omega\gg\omega_c$, le gain et la phase se comportent comme,
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align*]
-    G_{dB}(\omega)&\sim20\log{K}-20\log{\frac{\omega}{\omega_0}} \\
+    G_{dB}(\omega)&\sim20\log{K}-20\log{\frac{\omega}{\omega_c}} \\
     \phi(\omega)&\sim-\dfrac{\pi}{2}.
 \end{bequation} 
 %-------------------------------------------------------------------------------
@@ -689,7 +680,7 @@ réels et les courbes asymptotiques.
              Diagramme de Bode d'un système du premier ordre 
              (\Cref{eq-1er_ftjw}) avec (noir) $\tau=10$ (bleu) $\tau=1$ et 
              (rouge) $\tau=0.1$. L'effet de $\tau$ est de décaler 
-             horizontalement le diagramme de phase.
+             horizontalement les diagrammes de gain et de phase.
              \label{fig-bode_1er_2}}
 \end{figure}
 %-------------------------------------------------------------------------------
@@ -748,7 +739,7 @@ $\omega_{c1}=\frac{1}{\tau_1}$ et $\omega_{c2}=\frac{1}{\tau_2}$.
 Supposons d'abord, sans perte de généralité, que $\omega_{c2}>\omega_{c1}$ et 
 considérons 
 les trois domaines de fréquence ainsi définis selon que 
-$\omega\ll\omega_{c1}$, $\omega_{c1}<\omega<\omega_{c1}$ ou 
+$\omega\ll\omega_{c1}$, $\omega_{c1}<\omega<\omega_{c2}$ ou 
 $\omega\gg\omega_{c2}$
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Pour $\omega\ll\omega_{c1}$}
@@ -800,7 +791,6 @@ régime apériodique.
     \label{fig-bode_1er_serie}}
 \end{figure}
 %-------------------------------------------------------------------------------
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Diagramme de Bode d'un système second d'ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -863,7 +853,7 @@ La~\cref{fig-bode_2nd_1} présente le diagramme de Bode associé à ces deux
 fonctions pour $\xi=1$, ainsi que le diagramme de Bode asymptotique. 
 La~\cref{fig-bode_2nd_2} présente l'effet du taux d'amortissement $\xi$ sur 
 le diagramme de Bode. Il est possible d'observer une augmentation de la valeur 
-maximum du gain proche de la fréquence de coupure.
+maximum du gain proche de la pulsation propre $\omega_0$.
 C'est ce phénomène de résonance que nous allons discuter dans la 
 prochaine partie.
 %-------------------------------------------------------------------------------
@@ -879,9 +869,7 @@ prochaine partie.
 %-------------------------------------------------------------------------------
 \begin{figure}[!t]
     \centering
-    %\includegraphics[width=0.5\textwidth]{bode_2nd_3-chap_repfreq.pdf}
 
-    %\includegraphics[width=0.5\textwidth]{bode_2nd_4-chap_repfreq.pdf}
     \includegraphics[width=0.7\textwidth]{bode_2nd_5-chap_repfreq.pdf}
     \caption{Diagramme de Bode d'une fonction de transfert du second ordre 
              (\Cref{eq-2nd_ftjw}) pour différentes valeurs de $\xi$ avec 
@@ -954,8 +942,6 @@ la pulsation de résonance $\omega_r$ tend vers $\omega_0$, et le gain
 maximal tend lui vers l'infini.
 La pulsation $\omega_0$ est donc la valeur pour lequel le phénomène de 
 résonance est le plus intense (cf. Figure \cref{fig-gain_2nd}).
-%La~\cref{fig-gain_2nd} présente la position du gain  maximum à la pulsation 
-%de résonance pour différentes valeurs du taux d'amortissement.
 %-------------------------------------------------------------------------------
 \begin{figure}[!htb]
     \centering
@@ -967,8 +953,6 @@ résonance est le plus intense (cf. Figure \cref{fig-gain_2nd}).
              \label{fig-gain_2nd}}
 \end{figure}
 %-------------------------------------------------------------------------------
-%\afterpage{\clearpage}
-%\newpage
 \clearpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Diagramme de Bode d'un système d'ordre quelconque}
@@ -1008,60 +992,19 @@ $\alpha$, $n_i$, et $n_j$.
 }
 \end{center}
 %-------------------------------------------------------------------------------
-%Nous listons ci-dessous l'effet sur le gain et la phase d'un diagramme de 
-%Bode pour chacun de ces élements selon le signe des exposants $\alpha$, 
-%$n_i$, et $n_j$.
 %-------------------------------------------------------------------------------
-%\begin{itemize}
-%    \item le terme $K_0$ (c.-à-d. gain pur) provoque:
 %-------------------------------------------------------------------------------
-%        \begin{itemize}
-%            \item gain  : $+20\log{K_0}$
-%            \item phase : rien 
-%        \end{itemize}
 %-------------------------------------------------------------------------------
-%    \item le terme $K_0p^{\alpha}$ (c.-à-d. intégrateur si $\alpha<0$ ou 
-%          dérivateur si $\alpha>0$) provoque :
 %-------------------------------------------------------------------------------
-%        \begin{itemize}
-%            \item gain  : pente de 20$\alpha$ dB/décade 
-%            \item phase : 90$\alpha$\degreeSI
-%        \end{itemize}
 %-------------------------------------------------------------------------------
-%    \item un terme $\dfrac{1}{(1+\tau_ip)}$ (c.-à-d. premier ordre au 
-%          dénominateur si $n_i=-1$) provoque, en $\omega=\frac{1}{\tau_i}$
 %-------------------------------------------------------------------------------
-%        \begin{itemize}
-%            \item gain  : une rupture de pente de -20 dB/décade 
-%            \item phase : un saut de -90\degreeSI
-%        \end{itemize}
 %-------------------------------------------------------------------------------
-%\item un terme $(1+\tau_ip)$ (c.-à-d. premier ordre au numérateur si $n_i=1$)
-%       provoque, en $\omega=\frac{1}{\tau_i}$
 %-------------------------------------------------------------------------------
-%        \begin{itemize}
-%            \item gain  : une rupture de pente de +20 dB/décade 
-%            \item phase : un saut de +90\degreeSI
-%        \end{itemize}
 %-------------------------------------------------------------------------------
-%    \item un terme $\dfrac{1}{(1+2\xi_j\tau_jp+\tau_j^2p^2)}$ 
-%          (c.-à-d. second ordre au dénominateur si $n_j=-1$) provoque, 
-%          en $\omega=\frac{1}{\tau_j}$
 %-------------------------------------------------------------------------------
-%        \begin{itemize}
-%            \item gain  : une rupture de pente de -40 dB/décade 
-%            \item phase : un saut de -180\degreeSI
-%        \end{itemize}
 %-------------------------------------------------------------------------------
-%    \item un terme $(1+2\xi_j\tau_jp+\tau_j^2p^2)$ (c.-à-d. second ordre au 
-%          numérateur si $n_j=-1$) provoque, en $\omega=\frac{1}{\tau_j}$
 %-------------------------------------------------------------------------------
-%        \begin{itemize}
-%            \item gain  : une rupture de pente de +40 dB/décade 
-%            \item phase : un saut de +180\degreeSI
-%        \end{itemize}
 %-------------------------------------------------------------------------------
-%\end{itemize}
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1189,7 +1132,6 @@ En toute rigueur, le lieu de Nyquist complet est l'image du contour de Nyquist
 (cf. \cref{fig-contour_Nyquist}), de la fraction rationnelle $H(p)$. 
 Le lieu de Nyquist complet nous sera utile lorsque nous étudierons la stabilité
 des systèmes asservis au~\cref{chap-stab}.    
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Diagramme de Nyquist d'un gain pur}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1260,7 +1202,6 @@ lorsque $\omega\to\infty$ : le dérivateur pur n'est pas physiquement
 réalisable (fonction de transfert non propre) et amplifie les bruits 
 haute fréquence. Il n'est pas stable au sens EBSB : l'entrée bornée 
 $\sin(t^2)$ donne une sortie $2t\cos(t^2)$ non bornée.
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Diagramme de Nyquist d'un retard pur}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1293,7 +1234,6 @@ de $\tau$.
 Le retard pur est stable au sens EBSB : sa sortie $e(t-\tau)$ est 
 bornée dès que l'entrée l'est. En pratique, on ne le trouve jamais seul : 
 il accompagne un autre modèle, comme le premier ordre retardé étudié plus loin.
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Diagramme de Nyquist d'un système du premier ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1347,7 +1287,7 @@ on peut écrire,
 \]
 En posant maintenant, 
 \[
-Y=\Im{H(\jw)}=\dfrac{\tau\omega}{1+\tau^2\omega}=-\tau\omega X
+Y=\Im{H(\jw)}=\dfrac{-K\tau\omega}{1+\tau^2\omega^2}=-\tau\omega X
 \]
 on obtient une relation entre $Y$ et $X$:
 \[
@@ -1391,7 +1331,8 @@ Les parties réel et imaginaire de cette fonction de transfert sont données par
 \end{align*}
 %-------------------------------------------------------------------------------
 La \cref{fig-nyquist_2nd_1} présente les tracés des lieux de Nyquist 
-pour deux valeurs de $\xi$. On observe que ces lieux ont la forme de cardioïde.
+pour deux valeurs de $\xi$. On observe que ces lieux passent du demi-plan $\Re>0$ au demi-plan 
+$\Re<0$ en coupant l'axe imaginaire en $-jK/(2\xi)$ pour $\omega=\omega_0$.
 Pour des valeurs de $\xi<\dfrac{\sqrt{2}}{2}$, on observe un renflement, sur 
 la partie droite du lieu de Nyquist, dû à l'augmentation
 du module $|H(\jw)|$ (c.-à-d. du gain) associée au phénomène de résonance.
@@ -1401,10 +1342,9 @@ du module $|H(\jw)|$ (c.-à-d. du gain) associée au phénomène de résonance.
     \includegraphics[width=0.47\textwidth]{nyquist_2nd_1-chap_repfreq.pdf}
     \includegraphics[width=0.47\textwidth]{nyquist_2nd_3-chap_repfreq.pdf}
     \caption{Diagramme de Nyquist d'un système du second ordre 
-             (avec $K=1$,$\omega_0=1$ et (haut) $\xi=0.6$ (bas) $\xi=0.4$ ). 
-             Le lieu de Nyquist est représenté par 
-             une demi cardio\"iode dans le plan des nombres imaginaires 
-             négatifs.\label{fig-nyquist_2nd_1}}
+             (avec $K=1$, $\omega_0=1$ et (gauche) $\xi=0.6$ (droite) $\xi=0.4$). 
+             Le lieu de Nyquist est situé dans le demi-plan des parties 
+             imaginaires négatives.\label{fig-nyquist_2nd_1}}
 \end{figure}
 %-------------------------------------------------------------------------------
 \newpage
@@ -1435,10 +1375,11 @@ Les parties réels et imaginaire de la fonction de transfert sont:
     {1+\tau^2\omega^2}
 \end{align*}
 %-------------------------------------------------------------------------------
-Pour des valeurs de $\tau_1>\tau$ (c'est à dire que le temps caractéristique 
-du premier ordre est affecté par le retard), on observe que le demi-cercle 
+Le retard ne modifie pas le module mais ajoute une phase $-\tau_1\omega$ 
+qui décroît sans limite : quel que soit $\tau_1>0$, le demi-cercle 
 attendu pour le lieu de Nyquist d'un système du premier ordre devient une
-spirale qui convergent vers 0.
+spirale qui converge vers 0 (elle est d'autant plus visible que $\tau_1$ 
+est grand devant $\tau$).
 %-------------------------------------------------------------------------------
 \begin{figure}[!h]
     \centering
@@ -1652,7 +1593,6 @@ La~\cref{fig-black_4} présente le diagramme de Black d'un second ordre.
     \label{fig-black_4}}
 \end{figure}
 %-------------------------------------------------------------------------------
-%\clearpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1660,8 +1600,6 @@ La~\cref{fig-black_4} présente le diagramme de Black d'un second ordre.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\acplhp
-%cf. pdf/[AnaHSLCI][CO]Analyse_harmonique_des_SLCI.pdf
 L'objectif principal de ce chapitre était de présenter le régime permanent
 de la réponse harmonique, c'est pourquoi nous avons délibérément occulté 
 la description du régime transitoire.
@@ -1680,7 +1618,7 @@ Laplace s'écrit alors :
 \]
 Il est possible de décomposer en éléments simples $S(p)$ sous la forme  
 \[
-    S(p)=\dfrac{A}{1+\tau p}+\dfrac{B}{p+\jw}+\dfrac{C}{p-\jw}
+    S(p)=\dfrac{A}{1+\tau p}+\dfrac{B}{p-\jw}+\dfrac{C}{p+\jw}
 \]
 où les coefficients s'obtiennent par évaluation :
 %-------------------------------------------------------------------------------
@@ -1701,7 +1639,7 @@ $|H(\jw)|e^{j\phi}$ et $|H(\jw)|e^{-j\phi}$, on écrit :
 %-------------------------------------------------------------------------------
 \begin{align*}
     B &= \dfrac{KE_0}{2j\sqrt{1+\tau^2\omega^2}}e^{j\phi} \\
-    C &= \dfrac{KE_0}{2j\sqrt{1+\tau^2\omega^2}}e^{-j\phi}
+    C &= -\dfrac{KE_0}{2j\sqrt{1+\tau^2\omega^2}}e^{-j\phi}
 \end{align*}
 %-------------------------------------------------------------------------------
 La transformée inverse de $S(p)$ donne alors :
@@ -1724,10 +1662,8 @@ caractéristiques des systèmes du premier ordre $\tau$.
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\subsection{Exemple d'un système du second ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\acpl
 \clearpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

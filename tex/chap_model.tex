@@ -51,7 +51,6 @@ de ces modèles à partir de leurs réponses temporelles.
 Finalement, nous résumerons nos observations en présentant la méthodologie  
 d'identification des comportements des modèles usuels à partir de la mesure
 de leurs réponses temporelles.     
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -168,7 +167,7 @@ S(p)=H(p)E(p)=\dfrac{KE_0}{(\tau p+1)}.
         \toprule
         & $t=0.5\tau$        & $t=\tau$ & $t=3\tau$ & $t=7\tau$ \\
         \midrule
-        $\dfrac{s(t)}{KE_0}$ & 0.606    & 0.368     & 0.05& $\sim$ 0\\  
+        $\dfrac{\tau s(t)}{KE_0}$ & 0.606    & 0.368     & 0.05& $\sim$ 0\\  
         \bottomrule
     \end{tabular}
     \caption{Réponse impulsionnelle d'un système du premier ordre avec : 
@@ -179,7 +178,6 @@ S(p)=H(p)E(p)=\dfrac{KE_0}{(\tau p+1)}.
              d'un système du premier ordre\label{fig-1er_imp}}
 \end{figure}
 %-------------------------------------------------------------------------------
-%\marginnote{$\dfrac{1}{(p+a)}\rightarrow e^{-at}$}[-2em]
 La transformée de Laplace inverse de $S(p)$ (cf. ligne 7 du tableau de 
 l'\cref{annexe-lap}), nous donne la forme générale de la réponse impulsionnelle 
 d'un système du premier ordre:
@@ -205,8 +203,8 @@ La pente à l'origine est négative et inversement proportionnelle
 au carré de la constante de temps du système $\tau$.
 
 Le tableau de la~\cref{fig-1er_imp} donne quelques valeurs particulières de la réponse 
-impulsionnelle. D'après celui-ci, on constate que le temps $t_{5\%}$ de 
-réponse à 5\% est de l'ordre de 3$\tau$ (c.-à-d. $-\ln{5\%}$). Le transitoire 
+impulsionnelle. D'après celui-ci, on constate que la réponse tombe à 5\% de sa valeur 
+initiale au bout d'environ 3$\tau$ (c.-à-d. $-\ln{5\%}$). Le transitoire 
 est lui de l'ordre de $7\tau$ (c'est à dire le temps à partir duquel on 
 considère que le signal est nul).
 %-------------------------------------------------------------------------------
@@ -248,7 +246,6 @@ Dans le domaine de Laplace la sortie est donc de la forme :
 \[
 S(p)=H(p)E(p)=\dfrac{KE_0}{p(1+\tau p)}=\dfrac{KE_0}{\tau p(p+\frac{1}{\tau})}
 \]
-%\marginnote{$\dfrac{a}{p(p+a)}\rightarrow 1-e^{-at}$}[-2em]
 La transformée de Laplace inverse de $S(p)$ (cf. ligne 11 du tableau 
 de l'\cref{annexe-lap}), nous donne la forme générale de la réponse 
 indicielle d'un système du premier ordre:
@@ -260,15 +257,6 @@ indicielle d'un système du premier ordre:
 La~\cref{fig-1er_ind} présente cette réponse indicielle pour 
 différentes valeurs de la constante de temps $\tau$.
 Pour $t\to\infty$, la valeur de $s(t)$ tend vers $KE_0$.
-%\footnote{Il est également possible 
-%de déterminer cette valeur en appliquant le théorème de la valeur finale 
-%sur la fonction dans le domaine de Laplace puisque 
-%$pS(p)$ ne possède qu'un seul pôle à partie réelle négative. 
-%Ainsi,
-%\[
-%\lim_{t\to\infty}s(t)=\lim_{p\to0}pS(p)=\lim_{p\to0}
-%\dfrac{KE_0}{\tau p+1}=KE_0
-%\]}.
 La pente à l'origine peut être obtenue directement en dérivant 
 la réponse temporelle $s(t)$
 \[
@@ -314,11 +302,6 @@ et $u(t)$ la fonction échelon.
 
 La réponse à une rampe d'un système du premier ordre est, dans le domaine 
 de Laplace, de la forme :
-%\marginnote{
-%    \resizebox{\linewidth}{!}{%
-%        $\dfrac{a}{p^2(p+a)}\rightarrow\dfrac{1}{a}\left(at+ate^{-at}\right)$
-%    }
-%}
 \[
 S(p)=H(p)E(p)=\dfrac{KE_0}{p^2(1+\tau p)}
 \]
@@ -332,18 +315,10 @@ rampe d'un système du premier ordre:
 \end{bequation}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
-%\begin{figure}
-%       \centering
-%       \includegraphics[width=0.7\textwidth]{script/fig_1er_3.eps}
-%       \caption{Réponse à une rampe d'un système du premier ordre pour 
-%                différentes valeurs de la constante de temps $\tau$  
-%               (\cref{eq-1er_ramp}) avec $K=1$ et $E_0=1$ \label{fig-1er_ramp}}
-%\end{figure}
 %-------------------------------------------------------------------------------
 La pente à l'origine peut être obtenue directement en dérivant la réponse 
 temporelle $s(t)$. On constate alors que $s'(0)=0$ quelque soit $\tau$. 
-À la limite $t\to\infty$ la réponse à une rampe tend vers $t-\tau$.
-%\newpage
+À la limite $t\to\infty$ la réponse à une rampe tend vers $KE_0(t-\tau)$.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -413,7 +388,7 @@ différents régimes d'un système du second ordre :
 \end{itemize}
 %-------------------------------------------------------------------------------
 à noter que le cas $\xi=0$ correspond à un régime périodique associé à 
-l'oscillateur harmonique au cas de l'oscillateur harmonique.
+l'oscillateur harmonique.
 Le cas $\xi<0$ correspond à un cas divergent par définition (instable) et 
 ne sera donc pas traité.
 %-------------------------------------------------------------------------------
@@ -500,7 +475,6 @@ La sortie dans le domaine de Laplace s'écrit :
 \[
 S(p)=\dfrac{K\omega^2_0}{(p-p_1)(p-p_2)}
 \]
-%\marginnote{$\dfrac{b-a}{(p+a)(p+b)}\rightarrow e^{-at}-e^{-bt}$}[-1em]
 La transformée de Laplace inverse de $S(p)$ (cf. ligne 16 du tableau 
 de l'\cref{annexe-lap}), nous donne la forme générale de la réponse 
 impulsionnelle d'un système du second ordre en régime apériodique:
@@ -556,7 +530,7 @@ posons $p_1=-1/\tau$, la réponse devient :
 La sortie dans le domaine de Laplace s'écrit :
 \[
 S(p)=\dfrac{K\omega^2_0}{(p-p_1)(p-p_2)} = 
-\dfrac{\omega^2_0}{(p+\xi\omega_0-j\omega_0\sqrt{1-\xi^2})
+\dfrac{K\omega^2_0}{(p+\xi\omega_0-j\omega_0\sqrt{1-\xi^2})
 (p+\xi\omega_0+j\omega_0\sqrt{1-\xi^2})}
 \]
 en posant $\sigma=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$, 
@@ -598,7 +572,7 @@ où $E(p)=\dfrac{E_0}{p}$ est une entrée échelon.
 \'Etudions la forme analytique des réponses indicielles pour les différents 
 régimes du système du second ordre. 
 \`A l'aide du théorème de la valeur finale, 
-il est dors et déjà possible de déterminer la valeur finale de la réponse
+il est dès à présent possible de déterminer la valeur finale de la réponse
 indicielle quelque soit le régime.
 \[
 s(\infty)=\lim\limits_{p\to 0} pS(p) = KE_0
@@ -613,11 +587,6 @@ S(p)=\dfrac{K\omega^2_0}{(p-p_1)(p-p_2)}\cdot\dfrac{E_0}{p}
 La transformée de Laplace inverse de $S(p)$ (cf. ligne 19 du 
 tableau de l'\cref{annexe-lap}), nous donne la forme générale de la 
 réponse indicielle d'un système du second ordre en régime apériodique:
-%\[
-%s(t)=\dfrac{KE_0\omega^2_0}{p_1p_2}\left(1+\dfrac{1}{p_1-p_2}
-%(p_2e^{p_1t}-p_1e^{p_2t})\right)
-%\]
-%et en réarrangant les termes : 
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
 s(t)&=KE_0\left(1+\dfrac{1}{p_1-p_2}\left(p_2e^{p_1t}-p_1e^{p_2t}\right)\right)
@@ -662,18 +631,6 @@ en posant $p_1=-\dfrac{1}{\tau}$, on obtient:
 \paragraph{Dans le cas $0<\xi<1$ (régime pseudo-périodique)} 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 La sortie $S(p)$ dans le domaine de Laplace s'écrit :
-%\[
-%S(p)=\dfrac{\omega^2_0}{(p-p_1)(p-p_2)}\cdot\dfrac{1}{p} 
-%= \dfrac{\omega^2_0}{(p-\xi\omega_0-j\omega_0\sqrt{1-\xi^2})
-%(p-\xi\omega_0+j\omega_0\sqrt{1-\xi^2})}\cdot\dfrac{1}{p}
-%\]
-%en posant $\sigma=\xi\omega_0$ et $\omega_d=\omega_0\sqrt{1-\xi^2}$ ,
-%$S(p)$ devient :
-%\[
-%S(p)=\dfrac{\omega^2_0}{(p-\sigma-j\omega_d)(p-\sigma+j\omega_d)}
-%\cdot\dfrac{1}{p} = \dfrac{\omega^2_0}{(p-\sigma)^2+\omega^2_d}
-%\cdot\dfrac{1}{p}
-%\]
 \[
 S(p)=\dfrac{K\omega^2_0}{(p+\sigma)^2+\omega^2_d}\cdot\dfrac{E_0}{p}
 \]
@@ -757,17 +714,13 @@ du second ordre en régime pseudo-périodique s'écrit :
            \sin{(\omega_d t+\phi)}\right)\label{eq-2-3_2nd} 
 \end{bequation}
 %-------------------------------------------------------------------------------
-%La valeur finale est obtenue pour 
-%\[
-%s(\infty)=\lim\limits_{p\to 0}pS(p)
-%\]
 %-------------------------------------------------------------------------------
 \begin{figure}[!t]
     \centering
     \includegraphics[width=0.8\textwidth]{2nd_pp-chap_model.pdf}
     \caption{Réponse indicielle d'un système du second ordre en régime 
              pseudo-périodique pour différentes valeurs du taux d'amortissement 
-             $\xi$ (\Cref{eq-1er_ramp}) avec $\omega_0=1$. \label{fig-2nd_pp}}
+             $\xi$ (\Cref{eq-2-3_2nd}) avec $\omega_0=1$. \label{fig-2nd_pp}}
 \end{figure}
 %-------------------------------------------------------------------------------
 Il est maintenant possible d'interpréter les différentes grandeurs 
@@ -778,7 +731,6 @@ La~\cref{fig-2nd_pp} présente cette réponse indicielle du régime
 pseudo-périodique pour différentes valeurs du taux d'amortissement pour 
 une pulsation propre $\omega_0=1$. Nous constatons que comme attendu, 
 l'amplitude des oscillations augmente lorsque le taux d'amortissement diminue.
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Dépassement et temps de réponse à 5\%}\index{Depassement@Dépassement}\index{Systeme du second ordre@Système du second ordre!depassement@dépassement}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -980,7 +932,7 @@ par identification on obtient:
 \[
 A=KE_0\dfrac{2}{p_1}
 \]
-et en utilisant la parité de la fonction $C=-A$.
+et, par identification du terme en $p^3$, $C=-A$.
 
 La sortie $S(p)$ devient alors :
 \[
@@ -1100,7 +1052,7 @@ s(t)=KE_0\left(t-\dfrac{2\xi}{\omega_0}+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Dans le cas où l'équation différentielle est de la forme 
 \[
-\devi{s(t)}{2}+\omega_0^2 s(t)=Ke(t)
+\devi{s(t)}{2}+\omega_0^2 s(t)=K\omega_0^2e(t)
 \]
 c'est à dire sans amortissement ($\xi=0$), on se retrouve alors dans le 
 cas classique de l'oscillateur harmonique.
@@ -1110,7 +1062,7 @@ ce chapitre permet également de décrire ce modèle important.
 
 La fonction de transfert de l'équation différentielle précédente s'écrit :
 \[
-H(p)=\dfrac{S(p)}{E(p)}=\dfrac{K}{p^2+\omega_o^2}
+H(p)=\dfrac{S(p)}{E(p)}=\dfrac{K\omega_0^2}{p^2+\omega_0^2}
 \]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Réponse impulsionnelle}
@@ -1118,15 +1070,14 @@ H(p)=\dfrac{S(p)}{E(p)}=\dfrac{K}{p^2+\omega_o^2}
 La réponse impulsionnelle d'un oscillateur harmonique est, dans le domaine 
 de Laplace, donnée par 
 \[
-S(p)=\dfrac{KE_0}{p^2+\omega_o^2}
+S(p)=\dfrac{KE_0\omega_0^2}{p^2+\omega_0^2}
 \]
 La réponse dans le domaine temporel est donnée par :
 \[
-s(t)=\laplace{S(p)}=\dfrac{KE_0}{\omega_0}\sin{\omega_0t}
+s(t)=\laplacei{S(p)}=KE_0\omega_0\sin{\omega_0t}
 \]
-Ce qui correspond bien à l'oscillation incessante d'un oscillateur non amortie
+Ce qui correspond bien à l'oscillation incessante d'un oscillateur non amorti
 que l'on a déplacé de son état d'équilibre.
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1134,10 +1085,6 @@ que l'on a déplacé de son état d'équilibre.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%Dans cette partie, nous allons présenter des modèles théoriques particuliers 
-%qui physiquement ne se retrouveront jamais seuls. Cependant, nous aurons
-%la possibilité de les rencontrer conjointement avec les modèles du premier 
-%et du second ordre.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Gain pur}
@@ -1217,7 +1164,8 @@ Sa fonction de transfert est de la forme :
 H(p)=\dfrac{S(p)}{E(p)}=Kp
 \end{bequation}
 %-------------------------------------------------------------------------------
-La \textbf{réponse impulsionnelle} d'un dérivateur n'est pas définie. 
+La \textbf{réponse impulsionnelle} d'un dérivateur est $K\delta'(t)$, la 
+dérivée de l'impulsion de Dirac (au sens des distributions). 
 La \textbf{réponse indicielle} est une impulsion de Dirac, par 
 définition de la dérivée d'un échelon :
 \[
@@ -1231,7 +1179,7 @@ s(t)=K\delta(t)
 \index{Retard pur}
 Un système régi par l'équation différentielle :
 \[
-s(t)=e(t-\tau)
+s(t)=Ke(t-\tau)
 \]
 est dit à retard pur et sa fonction de transfert est de la forme :
 %-------------------------------------------------------------------------------
@@ -1241,7 +1189,6 @@ est dit à retard pur et sa fonction de transfert est de la forme :
 %-------------------------------------------------------------------------------
 Les réponses temporelles sont donc de mêmes natures que 
 leurs sollicitations, elles sont simplement retardées de $\tau$.
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1249,7 +1196,7 @@ leurs sollicitations, elles sont simplement retardées de $\tau$.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-Nous venons d'analyser un grand nombre de systèmes modèles d'ordre $n<2$. 
+Nous venons d'analyser un grand nombre de systèmes modèles d'ordre $n\leq2$. 
 Nous allons ici généraliser l'approche pour l'étude de systèmes d'ordre 
 supérieur à deux.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1290,7 +1237,9 @@ les exposants d'être négatifs, soit alors la forme plus condensée :
 où $n_i$ et $n_j$ peuvent être positifs et négatifs. 
 
 Après décomposition en éléments simples, $H(p)$ s'écrit sous la forme 
-d'une somme de systèmes du 1er et second ordre.
+d'une somme de systèmes du 1er et second ordre, lorsque les pôles sont 
+simples (un pôle multiple $p_i$ d'ordre $k$ ajoute des termes en 
+$1/(p-p_i)^l$, $l\leq k$).
 \[
 H(p)=\sum_i H_i(p)
 \]
@@ -1352,8 +1301,7 @@ La stabilité, elle, exige que tous les pôles soient à partie réelle
 strictement négative : un seul pôle instable suffit à rendre le système 
 instable. 
 L'influence des pôles dominants seront traités lors de l'étude 
-de chacune des performances attendues par non système asservi.
-%\newpage
+de chacune des performances attendues par notre système asservi.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1361,8 +1309,6 @@ de chacune des performances attendues par non système asservi.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%La modèles de \gls{slci} Nous venons de voir les différents types de modèles 
-%mathématiques et leurs caractéristiques. Ces modèles sont 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Formule de Bureau}\index{Identification!formule de Bureau}
