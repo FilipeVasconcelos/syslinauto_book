@@ -82,7 +82,7 @@ $C(p)$ et sa représentation en schéma-bloc comme ci-dessous.
 \end{center}
 %-------------------------------------------------------------------------------
 Cependant, il existe différentes façon de placer un correcteur dans un 
-asservissement. Si il est vraie qu'un asservissement présente toujours une
+asservissement. S'il est vrai qu'un asservissement présente toujours une
 boucle de contre-réaction, \textbf{la correction peut se faire soit en série, 
 soit en réaction ou soit dans une structure mixte (appelée série-réaction)}.
 À noter, que c'est la correction en série qui est la plus fréquemment rencontrée
@@ -130,9 +130,10 @@ Le schéma-bloc de cette correction est donnée ci-dessous :
 \end{center}
 %-------------------------------------------------------------------------------
 Attention, le correcteur ne se trouve pas dans la
-chaîne de retour (ce qui aurait un effet très peu différent de la 
-correction en série puisque la fonction de transfert en boucle ouverte serait
-alors la même)  
+chaîne de retour. Placé dans la chaîne de retour, il donnerait la même 
+fonction de transfert en boucle ouverte qu'en série, mais une fonction de 
+transfert en boucle fermée différente (le correcteur n'apparaîtrait plus au 
+numérateur).
 
 En appliquant une nouvelle fois l'algèbre de bloc à cette correction, on
 obtient les relations suivantes pour les fonctions de transfert en boucle 
@@ -159,15 +160,6 @@ en correction en série et réaction.
     [width=0.6\textwidth]{correction_serie-reaction_chap_correction.pdf}
 \end{center}
 %-------------------------------------------------------------------------------
-%\[
-%    U(p)=C_1(p)\epsilon(p)-C_2(p)S(p)
-%\]
-%\[
-%    H_{BO}(p)=\dfrac{C_1(p)H(p)}{1+C_2(p)H(p)}
-%\]
-%\[
-%    H_{BF}(p)=\dfrac{C_1(p)H(p)}{1+C_1(p)H(p)+C_2(p)H(p)}
-%\]
 Nous envisagerons que la correction en série par la suite.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -323,7 +315,7 @@ met en évidence les propriétés suivantes :
         \quad\text{ou}\quad
         \left|C_{\text{D}}(\jw)\right|_{dB}=20\log\tau_d+20\log\omega
     \]
-    Le gain augumente avec une pente de $20$ dB/décade.
+    Le gain augmente avec une pente de $20$ dB/décade.
     \item \textbf{Phase} :
     \[
         \arg{C_{\text{D}}(\jw)}=+\dfrac{\pi}{2}\quad\forall\omega.
@@ -368,8 +360,6 @@ d'un filtre passe-bas.}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%Comme leurs noms l'indiquent, les correcteurs composés combinent plusieurs
-%des correcteurs élémentaires présentés précédemment
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Correcteur PI}
@@ -394,10 +384,10 @@ telle que :
 La fonction de transfert de ce correcteur peut donc s'écrire :
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
-    C_{\text{PI}}=k_p\left(\dfrac{1+\tau_i p}{\tau_i p}\right)
+    C_{\text{PI}}(p)=k_p\left(\dfrac{1+\tau_i p}{\tau_i p}\right)
 \end{bequation}
 %-------------------------------------------------------------------------------
-Le diagramme de Bode de ce correcteur, représenté ci-dessus,
+Le diagramme de Bode de ce correcteur, représenté ci-dessous,
 met en évidence les propriétés suivantes :
 %-------------------------------------------------------------------------------
 \begin{itemize}
@@ -424,8 +414,6 @@ met en évidence les propriétés suivantes :
     \[
         \arg C_{\text{PI}}(\jw)\approx 0.
     \]
-    %La phase évolue donc progressivement entre $-\dfrac{\pi}{2}$ et $0$ 
-    %autour de la pulsation de coupure $\omega_i=\dfrac{1}{\tau_i}$.
 \end{itemize}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
@@ -474,13 +462,13 @@ telle que :
 La fonction de transfert de ce correcteur peut donc s'écrire :
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
-    C_{\text{PD}}=k_p\left(1+\tau_d p\right)
+    C_{\text{PD}}(p)=k_p\left(1+\tau_d p\right)
 \end{bequation}
 %-------------------------------------------------------------------------------
 À l'instar du correcteur dérivé élémentaire, le correcteur composé PD présente
 une forme approchée/filtrée :
 \[
-    C_{\text{PD}}=k_p\dfrac{1+\tau_d p}{1+\tau p}
+    C_{\text{PD}}(p)=k_p\dfrac{1+\tau_d p}{1+\tau p}
 \]
 avec $\tau\ll\tau_d$.
 
@@ -581,7 +569,7 @@ ou encore
     \omega_m=\dfrac{1}{\sqrt{a}\tau}
 \]
 Pour $k_p=1$, $a=5$ et $\tau=1$ on a alors 
-$\omega_m=\SI{1}{\sqrt{5}}\sim\SI{0.44}{\radian\per\second}$.
+$\omega_m=1/\sqrt{5}\sim\SI{0.44}{\radian\per\second}$.
 \[
     \phi(\omega)=\arg{(C_{\text{AP}}(\jw))}
                 =\arctan{a\tau\omega_m}-\arctan{\tau\omega_m}
@@ -624,22 +612,16 @@ puisque $\tau^2\omega_m^2=\dfrac{1}{a}$.
 \subsubsection*{Exemple d'application du correcteur à avance de phase}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\emph{Remarque : Dans cet exercice, on utilisera Scilab pour tracer les 
-%réponses harmoniques et temporelles des fonctions de transfert en 
-%boucle ouverte et/ou boucle fermée lorsque celles-ci sont nécessaires.}
 On se donne un procédé de fonction de transfert $H(p)$ telle que
 \[
     H(p)=\dfrac{1}{p(p+0.2)}
 \]
 dans une boucle de contre-réaction unitaire.
 
-On souhaite corrigé ce système pour qu'il présente une marge de stabilité de
+On souhaite corriger ce système pour qu'il présente une marge de phase de
 \SI{55}{\degree}, un temps de réponse à 5\% de moins de \SI{5}{\second} et 
 un premier dépassement inférieur à 20\% pour la réponse indicielle.
-%a=6 \tau=0.4
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\question{\textbf{Que peut-on dire de la précision, la rapidité, le dépassement
-%et la stabilité du système en boucle fermée sans correction.}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-------------------------------------------------------------------------------
 \begin{itemize}
@@ -675,8 +657,6 @@ de Bode de la boucle ouverte non corrigée.
 %-------------------------------------------------------------------------------
 On utilise maintenant un correcteur à avance de phase.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\question{\textbf{Déterminer les paramètres $a$ et $\tau$ du correcteur 
-%tel que la marge de phase finale soit de l'ordre de \SI{55}{\degree}}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 On cherche $\phi_m$ tel que
 \[
@@ -702,7 +682,7 @@ ou encore
 \[
     \tau=\dfrac{1}{\sqrt{a}\omega_{0\text{dB}}}=\SI{0.43}{\second}
 \]
-Traçons le diagramme de Bode de la boucle fermée corrigée pour $K_P=1$
+Traçons le diagramme de Bode de la boucle ouverte corrigée pour $K_P=1$
 %-------------------------------------------------------------------------------
 \begin{center}
     \includegraphics
@@ -716,6 +696,8 @@ On a alors
 \[
     K_P=10^{-\dfrac{7.16}{20}}=0.44
 \]
+(lecture graphique ; le calcul exact du gain à $\omega_{0\text{dB}}$ donne 
+\SI{7.35}{\dB}, soit $K_P\approx0.43$).
 Avec cette valeur, la simulation donne $M_\phi=\SI{54.9}{\degree}$ et un 
 dépassement de 17,5\%, mais un temps de réponse à 5\% de \SI{5.04}{\second}, 
 juste au-dessus de l'exigence. Un léger ajustement du gain, $K_P=0.46$, 
@@ -724,8 +706,6 @@ $t_{5\%}=\SI{4.86}{\second}$ : la méthode fournit un point de départ, que
 l'on affine ensuite par simulation.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\question{\textbf{Comparer les réponses indicielles du système 
-%corrigé et non corrigé}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 On trace maintenant la réponse indicielle pour le système corrigé pour observer
 que les exigences du cahier des charges sont bien respectées.
@@ -763,7 +743,7 @@ est donnée par :
     \omega_m=\dfrac{1}{\sqrt{\beta}\tau}
 \]
 Pour $k_p=1$, $\beta=5$ et $\tau=1$ on a alors 
-$\omega_m=\SI{1}{\sqrt{5}}\sim\SI{0.44}{\radian\per\second}$.
+$\omega_m=1/\sqrt{5}\sim\SI{0.44}{\radian\per\second}$.
 \[
     \phi(\omega)=\arg{(C_{\text{RP}}(\jw))}
                 =\arctan{\tau\omega_m}-\arctan{\beta\tau\omega_m}
@@ -805,7 +785,6 @@ puisque $\tau^2\omega_m^2=\dfrac{1}{\beta}$.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\index{Correcteur!Proportionnel Integral Derive (PID)@Proportionnel Intégral Dérivé (PID)}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{PID idéal}
@@ -860,7 +839,10 @@ de transfert :
                \dfrac{1+a\tau_a p}{1+\tau_a p}
 \end{bequation}
 %-------------------------------------------------------------------------------
-avec $a>1$ et $\beta>1$. On prendra $a=\beta$.
+avec $a>1$ et $\beta>1$. On prendra $a=\beta$ : l'atténuation $1/\beta$ 
+apportée en haute fréquence par la partie retard est alors exactement 
+compensée par le gain $a$ de la partie avance, de sorte que le correcteur a 
+le même gain $k_p$ en basse et en haute fréquence.
 %-------------------------------------------------------------------------------
 \begin{center}
 \includegraphics
