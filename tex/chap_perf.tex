@@ -68,8 +68,9 @@ de $\epsilon(t)$ ou encore en appliquant le théorème de la valeur finale :
 	            =\lim\limits_{p\to 0} p\big(E(p)-S(p)\big)
 \end{bequation}
 %-------------------------------------------------------------------------------
-Rappelons que pour pouvoir appliquer ce théorème la valeur finale doit 
-être finie ou en d'autre mot le système doit être stable.
+Rappelons que pour pouvoir appliquer ce théorème tous les pôles de 
+$p\epsilon(p)$ doivent être à partie réelle strictement négative (en 
+particulier, le système bouclé doit être stable).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Précision en boucle ouverte}
@@ -225,7 +226,7 @@ Pour une telle entrée, l'erreur statique devient :
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
 \epsilon_s=\lim\limits_{p\to 0}\dfrac{p^\alpha}{p^\alpha+K}\dfrac{2E_0}{p^2}
-          =\dfrac{p^{\alpha-2}}{p^\alpha+K}2E_0 
+          =\lim\limits_{p\to 0}\dfrac{p^{\alpha-2}}{p^\alpha+K}2E_0 
 \end{bequation}
 %-------------------------------------------------------------------------------
 Dans le cas d'un système de classe $\alpha<2$ en boucle ouverte, 
@@ -381,7 +382,7 @@ Dans un tel cas $H_1(p)=1$ et $H_2(p)=\dfrac{1}{p(p+1)}$. Ainsi,
 l'erreur due à la perturbation est donnée par :
 \[
 \epsilon_P=\lim\limits_{p\to0}p\epsilon_P(p)=
-\lim\limits_{p\to0}\dfrac{e^{-\tau p}}{p(p+1)+1}P_0=-P_0
+\lim\limits_{p\to0}-\dfrac{e^{-\tau p}}{p(p+1)+1}P_0=-P_0
 \]
 L'erreur statique de position totale est donc non nulle. La perturbation
 n'est pas rejetée comme on peut le voir sur la simulation de la réponse
@@ -402,7 +403,7 @@ temporelle globale de ce système (cf.~\cref{fig-pert1}).
 Dans un tel cas $H_1(p)=\dfrac{1}{p}$ et $H_2(p)=\dfrac{1}{(p+1)}$. Ainsi, 
 l'erreur due à la perturbation est donnée par :
 \[
-\epsilon_P=\lim\limits_{p\to0}\dfrac{pe^{-\tau p}}{p(p+1)+1}P_0=0
+\epsilon_P=\lim\limits_{p\to0}-\dfrac{pe^{-\tau p}}{p(p+1)+1}P_0=0
 \]
 L'erreur statique de position totale est donc nulle. La perturbation
 est rejetée, comme on peut le voir sur la simulation de la réponse
@@ -490,7 +491,6 @@ faibles plus le système sera rapide.}
              dans le cas d'un réponse temporelle avec pseudo-oscillations}
 \end{figure}
 %-------------------------------------------------------------------------------
-%\clearpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Système du premier ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -571,8 +571,6 @@ la~\cref{fig-2nd_temps_reponse_1}.
              (rouge) le temps de montée $t_m$.
              Ces deux temps sont donnés en unité réduite
              par rapport la pulsation propre $\omega_0$.
-             %Le minimum du temps de réponse à 5\% est atteint pour $\xi\sim0.7$
-             %pour lequel $\omega_0\cdot t_{5\%}\sim3$.
              Le droite en pointillé représente l'équation approchée 
              $t_{5\%}\cdot\omega_0\sim\dfrac{3}{\xi}$ pour les faibles valeurs 
              de $\xi$.
@@ -619,15 +617,13 @@ t_{M}\cdot\omega_0=
 \end{bequation}
 %-------------------------------------------------------------------------------
 Remarquons que pour le temps de réponse à 5\% minimal, le temps de montée à 
-la valeur finale réduit sont proche. \textbf{Autrement dit, pour $\xi\sim0.7$ 
-on a :
-\[
-t_{M}=t_{5\%}
-\]}
+la valeur finale réduit et le temps de réponse réduit sont proches. 
+\textbf{Autrement dit, pour $\xi\sim0.7$, $t_M$ et $t_{5\%}$ sont du même 
+ordre} ($t_M\omega_0\approx3.3$ et $t_{5\%}\omega_0\approx2.9$).
 La~\cref{fig-2nd_temps_reponse_2} présente le temps de montée à 
 la valeur finale réduit $t_M$ en fonction de $\xi$ comme donné par 
 la relation~\cref{eq-tM}. On observe~\cite{granjon2015automatique} que pour 
-des valeurs courantes de $\xi$, il est possible d'encadré la valeur de 
+des valeurs courantes de $\xi$, il est possible d'encadrer la valeur de 
 $t_M\omega_0$ entre 2 et 4. Pour ces valeurs de $\xi$, on utilisera la 
 relation approchée 
 \[
@@ -651,7 +647,7 @@ relation approchée
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 À l'instar des systèmes du premier ordre, nous avons montré 
 au~\cref{chap-asservis} que les paramètres de la~\gls{ftbf} d'un système 
-du second ordre $K_{BF}$, $\xi_{BF}$ et $\omega_{0,BF})$ peuvent 
+du second ordre ($K_{BF}$, $\xi_{BF}$ et $\omega_{0,BF}$) peuvent 
 être obtenues à partir des paramètres de la~\gls{ftbo}. Notamment, nous avons
 montré les relations suivantes :
 %-------------------------------------------------------------------------------
@@ -689,7 +685,6 @@ en boucle fermée.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\subsubsection{Définition de la bande passante à -x\si{\dB}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 L'intervalle des fréquences allant des basses fréquences à la 
 fréquence donnant un lieu à un gain de -x\si{\dB} est appelée la bande 
@@ -798,9 +793,6 @@ la rapidité d'un système que se soit en boucle ouverte ou en boucle fermée.
 \input{tex/exercices_chap_perf.tex}
 \setcounter{numexos}{0}
 \normalsize
-%\newpage
-%\restoregeometry
-%\captionsetup{width=0.9\linewidth}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
