@@ -102,7 +102,7 @@ le système d'équations  :
 %-------------------------------------------------------------------------------
 \begin{align*}
     S_1(p) &= H_{11}(p) E_1(p) + H_{12}(p) E_2(p) \\
-    S_2(p) &= H_{11}(p) E_1(p) + H_{22}(p) E_2(p)
+    S_2(p) &= H_{21}(p) E_1(p) + H_{22}(p) E_2(p)
 \end{align*}
 %-------------------------------------------------------------------------------
 ou dans sa forme matricielle, 
@@ -342,9 +342,12 @@ Pour laquelle, on reconnaît la fonction de transfert $H(p)=\frac{S(p)}{E(p)}$ :
 Ce résultat nous permet d'extrapoler un résultat important de l'approche 
 fréquentielle aux propriétés de la matrice $\boldsymbol{A}$. En effet, les
 valeurs propres\index{Representation d'etat@Représentation d'état!valeurs propres} de $\boldsymbol{A}$ sont telles que 
-$\left(p\boldsymbol{I}-\boldsymbol{A}\right)=\boldsymbol{0}$. Puisque ce terme 
-se trouve au dénominateur de la fonction de transfert~\cref{eq-passageFT-RE},
-les valeurs propres se trouvent être les pôles du système dynamique de l'étude.
+$\det\left(p\boldsymbol{I}-\boldsymbol{A}\right)=0$. Puisque ce 
+déterminant se trouve au dénominateur de la fonction de 
+transfert~\cref{eq-passageFT-RE}, les pôles du système dynamique sont 
+des valeurs propres de $\boldsymbol{A}$. La réciproque n'est vraie que si 
+aucune simplification n'a lieu entre numérateur et dénominateur 
+(réalisation minimale, c'est-à-dire commandable et observable).
 
 Tous les résultats obtenus sur les pôles de la fonction de transfert peuvent
 être extrapolés aux valeurs propres de la matrice d'évolution $\boldsymbol{A}$.
