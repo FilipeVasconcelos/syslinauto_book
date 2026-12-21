@@ -27,7 +27,7 @@ de première année du cycle ingénieur.
   mkdir -p "$d" && cp -r /tmp/texmf-fmv/tex/latex/* "$d"
   ```
   Vérification : `kpsewhich tikzfmv.sty` doit afficher un chemin.
-- Avec une installation TeX Live partielle (paquets Debian/Ubuntu), il faut au minimum : `texlive-latex-extra texlive-science texlive-lang-french texlive-pictures texlive-fonts-extra texlive-font-utils texlive-bibtex-extra`.
+- Avec une installation TeX Live partielle (paquets Debian/Ubuntu), il faut au minimum : `texlive-latex-extra texlive-science texlive-lang-french texlive-pictures texlive-fonts-extra texlive-font-utils texlive-bibtex-extra`, ainsi que `ghostscript` (conversion des figures EPS).
 
 ### Compiler une partie du livre
 Pour ne compiler que certains chapitres, écrire la ligne `\includeonly{...}` voulue dans un fichier `includeonly.local` (ignoré par git) au lieu de décommenter `syslinauto.tex` :
