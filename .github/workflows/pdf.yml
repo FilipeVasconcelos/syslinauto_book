@@ -18,7 +18,7 @@ jobs:
       - name: TeX Live et Pygments
         run: |
           sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
             texlive-latex-extra texlive-science texlive-lang-french texlive-pictures \
             texlive-fonts-extra texlive-font-utils texlive-bibtex-extra python3-pygments ghostscript make
 
