@@ -2,10 +2,25 @@
 # Échoue si une référence est indéfinie, un label dupliqué ou si bibtex signale une erreur.
 name: PDF
 
+# Lancée sur les PR (pas quand seuls des fichiers de documentation changent).
+# Sur master, elle ne tourne que si les figures TikZ, le préambule ou ce fichier
+# changent, et seulement pour remplir le cache des figures (les caches d'une PR
+# ne sont pas visibles des autres PR, ceux de master le sont). Lancement manuel
+# possible (Run workflow).
 on:
   push:
     branches: [master]
+    paths:
+      - 'tikz_standalone/**'
+      - 'preamble/**'
+      - 'makefile_standalone'
+      - '.github/workflows/pdf.yml'
   pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'README*'
+      - 'TODO*'
+      - '.gitignore'
   workflow_dispatch:
 
 jobs:
@@ -15,12 +30,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Les paquets .deb téléchargés sont gardés en cache : apt ne les retélécharge pas.
+      - name: Cache apt
+        uses: actions/cache@v4
+        with:
+          path: ~/apt-archives
+          key: apt-ubuntu-24.04-texlive-v1
+
       - name: TeX Live et Pygments
         run: |
+          sudo mkdir -p ~/apt-archives && sudo cp -n ~/apt-archives/*.deb /var/cache/apt/archives/ 2>/dev/null || true
           sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            -o Dpkg::Options::=--force-unsafe-io -o APT::Keep-Downloaded-Packages=true \
             texlive-latex-extra texlive-science texlive-lang-french texlive-pictures \
             texlive-fonts-extra texlive-font-utils texlive-bibtex-extra python3-pygments ghostscript make
+          sudo cp -n /var/cache/apt/archives/*.deb ~/apt-archives/ 2>/dev/null || true
+          sudo chown -R "$USER" ~/apt-archives
 
       - name: Packages locaux (preamble/ et FilipeVasconcelos/texmf)
         run: |
@@ -31,17 +57,34 @@ jobs:
           cp preamble/*.sty "$d"
           kpsewhich tikzfmv.sty tcoloresme.sty
 
+      # Les 422 figures ne sont recompilées que si leurs sources, le préambule
+      # ou le dépôt texmf ont changé.
+      - name: Version de texmf
+        id: texmf
+        run: echo "sha=$(git -C /tmp/texmf-fmv rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache des figures TikZ
+        id: tikz
+        uses: actions/cache@v4
+        with:
+          path: figtikz/*.pdf
+          key: tikz-${{ steps.texmf.outputs.sha }}-${{ hashFiles('tikz_standalone/**', 'preamble/**', 'makefile_standalone') }}
+
       - name: Figures TikZ
+        if: steps.tikz.outputs.cache-hit != 'true'
         run: make -f makefile_standalone -j"$(nproc)"
 
       - name: Livre complet
+        if: github.event_name != 'push'
         run: |
           rm -f includeonly.local
-          make pdf bibtex makeindex makeglossaries
+          pdflatex -shell-escape -interaction=nonstopmode syslinauto
+          make bibtex makeindex makeglossaries
           pdflatex -shell-escape -interaction=nonstopmode syslinauto
           pdflatex -shell-escape -interaction=nonstopmode syslinauto
 
       - name: Contrôles
+        if: github.event_name != 'push'
         run: |
           status=0
           if grep -q "error message" syslinauto.blg; then
@@ -57,7 +100,7 @@ jobs:
           exit $status
 
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && github.event_name != 'push'
         with:
           name: syslinauto-pdf
           path: |
