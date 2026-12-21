@@ -92,7 +92,6 @@ Avec cette terminologie, une atténuation du gain d'une réponse harmonique de
 \SI{-20}{\dB} lorsque la pulsation augmente d'un facteur 10, se dira 
 \SI{-20}{\dB\per\dec} ou \SI{-6}{\dB\per\oct}.
 
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -235,40 +234,15 @@ plus de détails sur la fonction
      {\texttt{bode}}.
 Il est également possible d'installer un add-on pour le tracer des diagrammes 
 de Bode asymptotiques.
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\section{Tracé d'un diagramme de Bode avec Scilab}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%Deux fonctions permettent de tracer un diagramme de Bode avec Scilab.
-%-------------------------------------------------------------------------------
-%\begin{itemize}
-%    \item \verb?bode(syslin,fMin,fMax)? trace le diagramme de Bode réel. 
-%          Cette fonction prend pour argument \verb?sys? un système linéaire 
-%          comme défini à l'~\Cref{annexe-scilab}, \verb?fMin? et \verb?fMax? 
-%          une fréquence minimal et maximal (en \si{\hertz} sauf si un 
-%          4ème argument est donné). 
-%    \item \verb?bode_asymp(syslin,fMin,fMax)? trace le diagramme asymptotique.
-%\end{itemize}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
-%\begin{Scilabcode}
-%scf(grf);clf(grf);grf=grf+1;
-%fMin =0.01,fMax=100;
-%p=poly(0,'p')
-%PremierOrdre=syslin('c',[1],[1+p])
-%//-----------------------------------
-%// diagrammme de Bode
-%//-----------------------------------
-%bode(PremierOrdre,fMin,fMax,"rad");
-%// ----------------------------------
-%// diagrammme de Bode asymptotique
-%//-----------------------------------
-%bode_asymp(PremierOrdre,fMin,fMax);
-%\end{Scilabcode}
+%-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
