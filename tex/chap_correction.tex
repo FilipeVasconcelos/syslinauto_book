@@ -326,9 +326,9 @@ met en évidence les propriétés suivantes :
     Le gain augumente avec une pente de $20$ dB/décade.
     \item \textbf{Phase} :
     \[
-        \arg{C_{\text{I}}(\jw)}=-\dfrac{\pi}{2}\quad\forall\omega.
+        \arg{C_{\text{D}}(\jw)}=+\dfrac{\pi}{2}\quad\forall\omega.
     \]
-    Le correcteur intégral introduit donc une avance de phase constant.
+    Le correcteur dérivé introduit donc une avance de phase constante.
 \end{itemize}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
@@ -634,7 +634,7 @@ On se donne un procédé de fonction de transfert $H(p)$ telle que
 dans une boucle de contre-réaction unitaire.
 
 On souhaite corrigé ce système pour qu'il présente une marge de stabilité de
-\SI{55}{\degree}, un temps de réponse à 5\% de moins de \SI{5}{\second} et 
+\SI{55}{\degree}, un temps de réponse à 5\% de moins de \SI{6}{\second} et 
 un premier dépassement inférieur à 20\% pour la réponse indicielle.
 %a=6 \tau=0.4
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -876,14 +876,14 @@ avec $a>1$ et $\beta>1$. On prendra $a=\beta$.
 %-------------------------------------------------------------------------------
 \begin{center}
 \renewcommand{\arraystretch}{1.1}
-\begin{tabular}{|c|c|c|c|c|}
+\begin{tabular}{|c|c|c|c|}
 \hline
 Correcteur & $C(p)$ & Précision statique & Dynamique / stabilité \\
 \hline
 P      & $k_p$ & améliorée & rapidité ↑, stabilité ↓ si $K$ ↑ \\
 I      & $\dfrac{1}{\tau_ip}$ & erreur indicielle nulle 
        & lenteur ↑, stabilité ↓ \\
-D      & $k_p$ & = & amortissement ↑, stabilité ↑, bruit ↑ \\
+D      & $\tau_d p$ & = & amortissement ↑, stabilité ↑, bruit ↑ \\
 PI     & $k_p\!\left(1+\dfrac{1}{\tau_i p}\right)$ & erreur indicielle nulle 
        & compromis précision / stabilité \\
 PD     & $k_p(1+\tau_d p)$ & améliorée & amortissement ↑, rapidité ↑, bruit ↑ \\

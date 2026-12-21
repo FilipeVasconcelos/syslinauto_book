@@ -70,9 +70,8 @@ $\laplacei{F(p)}$ la transformée de Laplace inverse.
     si toutes les conditions initiales sont nulles.
     \item \emph{intégration} :
     \[
-        \laplace{\int_0^t f(u)du} = \dfrac{F(p)}{p} + \dfrac{g(0^-)}{p}
+        \laplace{\int_0^t f(u)du} = \dfrac{F(p)}{p}
     \]
-        avec :  $g(t)=\int_0^t f(u)du$
     \item \emph{théorème du retard en (t)} :
     \[
         \laplace{f(t-\tau)}=e^{-\tau p}F(p)
@@ -89,6 +88,7 @@ $\laplacei{F(p)}$ la transformée de Laplace inverse.
     \[
         \lim\limits_{t \to \infty} f(t)=\lim\limits_{p \to 0}\,p F(p)
     \]
+    si tous les pôles de $pF(p)$ sont à partie réelle strictement négative.
 \end{itemize}
 %-------------------------------------------------------------------------------
 \clearpage
@@ -203,8 +203,8 @@ $\laplacei{F(p)}$ la transformée de Laplace inverse.
     26 & 
     $\dfrac{\omega^2}{p(p^2+\omega^2)}$ 
     & $1-\cos\omega t$\\
-    27 & $\dfrac{\omega^2(p+z)}{p(p^2+\omega)^2}$ & 
-    $z-\sqrt{\dfrac{z^2+\omega^2}{\omega^2}}\cos{(\omega t+\phi)}$ 
+    27 & $\dfrac{\omega^2(p+z)}{p(p^2+\omega^2)}$ & 
+    $z-\sqrt{z^2+\omega^2}\cos{(\omega t+\phi)}$ 
     avec $\phi=\arctan{\dfrac{\omega}{z}}$\\
     %28 & $\dfrac{\omega}{p^2-\omega^2}$ & $\sinh{\omega t}$&\\[20pt]
     %29 & $\dfrac{p}{p^2-\omega^2}$ & $\cosh{\omega t}$&\\[20pt]

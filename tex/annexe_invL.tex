@@ -17,11 +17,13 @@
 Il existe une forme analytique de la transformée inverse basée sur
 la formule de Mellin-Fourier\cite{Ostertag}:
 \[
-s(t)=\laplacei{S(p)}=\int_{c-j\infty}^{c+j\infty} e^{pt}S(p)\dd{p}
+s(t)=\laplacei{S(p)}=\dfrac{1}{2\pi j}\int_{c-j\infty}^{c+j\infty} e^{pt}S(p)\dd{p}
 \]
 Cette inversion se fait donc par le biais d'une intégrale dans le plan
-complexe. Cette intégrale n'ayant pas de forme analytique, il n'est possible 
-d'approcher une solution qu'à l'aide d'outils numérique. 
+complexe. Pour une fraction rationnelle, le théorème des résidus donne cette 
+intégrale exactement : c'est ce que fait la décomposition en éléments 
+simples. Lorsque $S(p)$ n'est pas rationnelle, ou n'est connue que 
+numériquement, on approche la solution à l'aide d'outils numériques. 
 Dans cette annexe, nous discuterons deux implémentations en python de 
 deux de ces algorithmes : 
 l'algorithme de Gaver-Stehfest et l'algorithme fixe de Talbot comme présentés

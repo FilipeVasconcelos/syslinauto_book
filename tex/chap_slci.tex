@@ -234,8 +234,9 @@ l'aide d'un schéma-bloc ci-dessous
 \paragraph{Système stable}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \index{Systeme@Système!stable}
-Il existe deux définitions équivalentes de la stabilité pour 
-un système linéaire:
+Il existe deux définitions de la stabilité pour un système linéaire, 
+équivalentes lorsque la fonction de transfert ne présente pas de 
+simplification entre un pôle instable et un zéro :
 %-------------------------------------------------------------------------------
 \begin{itemize}
     \item \textbf{Un système est dit stable si à une entrée bornée le système 
@@ -929,7 +930,7 @@ en déduit $s(t)$ par la transformation inverse
 Il existe une forme analytique de la transformée inverse basée sur
 la formule de Mellin-Fourier\cite{Ostertag}:
 \[
-    s(t)=\laplacei{S(p)}=\int_{c-j\infty}^{c+j\infty} e^{pt}S(p)\dd{p}
+    s(t)=\laplacei{S(p)}=\dfrac{1}{2\pi j}\int_{c-j\infty}^{c+j\infty} e^{pt}S(p)\dd{p}
 \]
 L'intégration de celle-ci est difficile à mettre en œuvre\footnote{
 Il existe différentes méthodes numériques de transformée de Laplace 
@@ -1062,13 +1063,15 @@ par intégration par parties,
     \laplace{v(t)}&=\left[-\dfrac{1}{p}v(t)e^{-pt}\right]_0^{+\infty}
                           -\int_{0}^{+\infty}
                           -\dfrac{1}{p}e^{-pt}s(t)\dd{t} \\
-    &=\dfrac{1}{p}\int_{0}^{+\infty} e^{-pt}s(t)\dd{t}+\dfrac{s(0)}{p}
+    &=\dfrac{1}{p}\int_{0}^{+\infty} e^{-pt}s(t)\dd{t}
 \end{align*}
+puisque le terme entre crochets est nul ($v(0)=0$ et $e^{-pt}\to0$ 
+lorsque $t\to+\infty$)
 %-------------------------------------------------------------------------------
 ou encore
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
-    \laplace{\int_{0}^{t}s(\tau)\dd{\tau}}=\dfrac{S(p)}{p}+\dfrac{s(0)}{p}
+    \laplace{\int_{0}^{t}s(\tau)\dd{\tau}}=\dfrac{S(p)}{p}
 \end{bequation}
 %-------------------------------------------------------------------------------
 Remarquons alors que \textbf{intégrer dans le domaine temporel consiste à 
@@ -1239,7 +1242,7 @@ La transformée de Laplace de la fonction cosinus s'écrit :
 \laplace{\cos{\omega t}\cdot u(t)}&=\int_{0}^{+\infty}e^{-pt}
 \dfrac{e^{\jw t}+e^{-\jw t}}{2}\dd{t}\\
 &=\dfrac{1}{2}\int_{0}^{+\infty}e^{-(p-\jw)t}\dd{t} + 
-\dfrac{1}{2j}\int_{0}^{+\infty}e^{-(p+\jw)t}\dd{t} \\
+\dfrac{1}{2}\int_{0}^{+\infty}e^{-(p+\jw)t}\dd{t} \\
 &=\dfrac{1}{2}\left( \dfrac{1}{p-\jw}+\dfrac{1}{p+\jw}\right)\\
 &=\dfrac{p}{p^2+\omega^2}
 \end{align*}
@@ -1302,8 +1305,8 @@ d'entrée et $a_i,b_i\in\mathbb{R}$. L'équation est dite d'ordre $n$.
 \end{marginfigure}
 %-------------------------------------------------------------------------------
 Sous cette forme, cette équation différentielle constitue ce que l'on 
-nomme \textbf{la loi temporelle} du système. Sans perte de généralité, on ne 
-considérera dans un premier temps que les systèmes pour lesquels toutes les 
+nomme \textbf{la loi temporelle} du système. Dans un premier temps, on ne 
+considérera que les systèmes pour lesquels toutes les 
 \textbf{conditions initiales sont nulles}, appelées également les conditions 
 d'Heaviside
 \newpage
@@ -1445,6 +1448,7 @@ forme de la réponse $S(p)$ dans le domaine de Laplace.
     S(p)&= \dfrac{1-p^2}{p\left(p+1\right)^2}
 \end{align*}
 %-------------------------------------------------------------------------------
+Pour revenir dans le domaine temporel à l'aide du tableau des transformées 
 de Laplace usuels, nous allons décomposer cette
 fraction rationnelle en éléments simples (\Cref{annexe-DES}).
 \[

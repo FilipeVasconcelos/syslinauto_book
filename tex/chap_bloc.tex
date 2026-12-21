@@ -780,7 +780,7 @@ où
     \item $\Delta$ est le \textbf{déterminant du graphe}, donné par :
 %-------------------------------------------------------------------------------
         \begin{bequation}[ams align]
-        \Delta=1-\sum_i B_i-\sum_{i,j} B_iB_j - \sum_{i,j,k} B_iB_jB_k\ldots 
+        \Delta=1-\sum_i B_i+\sum_{i,j} B_iB_j - \sum_{i,j,k} B_iB_jB_k+\ldots 
         \end{bequation}
 %-------------------------------------------------------------------------------
         où les $B_i$ sont les gains des boucles du graphe de fluence, d'abord 
@@ -809,7 +809,8 @@ Ce graphe de fluence possède trois boucles de gain :
 \end{itemize}
 %-------------------------------------------------------------------------------
 et un parcours ouvert $H_1H_2H_3$ de déterminant $\Delta_k=1$. Les boucles 
-étant toutes disjointes, le déterminant du graphe est donc simplement 
+ayant toutes la branche $H_2$ en commun, elles ne sont pas disjointes et le 
+déterminant du graphe est donc simplement 
 donné par :
 \[
 \Delta=1-R_1H_1H_2+H_1H_2H_3+R_2H_2H_3

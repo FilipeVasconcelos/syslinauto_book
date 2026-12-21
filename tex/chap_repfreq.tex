@@ -439,10 +439,14 @@ usuels :
     \item[iii)] Déterminer le gain en décibel $G_{\si{\dB}}$ tel que 
         $G_{\si{\dB}}=20\log{G(\omega)}$.
     \item[iv)] \'Etablir la fonction de la phase $\phi(\omega)$ à partir de 
-        l'argument principale de $H(\jw)$.
-        \footnote{L'argument principale est l'argument d'un nombre complexe 
-        dans $[-\pi,\pi]$. On se reportera à l'\Cref{annexe-NC} pour plus 
-        de détails.}
+        l'argument de $H(\jw)$.
+        \footnote{L'argument d'un nombre complexe est défini à $2\pi$ près 
+        (\Cref{annexe-NC}). Pour la phase, on retient la détermination qui 
+        varie continûment avec $\omega$ et coïncide avec l'argument principal 
+        en basse fréquence : c'est la somme des arguments des facteurs de 
+        $H(\jw)$. Elle peut sortir de $]-\pi,\pi]$, par exemple pour un retard 
+        pur ($\phi=-\tau\omega$) ou un système d'ordre 3 (jusqu'à 
+        \SI{-270}{\degree}).}
     \item[v)] Si les fonctions $G(\omega)$ et $\phi(\omega)$ ne sont pas de 
           simples constantes, réaliser une étude
           asymptotique pour $\omega\rightarrow 0$ et 
@@ -536,7 +540,7 @@ pulsation de l'entrée.
 La fonction de transfert d'un dérivateur pur est de la forme $H(\jw)=K\jw$,
 le gain est donc simplement donné par 
 \[
-G(\omega)=|H(\jw)|=K\jw
+G(\omega)=|H(\jw)|=K\omega
 \] 
 d'où le gain $G_{dB}$ en décibel :
 %-------------------------------------------------------------------------------
@@ -582,7 +586,7 @@ d'où le gain $G_{dB}$ en décibel :
 \end{bequation}
 %-------------------------------------------------------------------------------
 ce qui correspond à un gain constant (\Cref{fig-bode_retard_1}).
-La phase s'écrit simplement à partir de l'argument principal de $H(\jw)$ :
+La phase s'écrit simplement à partir de l'argument de $H(\jw)$ :
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align*]
     \phi(\omega) = -\tau\omega
@@ -639,7 +643,7 @@ de ces deux fonctions à basse et haute fréquence.
 Pour cela, nous introduisons une \textbf{fréquence de cassure} 
 $\omega_c=\frac{1}{\tau}$ qui délimite ces deux domaines.
 \`A cette fréquence, le gain en décibel est de $G_{dB}(\omega_c)=20\log{K}-3$ 
-et la phase $\phi(\omega)=\arctan{(1)}=\frac{\pi}{4}$.
+et la phase $\phi(\omega_c)=-\arctan{(1)}=-\frac{\pi}{4}$.
 Le gain de -3dB est la valeur approximative de $20\log{\sqrt{2}}$, communément
 utilisée pour définir la \textbf{fréquence de coupure}\index{Pulsation de coupure}.
 
@@ -756,12 +760,11 @@ $\omega\gg\omega_{c2}$
 \end{bequation}
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\paragraph{Pour $\omega_{c1}<\omega<\omega_{c1}$}
+\paragraph{Pour $\omega_{c1}<\omega<\omega_{c2}$}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align*]
-    G_{dB}(\omega)&\sim20\log{K_1K_2}-20\log{\dfrac{\omega}
-                                        {\omega_{c1}\omega_{c2}}}\\
+    G_{dB}(\omega)&\sim20\log{K_1K_2}-20\log{\dfrac{\omega}{\omega_{c1}}}\\
     \phi(\omega)&\sim-90\degreeSI
 \end{bequation}
 %-------------------------------------------------------------------------------
@@ -770,8 +773,7 @@ $\omega\gg\omega_{c2}$
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align*]
-    G_{dB}(\omega)&\sim20\log{K_1K_2}-40\log{\dfrac{\omega}
-                                        {\omega_{c1}\omega_{c2}}}\\
+    G_{dB}(\omega)&\sim20\log{K_1K_2}-20\log{\dfrac{\omega^2}{\omega_{c1}\omega_{c2}}}\\
     \phi(\omega)&\sim-180\degreeSI
 \end{bequation}
 %-------------------------------------------------------------------------------
@@ -830,7 +832,7 @@ et la phase par l'argument principale:
     \begin{cases}
     -\arctan{\left(\dfrac{2\xi\omega_0\omega}{\omega_0^2-\omega^2}\right)}     
         &\,\,\,\,\text{si $\omega^2<\omega^2_0$}\\
-    -\arctan{\left(\dfrac{2\xi\omega_0\omega}{\omega_0^2-\omega^2}\right)}+\pi 
+    -\arctan{\left(\dfrac{2\xi\omega_0\omega}{\omega_0^2-\omega^2}\right)}-\pi 
         &\,\,\,\,\text{si $\omega^2>\omega^2_0$}\\
     -\dfrac{\pi}{2}                                                            
     &\,\,\,\,\text{si $\omega^2=\omega^2_0$}
@@ -1253,8 +1255,11 @@ de ce nombre complexe sont :
     \Im{H(\jw)}&=K\omega
 \end{align*}
 %-------------------------------------------------------------------------------
-On remarquera que le module le module $|H(\jw)|$ ne s'annule pas
-lorsque $\omega\to\infty$. Il est donc intrinsèquement instable.
+On remarquera que le module $|H(\jw)|$ croît sans limite
+lorsque $\omega\to\infty$ : le dérivateur pur n'est pas physiquement 
+réalisable (fonction de transfert non propre) et amplifie les bruits 
+haute fréquence. Il n'est pas stable au sens EBSB : l'entrée bornée 
+$\sin(t^2)$ donne une sortie $2t\cos(t^2)$ non bornée.
 %\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Diagramme de Nyquist d'un retard pur}
@@ -1285,9 +1290,9 @@ Ces coordonnées dans le plan complexe sont celles du cercle unité
 centré sur l'origine. Le lieu de transfert (c.a.d $\omega\to\infty$) 
 est la rotation infinie sur ce cercle. La \og vitesse angulaire\fg dépend 
 de $\tau$.
-On remarquera cependant que ce modèle est fondamentalement 
-\textbf{instable} puisque le module $|H(\jw)|$ ne s'annule pas 
-lorsque $\omega\to\infty$, de ce fait nous le trouverons jamais seul.
+Le retard pur est stable au sens EBSB : sa sortie $e(t-\tau)$ est 
+bornée dès que l'entrée l'est. En pratique, on ne le trouve jamais seul : 
+il accompagne un autre modèle, comme le premier ordre retardé étudié plus loin.
 %\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Diagramme de Nyquist d'un système du premier ordre}
@@ -1381,7 +1386,7 @@ Les parties réel et imaginaire de cette fonction de transfert sont données par
     \Re{H(\jw)}&=
     \dfrac{K\omega_0^2(\omega_0^2-\omega^2)}{(\omega_0^2-\omega^2)^2
     +4\xi^2\omega_0^2\omega^2}\\
-    \Im{H(\jw)}&=\dfrac{-2\xi\omega_0^2\omega^2}{(\omega_0^2-\omega^2)^2
+    \Im{H(\jw)}&=\dfrac{-2K\xi\omega_0^3\omega}{(\omega_0^2-\omega^2)^2
     +4\xi^2\omega_0^2\omega^2}
 \end{align*}
 %-------------------------------------------------------------------------------
@@ -1417,16 +1422,16 @@ avec $\tau_1$ le retard.
 La fonction de transfert modifié d'un système du premier ordre est donnée par
 \[
 H(\jw)=\dfrac{K}{1+j\tau\omega}H_R(\jw)=
-\dfrac{K}{1+j\tau\omega}\left(\cos{\tau\omega}-j\sin{\tau\omega}\right).
+\dfrac{K}{1+j\tau\omega}\left(\cos{\tau_1\omega}-j\sin{\tau_1\omega}\right).
 \]
 Les parties réels et imaginaire de la fonction de transfert sont:
 %-------------------------------------------------------------------------------
 \begin{align*}
     \Re{H(\jw)}&=
-    \dfrac{K\left(\cos{\tau_1\omega-\tau\omega\sin{\tau_1\omega}}\right)}
+    \dfrac{K\left(\cos{\tau_1\omega}-\tau\omega\sin{\tau_1\omega}\right)}
       {1+\tau^2\omega^2}\\
     \Im{H(\jw)}&=
-    \dfrac{-K\left(\tau\omega\cos{\tau_1\omega+\sin{\tau_1\omega}}\right)}
+    \dfrac{-K\left(\tau\omega\cos{\tau_1\omega}+\sin{\tau_1\omega}\right)}
     {1+\tau^2\omega^2}
 \end{align*}
 %-------------------------------------------------------------------------------
@@ -1483,7 +1488,7 @@ produit des modules et l'argument étant la somme des arguments.
     & $1\rightarrow0$ 
     & $0\rightarrow-\pi$\\[1em]
     \hline
-    $e^{-\jtw}$ & 1 & $0\rightarrow\infty$\\[1em]
+    $e^{-\jtw}$ & 1 & $0\rightarrow-\infty$\\[1em]
     \hline
     $1+\jtw$ & $1\rightarrow\infty$ 
              & $0\rightarrow\dfrac{\pi}{2}$\\[1em]
@@ -1584,7 +1589,7 @@ Le gain en décibel et la phase sont donnés par :
 %-------------------------------------------------------------------------------
 La~\cref{fig-black_2} présente le diagramme de Black d'un dérivateur pur. On 
 vérifie qu'un dérivateur présente une phase de \SI{+90}{\degree} pour toutes
-pulsations et que gain diminue avec l'augmentation de la pulsation. Le gain 
+pulsations et que le gain augmente avec la pulsation. Le gain 
 s'annule (en \si{\dB}) pour $\omega=\dfrac{1}{K}$.
 \newpage
 \restoregeometry
@@ -1625,8 +1630,14 @@ Le gain en décibel et la phase sont donnés par :
     G_{dB}(\omega)&=20\log{K\omega_0^2}-10
                     \log{\left((\omega_0^2-\omega^2)^2+
                                (2\xi\omega_0\omega)^2\right)} \\
-      \phi(\omega)&=-\arctan{\left(\dfrac{2\xi\omega_0\omega}
-                                         {\omega_0^2-\omega^2}\right)}
+      \phi(\omega)&=
+    \begin{cases}
+    -\arctan{\left(\dfrac{2\xi\omega_0\omega}{\omega_0^2-\omega^2}\right)}
+        &\text{si $\omega<\omega_0$}\\
+    -\arctan{\left(\dfrac{2\xi\omega_0\omega}{\omega_0^2-\omega^2}\right)}-\pi
+        &\text{si $\omega>\omega_0$}\\
+    -\dfrac{\pi}{2} &\text{si $\omega=\omega_0$}
+    \end{cases}
 \end{align*}
 %-------------------------------------------------------------------------------
 La~\cref{fig-black_4} présente le diagramme de Black d'un second ordre.

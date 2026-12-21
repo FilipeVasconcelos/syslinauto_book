@@ -125,7 +125,7 @@ ce pôle $p_1=-\dfrac{1}{\tau}$ est donc réel négatif pour $\tau>0$.
 La fonction de transfert d'un système du premier peut alors s'écrire 
 sous la forme factorisée suivante
 \[
-H(p)=\dfrac{K}{(p-p_1)}=\dfrac{K}{\tau\left(p+\dfrac{1}{\tau}\right)}.
+H(p)=\dfrac{K}{\tau(p-p_1)}=\dfrac{K}{\tau\left(p+\dfrac{1}{\tau}\right)}.
 \]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -485,14 +485,14 @@ ici posé $E_0=1$ pour alléger la notation.}.
 différents régimes du système du second ordre. Nous rappelons que l'étude 
 de la réponse impulsionnelle revient à étudier la fonction de 
 transfert du système. 
-\`A l'aide du théorème de la valeur finale, 
-il est dors et déjà possible de déterminer la valeur finale de la réponse
-impulsionnelle quelque soit le régime.
+Pour $\xi>0$ et $\omega_0>0$, les pôles du système du second ordre sont 
+à partie réelle strictement négative (somme $-2\xi\omega_0<0$ et produit 
+$\omega_0^2>0$) : le système est stable. Le théorème de la valeur finale 
+s'applique donc et donne la valeur finale de la réponse impulsionnelle 
+quelque soit le régime.
 \[
 s(\infty)=\lim\limits_{p\to 0} pS(p) = 0
 \]
-Un système du second ordre est intrinsèquement stable au vu de 
-la définition de la stabilité.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Dans le cas $\xi>1$ (régime apériodique)}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1036,8 +1036,8 @@ on obtient les relations suivantes sur les coefficients:
 On a alors :
 %-------------------------------------------------------------------------------
 \begin{align*}
-    A&=-\dfrac{2\sigma}{\sigma^2+\omega_d^2}\\
-    B&=-\dfrac{2\xi}{\omega_0}KE_0\\
+    A&=-\dfrac{2\sigma}{\sigma^2+\omega_d^2}KE_0=-\dfrac{2\xi}{\omega_0}KE_0\\
+    B&=KE_0\\
     C=-A&=\dfrac{2\xi}{\omega_0}KE_0\\
     D=-B-A\sigma&=KE_0\left(\dfrac{2\xi}{\omega_0}\sigma-1\right)=KE_0(2\xi^2-1)
 \end{align*}
@@ -1080,7 +1080,7 @@ on obtient :
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
 s(t)=KE_0\left(t-\dfrac{2\xi}{\omega_0}+
-	     \dfrac{2\xi}{\omega_d}e^{-\sigma t}\sin{(\omega_d t+2\phi)}\right)
+	     \dfrac{1}{\omega_d}e^{-\sigma t}\sin{(\omega_d t+2\phi)}\right)
 \end{bequation}
 %-------------------------------------------------------------------------------
 \begin{figure}[!t]
@@ -1274,17 +1274,17 @@ irréductibles unitaires, c'est à dire :
 \[
 H(p)=
 \dfrac{K}{p^\alpha}
-\dfrac{\prod\limits_i (1+\tau_ip)\prod\limits_j 
-(1+2\xi_j\tau_jp+\tau_jp^2)}{\prod\limits_i (1+\tau_ip)\prod\limits_j 
-(1+2\xi_j\tau_jp+\tau_jp^2)}
+\dfrac{\prod\limits_i (1+\tau'_ip)\prod\limits_j 
+(1+2\xi'_j\tau'_jp+\tau'^2_jp^2)}{\prod\limits_k (1+\tau_kp)\prod\limits_l 
+(1+2\xi_l\tau_lp+\tau_l^2p^2)}
 \]
 en toute rigueur il suffit d'exprimer le rapport 
 des produits comme un simple produits en permettant
 les exposants d'être négatifs, soit alors la forme plus condensée :
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
-    H(p)= Kp^{\alpha}\prod_{i} (1+\tau_ip)^{n_i}\prod_{j} 
-    (1+2\xi_j\tau_jp+\tau_jp^2)^{n_j}
+    H(p)= Kp^{-\alpha}\prod_{i} (1+\tau_ip)^{n_i}\prod_{j} 
+    (1+2\xi_j\tau_jp+\tau_j^2p^2)^{n_j}
 \end{bequation}
 %-------------------------------------------------------------------------------
 où $n_i$ et $n_j$ peuvent être positifs et négatifs. 
@@ -1307,13 +1307,13 @@ s(t)=\sum_i s_i(t)
 Soit un système caractérisé par la fonction de transfert $H(p)$ tel
 que :
 \[
-H(p)=\dfrac{3p+1}{p^3+9p^2+23p+15}
+H(p)=\dfrac{3p+5}{p^3+9p^2+23p+15}
 \]
 On détermine, après un peu d'algèbre, les trois pôles 
 $p_1=-1$, $p_2=-3$ et $p_3=-5$ ainsi que la forme factorisée de la fonction 
 de transfert :
 \[
-H(p)=\dfrac{3p+1}{(p+1)(p+3)(p+5)}
+H(p)=\dfrac{3p+5}{(p+1)(p+3)(p+5)}
 \]
 La décomposition en éléments simples est donné par :
 \[
@@ -1346,8 +1346,11 @@ chacune des fonctions de transfert.
 
 Cependant, les propriétés telle que le temps de réponse, 
 les pseudo-oscillation (dans le cas de système du second ordre) 
-le dépassement ou encore la stabilité sont gouvernées 
+ou le dépassement sont gouvernées 
 par la fonction de transfert de temps caractéristique le plus grand. 
+La stabilité, elle, exige que tous les pôles soient à partie réelle 
+strictement négative : un seul pôle instable suffit à rendre le système 
+instable. 
 L'influence des pôles dominants seront traités lors de l'étude 
 de chacune des performances attendues par non système asservi.
 %\newpage
