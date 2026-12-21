@@ -50,14 +50,7 @@ Les schémas fonctionnels sont composés de quatre éléments de base:
 \textbf{les flèches, les blocs, les comparateurs et sommateurs et les points 
 de prélèvement}
 %-------------------------------------------------------------------------------
-%\begin{itemize}
-%    \item les flèches.
-%    \item les blocs.
-%    \item les comparateurs et sommateurs.
-%    \item les points de prélèvement.
-%\end{itemize}
 %-------------------------------------------------------------------------------
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Flèche}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -76,7 +69,6 @@ représentation de grandeur dans le domaine de Laplace.
 Pour alléger la notation dans ce chapitre, nous omettrons 
 très souvent la variable $p$ des grandeurs dans le domaine de Laplace désignées 
 par une majuscule.
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Bloc}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -90,10 +82,10 @@ S = HE,\label{eq-ES}
 \end{bequation}
 %-------------------------------------------------------------------------------
 est équivalente au schéma fonctionnel\footnote{Les schémas-blocs de ce document
-ont tous étaient réalisés avec les macros Ti\emph{k}Z (\verb?schemabloc?) 
+ont tous été réalisés avec les macros Ti\emph{k}Z (\verb?schemabloc?) 
 écrit par R. Papanicola\cite{schemabloc}. \`A noter que des macros 
 Ti\emph{k}Z (\verb?gfluence?) pour représenter les graphes de fluence 
-de ce même chapitre, ont était fortement inspiré par ce même auteur.} 
+de ce même chapitre, ont été fortement inspirés par ce même auteur.} 
 suivant:
 %-------------------------------------------------------------------------------
 \begin{center}
@@ -246,7 +238,7 @@ On obtient alors la formule de Black
               contre-réaction négative}, 
 \end{marginfigure}
 %-------------------------------------------------------------------------------
-reliant la sortie est l'entrée d'une boucle de contre-réaction :
+reliant la sortie et l'entrée d'une boucle de contre-réaction :
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
     S&=\dfrac{H_1}{1\mp H_1H_2}E
@@ -393,7 +385,6 @@ Si $E$ est une entrée de consigne et $P$ une perturbation, $H_E$ et $H_P$
 sont respectivement appelées \textbf{fonction de transfert d'asservissement} 
 et \textbf{fonction de transfert de régulation}.
 Remarquons que le dénominateur de ces fonctions de transferts sont identiques.
-%\newpage %tmp
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -411,7 +402,7 @@ taille \cite{Ostertag}:
     \item \'Eliminer les boucles de contre-réaction locales.
     \item Déplacer les sommateurs/comparateurs vers la gauche et déplacer les 
           jonctions vers la droite.
-    \item Répéter pour obtenir une forme canonique pour une entrée particulière.
+    \item Répéter pour obtenir une forme réduite pour une entrée particulière.
     \item Dans le cas d'entrée multiple, répéter (1-4) pour chaque entrée. 
 \end{enumerate}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -516,7 +507,6 @@ de transfert globale pour les deux entrées est:
        \dfrac{H_2H_3H_4}{1+R_1H_3H_4+R_2R_3H_1H_2H_3} P 
 \end{align*}
 %-------------------------------------------------------------------------------
-%\clearpage %tmp
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -735,15 +725,16 @@ En procédant de même avec cette nouvelle expression, on obtient une
 relation de récurrence. 
 %-------------------------------------------------------------------------------
 \begin{align*}
-    S=EH\sum_k^n (-1)^kH^k+(-1)^{(n+1)}H^{n+1}S
+    S=EH\sum_{k=0}^n (-1)^kH^k+(-1)^{(n+1)}H^{n+1}S
 \end{align*}
 %-------------------------------------------------------------------------------
 Pour $n\rightarrow\infty$, on reconnaît la série géométrique 
-$\sum_k^n(-1)^kH^k=\frac{1}{1+H}$ et $H^{n+1}\rightarrow 0$ pour $|H|<1$.
+$\sum_{k=0}^\infty(-1)^kH^k=\frac{1}{1+H}$ et $H^{n+1}\rightarrow 0$ pour $|H|<1$.
 La sortie $S$ tend donc bien vers la fonction de transfert attendue, 
-seulement si $|H|<1$. Cette dernière condition pourra être interprétée 
-comme une limite de stabilité du gain de la fonction de transfert dans 
-le cas d'un système dans une boucle de contre réaction (cf. \Cref{chap-stab}).}
+seulement si $|H|<1$. Ce raisonnement n'est qu'une intuition : $H$ dépend 
+de $p$, et la condition $|H|<1$ n'a de sens que pulsation par pulsation, 
+pour $H(\jw)$. On retrouvera cette idée avec le critère du revers 
+(cf. \Cref{chap-stab}).}
 %-------------------------------------------------------------------------------
 \begin{center}
     \includegraphics[width=0.4\textwidth]{gf_boucle7-chap_bloc.pdf}
@@ -874,7 +865,7 @@ l'approche présentée par D. M. Freeman du MIT~\cite{Freeman}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 L'opérateur intégral $\mathcal{I}$ appliqué à un signal 
 continu $e(t)$ permet de générer un signal $s(t)$ correspondant 
-à l'intégral en tous points de $s(t)$, ou encore
+à l'intégrale en tous points de $e(t)$, ou encore
 \[
     s(t)=\mathcal{I} e(t)=\int_{-\infty}^t e(\tau)\dd{\tau}.
 \]

@@ -57,12 +57,12 @@ d'un système.
 
 La figure~\ref{fig-hist} montre un exemple historique de régulateur de 
 vitesse ( également connu comme le régulateur à boules de Watt). 
-La particularité de ce régulateur est d'avoir était utilisé dans l'industrie
+La particularité de ce régulateur est d'avoir été utilisé dans l'industrie
 du 18ème siècle bien avant les premières avancées théoriques dans le domaine 
-de l'automatique. Dans le contexte des premières machines à vapeurs, 
-il était important de contrôler la vitesse angulaire des turbines à vapeur. 
+de l'automatique. Dans le contexte des premières machines à vapeur (à piston), 
+il était important de contrôler la vitesse de rotation de l'arbre moteur. 
 Le mécanisme de Watt permet avec un dispositif de rétroaction d'agir sur la 
-valve d'arrivée de la vapeur en fonction de la vitesse de l'axe de la turbine.
+valve d'arrivée de la vapeur en fonction de la vitesse de rotation de l'arbre.
 
 Jusqu'à présent nous nous sommes intéressés à l'étude de système 
 linéaire \og isolé\fg (de fonction de transfert $H(p)$) 
@@ -126,10 +126,11 @@ d'un système linéaire :% soit en boucle ouverte soit en boucle fermée.
 %-------------------------------------------------------------------------------
 La rétroaction\footnote{\emph{feedback} (en anglais)} est devenu incontournable
 dans les applications industrielles et technologiques. Par abus de langage 
-c'est le système en boucle fermée que l'on nomme asservissement. Cependant, la 
-définition précédente de l'asservissement s'applique très bien dans 
-le cas de la boucle ouverte.
-%\newpage %tmp
+c'est le système en boucle fermée que l'on nomme asservissement. En effet, 
+une commande en boucle ouverte ne mesure pas la sortie : elle ne peut donc 
+ni détecter ni corriger l'écart dû à une perturbation ou à une erreur de 
+modèle. Seule la boucle fermée permet d'annuler l'erreur au sens de la 
+définition précédente de l'asservissement.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -157,13 +158,6 @@ permettant de corriger la boucle ouverte du système.
 \end{figure}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
-%\begin{figure}[!hb]
-%    \centering
-%    \includegraphics[width=0.5\textwidth]{figtikz/reg_1-chap_asserv.pdf}
-%    \caption{Schéma fonctionnel classique de l'asservissement d'un système 
-%             présentant un correcteur et un capteur. (cf.~\cref{tab-asser})
-%             \label{fig-reg}}
-%\end{figure}
 %-------------------------------------------------------------------------------
 La \textbf{mesure}\index{Mesure} $M(p)$ est l'image de la sortie élaborée par 
 l'intermédiaire du capteur\index{Capteur}. Il généralement nécessaire d'adapter 
@@ -192,12 +186,6 @@ on parlera alors de \textbf{bruit de mesure}\index{Bruit de mesure}.
 La régulation consiste, pour une consigne donnée, à annuler l'erreur 
 quelque soit la nature et le nombre des perturbations.
 %-------------------------------------------------------------------------------
-%\begin{figure}[!h]
-%    \centering
-%    \includegraphics[width=0.5\textwidth]{figtikz/pert-chap_asserv.pdf}
-%    \caption{Schéma fonctionnel de l'asservissement d'un système 
-%             présentant une perturbation.\label{fig-pert}}
-%\end{figure}
 %-------------------------------------------------------------------------------
 
 %-------------------------------------------------------------------------------
@@ -218,8 +206,6 @@ En regroupant les différents constituants d'un asservissement
 nous pouvons réaliser le découpage du schéma fonctionnel en 
 chaîne d'énergie et en chaîne d'information comme présenté par 
 la~\cref{fig-asser}
-%\begin{landscape}
-%\vspace*{\fill}
 %-------------------------------------------------------------------------------
 \begin{center}
     \resizebox{\linewidth}{!}{
@@ -229,8 +215,6 @@ la~\cref{fig-asser}
                    complet (cf.~\cref{tab-asser}). \label{fig-asser}}
 \end{center}
 %-------------------------------------------------------------------------------
-%\vspace*{\fill}
-%\end{landscape}
 %-------------------------------------------------------------------------------
 \begin{table}[!h]
     \ra{1.5}
@@ -268,7 +252,7 @@ Capteur         &  Le capteur prélève le sortie pour en donner une
                    Intervenant dans la boucle ouverte, son étude 
                    est indispensable pour la caractérisation des 
                    performances du système asservi.
-                & $G(p)$                                                \\
+                & $H_{CR}(p)$                                           \\
 Mesure          & Le signal de la mesure de la sortie ou image de la sortie
                   élaboré par le capteur.
                 & $M(p)$                                                \\
@@ -315,7 +299,7 @@ Formellement,
     H_{CR}(p)=\dfrac{M(p)}{S(p)}
 \end{bequation}
 %-------------------------------------------------------------------------------
-Dans le cas d'un retour unitaire $H_{CR}(p)=1$, c'est à dire que la sortie est 
+Dans le cas d'un retour unitaire $H_{CR}(p)=1$, c'est à dire que la sortie et 
 la consigne sont de même nature.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Fonction de transfert en boucle ouverte}
@@ -350,7 +334,6 @@ H_{BF}(p)=\dfrac{H_{BO}(p)}{1+H_{BO}(p)}
 \]
 C'est à dire que, dans le cas d'une contre réaction unitaire, la~\gls{ftbf} 
 ne dépend que de la~\gls{ftbo}.
-%\newpage %tmp
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -362,7 +345,7 @@ Dans cette partie, nous présentons les asservissements par boucle
 de contre-réaction unitaire par de systèmes modèles déjà introduits 
 au~\cref{chap-model}. Nous pourrons dégager la règle générale suivante :
 \textbf{l'ordre $n$ d'une fonction de transfert en boucle ouverte $H_{BO}(p)$
-est conservé en boucle fermée par l'asservissement.}
+strictement propre est conservé en boucle fermée par l'asservissement.}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Asservissement d'un intégrateur}
@@ -381,7 +364,7 @@ H_{BO}(p)=\dfrac{K}{p}
 avec $K$ le gain statique. 
 La~\gls{ftbf} est alors donnée :
 \[
-H_{BF}(p)=\dfrac{H(p)}{1+H(p)}=\dfrac{K}{p+K}=\dfrac{1}{\tau_{BF} p+1}
+H_{BF}(p)=\dfrac{H_{BO}(p)}{1+H_{BO}(p)}=\dfrac{K}{p+K}=\dfrac{1}{\tau_{BF} p+1}
 \]
 Remarquons qu'un intégrateur asservi devient un système du premier 
 ordre de gain statique unité et de constante de temps $\tau_{BF}=\dfrac{1}{K}$ 
@@ -415,7 +398,7 @@ où $K$ est le gain statique et $\tau$ la constante de temps
 du système en boucle ouverte. 
 La~\gls{ftbf} est alors donnée :
 \[
-H_{BF}(p)=\dfrac{H(p)}{1+H(p)}=\dfrac{K}{(1+K)+\tau p}
+H_{BF}(p)=\dfrac{H_{BO}(p)}{1+H_{BO}(p)}=\dfrac{K}{(1+K)+\tau p}
 \]
 Remarquons que comme attendu la~\gls{ftbf} reste du premier ordre. 
 Sous sa forme canonique cette fonction de transfert devient :
@@ -438,7 +421,7 @@ dans la définition du gain statique $K_{BF}$ et de la constante de temps
 $\tau_{BF}$ en boucle fermée. Ainsi en modifiant le paramètre $K$, il est 
 possible de jouer sur les deux paramètres régissant la boucle fermée.
 Pour $K>0$, le domaine de définition des paramètres du système en boucle 
-fermée sont  $K_{BF}\in[0,1[$ et  $\tau_{BF}\in]0,\tau]$
+fermée sont  $K_{BF}\in]0,1[$ et  $\tau_{BF}\in]0,\tau]$
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Asservissement d'un système du second ordre}
@@ -459,7 +442,7 @@ où $K$ est le gain statique, $\omega_0$ la pulsation propre et $\xi$
 le coefficient d'amortissement du système en boucle ouverte.
 La~\gls{ftbf} est donnée par :
 \[
-H_{BF}(p)=\dfrac{H(p)}{1+H(p)}=
+H_{BF}(p)=\dfrac{H_{BO}(p)}{1+H_{BO}(p)}=
 \dfrac{K\omega^2_0}{\omega^2_0(1+K)+2\xi\omega_0p+p^2}
 \]
 Une nouvelle fois, nous constatons que la fonction de transfert en 

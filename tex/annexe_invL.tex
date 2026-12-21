@@ -119,13 +119,13 @@ qui se présente sous la forme :
 f(t) = \dfrac{r}{M} 
 \left\{ 
 \dfrac{1}{2} F(r) e^{rt}+ \sum_{k=1}^{M-1} 
-\textrm{Re}\left[ e^{ts(\theta_k)} F(s(\theta_k)) (1+i\sigma(\theta_k))\right]
+\textrm{Re}\left[ e^{ts(\theta_k)} F(s(\theta_k)) (1+j\sigma(\theta_k))\right]
 \right\}
 \]
-avec $\theta_k=\frac{k\pi}{M}$, et les relations (19), (16) et (11) de [3] 
+avec $\theta_k=\frac{k\pi}{M}$, et les relations (19), (16) et (11) de~\cite{abate2004} 
 sont nécessaires pour implémenter la méthode à savoir 
-$r=\frac{2M}{5t}$,$\sigma(\theta)=\theta+(\theta\cot\theta-1)\cot\theta$,
-$s(\theta)=r\theta(\cot\theta+i)$.
+$r=\frac{2M}{5t}$, $\sigma(\theta)=\theta+(\theta\cot\theta-1)\cot\theta$,
+$s(\theta)=r\theta(\cot\theta+j)$.
 \inputminted{python}{codes/python/talbot-annexe_invL.py}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -162,10 +162,7 @@ pour comparer les résultats obtenus.
 \subsection*{Système du 1er ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%La fonction python ci-dessous permet de calculer la réponse indicielle au temps
-%$t$ d'un système du premier ordre pour des paramètres $K$ et $\tau$ données.
 %-------------------------------------------------------------------------------
-%\inputminted{python}{codes/python/1er_ordre-annexe_invL.py}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
 \begin{figure}[!hb]
@@ -190,7 +187,6 @@ pour comparer les résultats obtenus.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-------------------------------------------------------------------------------
-%\inputminted{python}{codes/python/2nd_ordre-annexe_invL.py}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
 \begin{figure}[!hb]

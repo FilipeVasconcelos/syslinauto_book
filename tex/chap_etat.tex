@@ -18,7 +18,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \index{Representation d'etat@Représentation d'état}
-Le présent chapitre n'est qu'une initiation la représentation d'état des 
+Le présent chapitre n'est qu'une initiation à la représentation d'état des 
 systèmes dynamiques qui est une approche extrêmement riche en résultats et 
 en applications. Nous ne faisons qu'effleurer les notions pour
 faire le pont avec celles présentées lors des chapitres précédents. 
@@ -53,25 +53,25 @@ plusieurs entrées et sorties (en nombre différents dans le cas général)
 \footnote{Il ne faut pas confondre un système
 multivariable avec les systèmes multi-entrées que nous avons rencontré lorsque
 par exemple nous avons considéré la prise en compte d'une perturbation dans
-un système composé de plusieurs sous-systèmes.}. Nous pouvons représenté ce 
+un système composé de plusieurs sous-systèmes.}. Nous pouvons représenter ce 
 type de système par le schéma suivant :
 %-------------------------------------------------------------------------------
 \begin{center}
     \includegraphics[width=0.5\textwidth]{figtikz/mimo.pdf}
 \end{center}
 %-------------------------------------------------------------------------------
-Pour un tel système de $n$ entrées/sorties, 
+Pour un tel système de $m$ entrées et $q$ sorties, 
 toutes les équations différentielles sont couplées. 
 C'est à dire que l'équation différentielle d'une sortie $s_i(t)$ quelconque 
-dépend de toutes les entrées $e_j(t)\quad\forall j\in[0,n]$. En passant 
+dépend de toutes les entrées $e_j(t)\quad\forall j\in[1,m]$. En passant 
 directement dans le domaine de 
 Laplace, on peut écrire un système d'équations reliant les sorties $S_i(p)$ 
 à toutes les entrées $E_j(p)$, tel que  :
 %-------------------------------------------------------------------------------
 \begin{align*}
-    S_1(p) =& H_{11}(p) E_1(p) + \ldots + H_{1n}(p) E_n(p) \\
+    S_1(p) =& H_{11}(p) E_1(p) + \ldots + H_{1m}(p) E_m(p) \\
     \vdots =& \\ 
-    S_n(p) =& H_{n1}(p) E_1(p) + \ldots + H_{nn}(p) E_n(p)
+    S_q(p) =& H_{q1}(p) E_1(p) + \ldots + H_{qm}(p) E_m(p)
 \end{align*}
 %-------------------------------------------------------------------------------
 où $H_{ij}$ sont les fonctions de transfert couplant l'entrée $j$ à la sortie 
@@ -82,22 +82,22 @@ de fonctions de transfert :
     \begin{pmatrix} 
         S_1(p)\\
         \vdots\\
-        S_n(p)
+        S_q(p)
     \end{pmatrix}=
     \begin{pmatrix} 
-        H_{11}(p) & H_{12}(p) &\ldots & H_{1n}(p) \\
-        H_{21}(p) & H_{22}(p) &\ldots & H_{2n}(p) \\
+        H_{11}(p) & H_{12}(p) &\ldots & H_{1m}(p) \\
+        H_{21}(p) & H_{22}(p) &\ldots & H_{2m}(p) \\
         \vdots    & \vdots    &\ldots & \vdots    \\ 
-        H_{n1}(p) & H_{n2}(p) &\ldots & H_{nn}(p) 
+        H_{q1}(p) & H_{q2}(p) &\ldots & H_{qm}(p) 
     \end{pmatrix}\cdot
     \begin{pmatrix} 
         E_1(p)\\
         \vdots\\
-        E_n(p)
+        E_m(p)
     \end{pmatrix}
 \end{align*}
 %-------------------------------------------------------------------------------
-Prenons le cas de 2 équations différentielles couplées $n=2$, on obtient 
+Prenons le cas de 2 entrées et 2 sorties ($m=q=2$), on obtient 
 le système d'équations  :
 %-------------------------------------------------------------------------------
 \begin{align*}
@@ -154,14 +154,7 @@ en associant les fonctions de transfert de la matrice au fonctions de transferts
 de couplage $H_{ij}$, il est possible de représenter le système par le graphe 
 de fluence suivant :
 %-------------------------------------------------------------------------------
-%\begin{align*}
-%    H_{11}(p) &= \dfrac{1}{p+1}\\
-%    H_{12}(p) &= \dfrac{3}{p+1}\\
-%    H_{21}(p) &= \dfrac{2}{p^2+3p+2} \\
-%    H_{22}(p) &= \dfrac{1}{p^2+3p+2}, 
-%\end{align*}
 %-------------------------------------------------------------------------------
-%il est possible de représenter le système par le graphe de fluence suivant :
 %-------------------------------------------------------------------------------
 \begin{center}
     \includegraphics[width=0.4\textwidth]{figtikz/gf-mimo.pdf}
@@ -264,6 +257,11 @@ Dans la pratique, l'état $\bdx$ à l'instant $t+\dd{t}$ est donnée par,
     \boldsymbol{B}e(\tau)\dd{\tau}
 \]
 Notons, que cette expression fait intervenir l'exponentielle d'une matrice.
+En partant de $t=0$, on obtient la solution générale de l'équation d'état :
+\[
+    \bdx(t)=e^{\boldsymbol{A}t}\bdx(0)+
+    \int_0^{t}e^{\boldsymbol{A}(t-\tau)}\boldsymbol{B}e(\tau)\dd{\tau}
+\]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Représentation en schéma bloc}
@@ -370,7 +368,7 @@ plusieurs fois rencontré dans ce document.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 On reprend ici, la mise en équation du système mécanique masse-ressort 
-présentée au chapitre précédent (cf. \cref{para-masse_ressort} et figure 
+présentée au~\cref{chap-slci} (cf. \cref{para-masse_ressort} et figure 
 ci-contre). L'équation différentielle reliant la position de la masse $z(t)$ et 
 la force appliquée $f(t)$ est donnée par 
 \[
@@ -404,7 +402,7 @@ On pose donc :
 Notons que l'ordre des composantes du vecteur d'état n'a pas d'influence sur
 les propriétés du système. Cela correspond simplement à l'échange de deux lignes
 dans le système d'équations régissant l'état du système.
-Dans ses conditions l'équation de sortie est triviale puisque la sortie est
+Dans ces conditions l'équation de sortie est triviale puisque la sortie est
 une des deux variables d'état :
 \[
     z(t)=\boldsymbol{C}\begin{pmatrix} z(t)\\\dot{z}(t)\end{pmatrix} + Df(t)
@@ -519,7 +517,7 @@ Déterminons d'abord $\boldsymbol{M^{-1}}\boldsymbol{B}$
     \end{pmatrix}
     \begin{pmatrix} 0 \\[1em] \dfrac{1}{m} \end{pmatrix}=
      \dfrac{1}{\Delta}
-     \begin{pmatrix} \dfrac{1}{m} \\[1em] p \end{pmatrix}
+     \begin{pmatrix} \dfrac{1}{m} \\[1em] \dfrac{p}{m} \end{pmatrix}
 \]
 Nous développons le calcul de $\boldsymbol{C}\boldsymbol{M^{-1}}\boldsymbol{B}$ 
 pour obtenir la fonction de transfert du système :
@@ -528,7 +526,7 @@ pour obtenir la fonction de transfert du système :
     H(p)&=\boldsymbol{C}\boldsymbol{M^{-1}}\boldsymbol{B} \\
     H(p)&=\dfrac{1}{\Delta}
     \begin{pmatrix} 1 & 0 \end{pmatrix}
-    \begin{pmatrix} \dfrac{1}{m} \\[1em] p \end{pmatrix}\\
+    \begin{pmatrix} \dfrac{1}{m} \\[1em] \dfrac{p}{m} \end{pmatrix}\\
     H(p)&=\dfrac{1}{\Delta} \dfrac{1}{m}\\
     H(p)&=\dfrac{1}{mp^2+bp+k}
 \end{align*}
