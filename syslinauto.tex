@@ -66,12 +66,6 @@
 \addto\captionsfrench{\renewcommand\appendixname{Annexe}
                       \renewcommand\appendixpagename{Annexes}
 }
-\usepackage[type={CC},
-            modifier={by-sa},
-            imagemodifier={-eu},
-            imageposition=right,
-            version={4.0},
-           ]{doclicense}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -102,6 +96,13 @@
     urlcolor=col1,
     bookmarks=true,
 }
+% doclicense charge hyperxmp, qui exige hyperref déjà chargé
+\usepackage[type={CC},
+            modifier={by-sa},
+            imagemodifier={-eu},
+            imageposition=right,
+            version={4.0},
+           ]{doclicense}
 \usepackage{url} 
 \usepackage[french,nameinlink,noabbrev]{cleveref}
 \crefname{appchap}{Annexe}{Annexes}
@@ -318,6 +319,11 @@
 % ------------------------------------------------------------------------------
 % includeonly individuel
 % ------------------------------------------------------------------------------
+% Pour compiler une partie seulement, écrire la ligne \includeonly{...} voulue
+% dans un fichier includeonly.local (ignoré par git, cf. .gitignore) plutôt que
+% de décommenter une ligne ci-dessous : le dépôt compile ainsi toujours le livre
+% complet. Exemple :  echo '\includeonly{tex/annexe_des}' > includeonly.local
+\InputIfFileExists{includeonly.local}{}{}
 %\includeonly{tex/preface}
 %\includeonly{tex/avantpropos}
 %\includeonly{tex/chap_slci}            % Système linéaire
@@ -335,7 +341,7 @@
 %\includeonly{tex/annexe_cplx}          % Rappel sur les nombres complexes
 %\includeonly{tex/annexe_seriefourier}
 %\includeonly{tex/annexe_equa_diff}     % Eq. diff. à coefficient constant
-\includeonly{tex/annexe_des}           % Décomposition en éléments simples
+%\includeonly{tex/annexe_des}           % Décomposition en éléments simples
 %\includeonly{tex/annexe_2nd}           % Système du second ordre
 %\includeonly{tex/annexe_scilab}        % Scilab
 %\includeonly{tex/annexe_matlab}         % MATLAB
