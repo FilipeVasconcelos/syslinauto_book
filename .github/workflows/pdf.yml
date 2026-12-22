@@ -78,25 +78,28 @@ jobs:
         if: github.event_name != 'push'
         run: |
           rm -f includeonly.local
-          pdflatex -shell-escape -interaction=nonstopmode syslinauto
+          mkdir -p build/tex
+          latex="pdflatex -shell-escape -interaction=nonstopmode -output-directory=build"
+          $latex syslinauto
           make bibtex makeindex makeglossaries
-          pdflatex -shell-escape -interaction=nonstopmode syslinauto
-          pdflatex -shell-escape -interaction=nonstopmode syslinauto
+          $latex syslinauto
+          $latex syslinauto
+          cp build/syslinauto.pdf .
 
       - name: Contrôles
         if: github.event_name != 'push'
         run: |
           status=0
-          if grep -q "error message" syslinauto.blg; then
-            echo "::error::bibtex signale des erreurs"; grep -B2 -A3 "I was expecting\|error" syslinauto.blg; status=1
+          if grep -q "error message" build/syslinauto.blg; then
+            echo "::error::bibtex signale des erreurs"; grep -B2 -A3 "I was expecting\|error" build/syslinauto.blg; status=1
           fi
-          if grep -E "Reference .* undefined|Citation .* undefined" syslinauto.log; then
+          if grep -E "Reference .* undefined|Citation .* undefined" build/syslinauto.log; then
             echo "::error::références ou citations indéfinies"; status=1
           fi
-          if grep -E "Label .* multiply defined" syslinauto.log; then
+          if grep -E "Label .* multiply defined" build/syslinauto.log; then
             echo "::error::labels définis plusieurs fois"; status=1
           fi
-          grep "Output written" syslinauto.log
+          grep "Output written" build/syslinauto.log
           exit $status
 
       - uses: actions/upload-artifact@v4
@@ -105,5 +108,5 @@ jobs:
           name: syslinauto-pdf
           path: |
             syslinauto.pdf
-            syslinauto.log
-            syslinauto.blg
+            build/syslinauto.log
+            build/syslinauto.blg

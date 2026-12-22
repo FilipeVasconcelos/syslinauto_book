@@ -86,7 +86,8 @@
 \usepackage{afterpage}
 \usepackage{eso-pic}              %\AddToShipoutPicture  
 \usepackage{calc}                
-\usepackage{imakeidx}
+% noautomatic : makeindex est lancé par le makefile, dans build/
+\usepackage[noautomatic]{imakeidx}
 \makeindex[columnsep=20pt,columnseprule]
 \usepackage{hyperref}
 \hypersetup{
@@ -263,6 +264,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %COLOR BOX 
+% Compilation avec -output-directory=build (cf. makefile) : minted v3 trouve
+% seul le dossier de sortie, minted v2 (TeX Live <= 2023, sans minted2.sty)
+% doit le recevoir en option, avant que tcolorbox ne charge minted.
+\IfFileExists{minted2.sty}{}{\PassOptionsToPackage{outputdir=build}{minted}}
 \usepackage[many,listings,skins,breakable]{tcolorbox}
 \usepackage{tcoloresme}
 \tcbsetforeverylayer{shield externalize}
