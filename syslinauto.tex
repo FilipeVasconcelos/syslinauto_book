@@ -264,6 +264,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %COLOR BOX 
+% Compilation avec -output-directory=build (cf. makefile) : minted v3 trouve
+% seul le dossier de sortie, minted v2 (TeX Live <= 2023, sans minted2.sty)
+% doit le recevoir en option, avant que tcolorbox ne charge minted.
+\IfFileExists{minted2.sty}{}{\PassOptionsToPackage{outputdir=build}{minted}}
 \usepackage[many,listings,skins,breakable]{tcolorbox}
 \usepackage{tcoloresme}
 \tcbsetforeverylayer{shield externalize}
@@ -273,11 +277,6 @@
 %MINTED 
 \usepackage{morewrites}
 \usepackage{minted}
-% Compilation avec -output-directory=build (cf. makefile) : minted v3 trouve
-% seul le dossier de sortie, minted v2 (TeX Live <= 2023) doit le connaître.
-\makeatletter
-\@ifpackagelater{minted}{2024/01/01}{}{\def\minted@outputdir{build/}}
-\makeatother
 \usepackage{mintedscilabfmv}
 \setminted[python]{%
     framesep=1mm,
