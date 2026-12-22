@@ -52,8 +52,10 @@ concurrency:
 jobs:
   pdf:
     runs-on: ubuntu-24.04
-    # TeX Live 2025 complet, déjà installé (même version qu'en local)
-    container: texlive/texlive:TL2025-historic
+    # TeX Live complet déjà installé, version courante (mise à jour par
+    # l'image ; l'image figée TL2025-historic a un Python trop récent pour
+    # son latexminted)
+    container: texlive/texlive:latest
     timeout-minutes: 60
     steps:
       # outils absents de l'image TeX Live, installés seulement si besoin
@@ -81,23 +83,36 @@ jobs:
       # même préambule) et seules les figures dont la source a changé sont
       # recompilées (bin/figtikz_cache).
       - name: Version de texmf
-        id: texmf
-        run: echo "sha=$(git -C /tmp/texmf-fmv rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        run: |
+          sha=$(git -C /tmp/texmf-fmv rev-parse HEAD)
+          tl=$(pdflatex --version | head -1 | sha256sum | cut -c1-12)
+          echo "TIKZ_KEY=tikz-v2-$tl-$sha-${{ hashFiles('preamble/**', 'makefile_standalone') }}" >> "$GITHUB_ENV"
 
-      - name: Cache des figures TikZ
-        uses: actions/cache@v4
+      - name: Cache des figures TikZ (restauration)
+        id: tikz
+        uses: actions/cache/restore@v4
         with:
           path: |
             figtikz/*.pdf
             figtikz/*.sha
-          key: tikz-v2-${{ steps.texmf.outputs.sha }}-${{ hashFiles('preamble/**', 'makefile_standalone') }}-${{ hashFiles('tikz/**') }}
-          restore-keys: tikz-v2-${{ steps.texmf.outputs.sha }}-${{ hashFiles('preamble/**', 'makefile_standalone') }}-
+          key: ${{ env.TIKZ_KEY }}-${{ hashFiles('tikz/**') }}
+          restore-keys: ${{ env.TIKZ_KEY }}-
 
       - name: Figures TikZ
         run: |
           bin/figtikz_cache check
           make -f makefile_standalone -j"$(nproc)"
           bin/figtikz_cache save
+
+      # sauvegardé tout de suite : resservira même si la suite échoue
+      - name: Cache des figures TikZ (sauvegarde)
+        if: steps.tikz.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            figtikz/*.pdf
+            figtikz/*.sha
+          key: ${{ env.TIKZ_KEY }}-${{ hashFiles('tikz/**') }}
 
       # build/ de la dernière exécution (aux, index, glossaires, cache minted) :
       # latexmk ne refait que les passes nécessaires.
