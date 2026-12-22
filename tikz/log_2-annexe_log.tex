@@ -1,3 +1,9 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
     \draw[-latex] (0,0) -- (11,0) ;
     \foreach \x in {1.0,10.0,100.0} {
@@ -26,3 +32,5 @@
     \draw[col4,ultra thick,latex-latex] (2.386,-0.75) -- 
     node[below] {$\alpha=10$} (7.386,-0.75);
 \end{tikzpicture}
+
+\end{document}

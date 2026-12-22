@@ -1,3 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \pgfmathdeclarefunction{func}{1}{%
     \pgfmathparse{%
     1-((1./sqrt(1-#1*#1))*exp(-#1*x)*
@@ -14,6 +21,7 @@
     \begin{scope}[yshift=4.5cm]
         \begin{axis}
         [
+            grid=none,
             xtick=\empty,
             height=3.7cm,
             width=5.5cm,
@@ -38,6 +46,7 @@
     \begin{scope}[yshift=1.5cm]
         \begin{axis}
         [
+            grid=none,
             xtick=\empty,
             height=3.7cm,
             width=5.5cm,
@@ -62,6 +71,7 @@
     \begin{scope}[yshift=-1.5cm]
         \begin{axis}
         [
+            grid=none,
             xtick=\empty,
             height=3.7cm,
             width=5.5cm,
@@ -84,6 +94,7 @@
     \begin{scope}[yshift=-4.5cm]
         \begin{axis}
         [
+            grid=none,
             xtick=\empty,
             height=3.7cm,
             width=5.5cm,
@@ -120,6 +131,7 @@
     \begin{scope}[xshift=10cm,yshift=4.5cm]
         \begin{axis}
         [
+            grid=none,
             xtick=\empty,
             height=3.7cm,
             width=5.5cm,
@@ -141,6 +153,7 @@
     \begin{scope}[xshift=10cm,yshift=1.5cm]
         \begin{axis}
         [
+            grid=none,
             xtick=\empty,
             height=3.7cm,
             width=5.5cm,
@@ -165,6 +178,7 @@
     \begin{scope}[xshift=10cm,yshift=-1.5cm]
         \begin{axis}
         [
+            grid=none,
             xtick=\empty,
             height=3.7cm,
             width=5.5cm,
@@ -187,6 +201,7 @@
     \begin{scope}[xshift=10cm,yshift=-4.5cm]
         \begin{axis}
         [
+            grid=none,
             xtick=\empty,
             height=3.7cm,
             width=5.5cm,
@@ -208,3 +223,4 @@
         \end{axis}
     \end{scope}
 \end{tikzpicture}
+\end{document}

@@ -1,8 +1,16 @@
-\begin{tikzpicture}[trim axis left]
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\usepackage{siunitx}
+\usepackage{siunitxfmv}
+
+\begin{document}
+
+\begin{tikzpicture}%[trim axis left]
 \begin{axis}[
     ticklabel style = {font=\footnotesize},
-    width=0.9\textwidth,
-    height=0.22\textheight,
+    width=0.7\linewidth,
+    height=0.5\linewidth,
     xlabel={Pulsation (\si{\radian\per\second})},
     ylabel={Phase (\degreeSI)},
     ytick={-360,-330,-300,-270,-240,-210,-180},
@@ -25,3 +33,5 @@
     \draw[line width=2pt,col4,dashed] (axis cs:1,-180)  -- (axis cs:1,-270);
 \end{axis}
 \end{tikzpicture}
+
+\end{document}

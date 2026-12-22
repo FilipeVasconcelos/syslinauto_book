@@ -1,3 +1,11 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\usepackage{siunitx}
+\usepackage{siunitxfmv}
+
+\begin{document}
+
 \newcommand{\rps}{\radian\per\second}
 \begin{tikzpicture}
     \begin{axis}[
@@ -24,3 +32,5 @@
     \node[left,color=col4] at (axis cs:16,0.75) {\large $\omega=\SI{2}{\rps}$};
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

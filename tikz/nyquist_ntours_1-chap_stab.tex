@@ -1,6 +1,13 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
 \begin{axis}
     [
+    grid=none,
     ticks=none,
     axis line style = thick,
     axis lines = center,
@@ -1120,3 +1127,5 @@ postaction={decorate},
 \node[below] at (axis cs:0,-1.4) {$N=-3$};
 \end{axis}
 \end{tikzpicture}
+
+\end{document}

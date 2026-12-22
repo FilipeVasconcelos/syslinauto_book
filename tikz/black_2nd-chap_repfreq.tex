@@ -1,9 +1,15 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
 \begin{axis}
     [
         axis lines=center,
         axis line style = thick,
-        width=0.48\linewidth,
+    	width=0.7\linewidth,
         xlabel=$\phi(\omega)$,
         ylabel=$G_{dB}(\omega)$,
         ymin=-80,
@@ -29,3 +35,5 @@
     }
 \end{axis}
 \end{tikzpicture}
+
+\end{document}

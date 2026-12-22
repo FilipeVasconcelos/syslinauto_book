@@ -1,6 +1,14 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
     \begin{axis}
-    [   axis line style = thick,
+    [   
+        grid=none,
+        axis line style = thick,
         height=5cm,
         width=9cm,
         axis x line=center,
@@ -24,3 +32,5 @@
     \addplot [envelop,domain=0:4*pi] {-exp(-0.2*x)};
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

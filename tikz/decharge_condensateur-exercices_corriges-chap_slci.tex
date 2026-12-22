@@ -1,6 +1,14 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\usepackage{siunitx}
+
+\begin{document}
+
 \begin{tikzpicture}
     \begin{axis}
     [
+        grid=none,
         height=6cm,
         width=9cm,
         axis x line=center,
@@ -25,3 +33,5 @@
         \node[above left] at (axis cs:0,1) {$q_0$};
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

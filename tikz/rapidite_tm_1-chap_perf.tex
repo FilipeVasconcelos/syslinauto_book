@@ -1,3 +1,9 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
     \pgfmathsetmacro{\kk}{1.75}
     \pgfmathsetmacro{\t}{1.5}
@@ -7,8 +13,10 @@
     \pgfmathsetmacro{\tu}{0.15}  % tm = td-tu
     \pgfmathsetmacro{\td}{3.5} 
     \begin{axis}
-    [   axis line style = thick,
-	ticks=none,
+    [   
+        grid=none,
+        axis line style = thick,
+	    ticks=none,
         width=0.45\textwidth,
         axis x line=center,
         axis y line=center,
@@ -35,3 +43,5 @@
     -- node[midway,below] {\small $t_m=t_2-t_1$} (axis cs:\td,-0.4);
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

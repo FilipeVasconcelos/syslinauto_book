@@ -1,3 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
 \begin{axis}
     [
@@ -10,7 +17,7 @@
     xmin=-10,
     xmax=+10,
     grid=both,
-    x label style={below right},
+    x label style={below},
     y label style={left},
     yticklabels={,,},
     xticklabels={,,},
@@ -29,3 +36,5 @@
 \addplot[col2,very thick,domain=-0.3:-0.01,samples=500](0,{-1/x});
 \end{axis}
 \end{tikzpicture}
+
+\end{document}

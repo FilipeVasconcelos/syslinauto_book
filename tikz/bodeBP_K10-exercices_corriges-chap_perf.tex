@@ -1,9 +1,16 @@
+\documentclass[tikz,border={48pt 3pt 3pt 3pt}]{standalone}
+
+\input{preamble/tikz}
+\usepackage{siunitx}
+
+\begin{document}
+
 \begin{tikzpicture}[trim axis left]
 \begin{axis}
 [
     ticklabel style = {font=\footnotesize},
-    width=0.9\textwidth,
-    height=0.25\textheight,
+    width=0.7\linewidth,
+    height=0.4\linewidth,
     grid=both,
     major grid style={black!40},
     xmode=log,ymode=normal,ylabel={Gain(\si{\decibel})},
@@ -26,3 +33,5 @@
                             {$\omega_{0,BO}\sim$}-- (axis cs:3,-3) ;
 \end{axis}
 \end{tikzpicture}
+
+\end{document}

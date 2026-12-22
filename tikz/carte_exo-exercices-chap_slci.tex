@@ -1,10 +1,18 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\usepackage{amsmath,amssymb}
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
     \begin{axis}
     [   scaled y ticks = false,
         axis line style = thick,
         axis x line=center,
         axis y line=center,
-        width=\linewidth,
+        %width=\linewidth,
         height=6cm,
         xmin=-6,
         xmax=1,
@@ -25,3 +33,5 @@
     \addplot[mark=x,utb,mark size=5pt] coordinates{ (-3,0) };
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

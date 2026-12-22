@@ -1,3 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   Nom des noeuds
 %                                      
@@ -45,3 +52,5 @@
     \draw[dvtb] ($(bb.west)+(-0.2,-2.5)$) rectangle node[col1,above,yshift=3em] 
                 {\textbf{Régulateur}} ($(cc.east)+(0.5,1.5)$);
 \end{tikzpicture}
+
+\end{document}

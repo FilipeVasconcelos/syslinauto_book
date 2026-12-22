@@ -1,3 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
     \sbEntree{E}
     \sbComp{a}{E}
@@ -17,3 +24,5 @@
     \node[above =of d] (aa) {}; 
     \draw[thick,-latex] (aa) node[right,yshift=-1em] {$P$} --(d.north) ;
 \end{tikzpicture}
+
+\end{document}

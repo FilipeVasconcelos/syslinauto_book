@@ -1,5 +1,12 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
-    \sbEntree[1.0]{E1}
+    \sbEntree{E1}
     \sbBloc[4.0]{K}{$K$}{E1}
     \sbRelier[$E$]{E1}{K}
     \sbBloc[3.0]{G}{$H_1$}{K}
@@ -12,3 +19,5 @@
     \sbSortie[3.0]{S2}{G2}
     \sbRelier[$S_2$]{G2}{S2}
 \end{tikzpicture}
+
+\end{document}

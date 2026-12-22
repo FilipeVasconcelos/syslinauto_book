@@ -1,7 +1,16 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\usepackage{amsmath,amssymb}	
+\input{preamble/tikz}
+\usepackage{siunitx}
+\usepackage{siunitxfmv}
+
+\begin{document}
+
 \begin{tikzpicture}
     \begin{axis}
-    [
-        width=\linewidth,
+    [   width=0.5\linewidth,
+        grid=none,
         axis line style = thick,
         axis x line=middle,
         axis y line=middle,
@@ -21,3 +30,5 @@
     \node[col4] at (axis cs:7.5,7.5) {\footnotesize\SI{40}{\dB/dec}};
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

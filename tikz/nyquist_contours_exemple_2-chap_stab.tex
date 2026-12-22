@@ -1,8 +1,16 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
     \def\rr{1.6}
     \pgfmathsetmacro\ymax{\rr+0.2}
 \begin{axis}[
     name=aaa1,
+    grid=none,
     ticks=none,
     axis line style = thick,
     axis lines = center,
@@ -55,6 +63,7 @@
     \def\rr{1.7}
     \pgfmathsetmacro\ymax{\rr+0.3}
 \begin{axis}[
+    grid=none,
     name=aaa2,
     at={(aaa1.south east)},xshift=24ex,
     ticks=none,
@@ -110,3 +119,5 @@
     {\scriptsize $p\rightarrow+j\infty$};
 \end{axis}
 \end{tikzpicture}
+
+\end{document}

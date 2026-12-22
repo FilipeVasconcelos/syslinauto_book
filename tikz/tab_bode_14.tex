@@ -1,6 +1,13 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
         \begin{tikzpicture}
             \begin{axis}[
-                    width=\linewidth,
+        grid=none,
+        width=0.5\linewidth,
                     axis line style = thick,
                     axis x line=middle,
                     axis y line=middle,
@@ -20,3 +27,5 @@
             \draw[dashed,ultra thick,col4] (axis cs:10,0) -- (axis cs:10,-90);
             \end{axis}
         \end{tikzpicture}
+
+\end{document}

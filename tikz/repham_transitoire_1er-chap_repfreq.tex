@@ -1,3 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\usepackage{amsmath,amssymb}
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
     \pgfmathsetmacro{\tu}{10.0}
     \pgfmathsetmacro{\ww}{1}
@@ -32,3 +39,5 @@
     \draw[col2,dashed] (axis cs:0,-\hh) -- (axis cs:\xmax,-\hh);
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

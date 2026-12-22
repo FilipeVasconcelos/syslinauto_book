@@ -1,3 +1,11 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\usepackage{amsmath,amssymb}
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
     \sbEntree{E}
     \sbComp[5.0]{comp}{E}
@@ -8,3 +16,5 @@
     \sbRelier[$S(p)$]{B}{S}
     \sbRenvoi{B-S}{comp}{}
 \end{tikzpicture}
+
+\end{document}

@@ -1,10 +1,16 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
     \begin{axis}
     [
         legend style={draw=none,font=\scriptsize},
         legend pos=north west,
         axis line style = thick,
-        width=0.48\linewidth,
+        width=0.6\linewidth,
         xmin=0,
         xmax=10,
         ymin=0,
@@ -22,3 +28,5 @@
     \legend{rampe,$K=0.5$,$K=1$,$K=2$}
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

@@ -1,8 +1,15 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
 \begin{axis}
     [
     axis lines=center,
     axis line style = thick,
+    width=0.7\linewidth,
     xlabel=$\phi(\omega)$,
     ylabel=$G_{dB}(\omega)$,
     ymin=-40,
@@ -23,3 +30,5 @@
             ({-atan2(x,1)},{-10*log10(1+x*x)});
 \end{axis}
 \end{tikzpicture}
+
+\end{document}

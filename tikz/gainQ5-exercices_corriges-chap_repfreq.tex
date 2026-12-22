@@ -1,9 +1,17 @@
+\documentclass[tikz,border={48pt 3pt 3pt 3pt}]{standalone}
+
+\input{preamble/tikz}
+\usepackage{siunitx}
+\usepackage{siunitxfmv}
+
+\begin{document}
+
 \tikzstyle{dr}=[signalr,dashed,line width=2pt]
 \begin{tikzpicture}[trim axis left]
 \begin{axis}[
     ticklabel style = {font=\footnotesize},
-    width=0.9\textwidth,
-    height=0.24\textheight,
+    width=0.7\linewidth,
+    height=0.35\linewidth,
     ylabel={Gain (\si{\decibel})},
     xtick={1e-4,1e-3,1e-2,1e-1,1,1e1,1e2},
     ytick={-60,-40,-20,0,20,40},
@@ -34,3 +42,5 @@
     \draw[draw=none,fill=col1] (axis cs:10,-20.0428) circle[radius=2pt];
 \end{axis}
 \end{tikzpicture}
+
+\end{document}

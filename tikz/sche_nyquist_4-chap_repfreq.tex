@@ -1,6 +1,14 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}[baseline=(current bounding box.north)]
 \begin{axis}
     [   
+        grid=none,
         width=10cm,
         axis lines = center,
         ticks=none,
@@ -42,3 +50,5 @@
 
 \end{axis}
 \end{tikzpicture}%
+
+\end{document}

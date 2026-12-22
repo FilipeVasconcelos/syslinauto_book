@@ -1,6 +1,14 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
     \begin{axis}
-    [   name=axx,
+    [   
+        grid=none,
+        name=axx,
         ticks=none,
         axis line style = thick,
         xmode=log,
@@ -28,7 +36,9 @@
     \addplot[col1, mark = *] coordinates {(1e1,{-10*log10(1+100)})} {};
     \end{axis}
     \begin{axis}
-    [   at={(axx.below south west)},yshift=-0.2cm,anchor=north west,
+    [   
+        grid=none,
+        at={(axx.below south west)},yshift=-0.2cm,anchor=north west,
         ticks=none,
         axis line style = thick,
         xmode=log,
@@ -60,3 +70,5 @@
     \addplot [col1, mark = *] coordinates {(1e1,{-atan2(1e1,1)})} {};
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

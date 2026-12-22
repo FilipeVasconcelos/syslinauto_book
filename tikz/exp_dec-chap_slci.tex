@@ -1,6 +1,11 @@
+\documentclass[tikz,border=3pt]{standalone}
+\input{preamble/tikz}
+\begin{document}
 \begin{tikzpicture}
     \begin{axis}
-    [   axis line style = thick,
+    [   
+        grid=none,
+        axis line style = thick,
         height=5cm,
         width=9cm,
         axis x line=center,
@@ -27,3 +32,5 @@
     \legend{,$a=2$,$a=1$,$a=0.5$}
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

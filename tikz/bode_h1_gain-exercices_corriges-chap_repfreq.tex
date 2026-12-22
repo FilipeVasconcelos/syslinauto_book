@@ -1,9 +1,17 @@
-\begin{tikzpicture}[trim axis left]
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\usepackage{siunitx}
+\usepackage{siunitxfmv}
+
+\begin{document}
+
+\begin{tikzpicture}%[trim axis left]
 \begin{axis}
 [
     ticklabel style = {font=\footnotesize},
-    width=0.9\textwidth,
-    height=0.22\textheight,
+    width=0.7\linewidth,
+    height=0.5\linewidth,
     grid=both,
     major grid style={black!40},
     %label style={font=\large},
@@ -30,3 +38,5 @@
 %\draw[draw=none,fill=col1] (axis cs:100.0,59.91357686728979) circle (2pt);
 \end{axis}
 \end{tikzpicture}
+
+\end{document}

@@ -1,10 +1,16 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
 \begin{axis}
     [
         legend style={draw=none}, 
         legend pos=outer north east,
         axis lines=center,
-        width=0.48\linewidth,
+    	width=0.7\linewidth,
         axis line style = thick,
         xlabel=$\phi(\omega)$,
         ylabel=$G_{dB}(\omega)$,
@@ -37,3 +43,5 @@
     }
 \end{axis}
 \end{tikzpicture}
+
+\end{document}

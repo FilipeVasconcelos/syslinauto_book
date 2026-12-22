@@ -14,7 +14,7 @@ cat > $OUTPUT_TEX <<EOF
 \captionsetup[figure]{position=top}
 \begin{document}
 EOF
-for file in tikz_standalone/*.tex
+for file in tikz/*.tex
 do
 dir=$(dirname $file)
 bse=$(basename $file .tex)

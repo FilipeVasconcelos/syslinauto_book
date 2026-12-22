@@ -1,3 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
     \sbEntree{E}
     \sbComp{comp1}{E}
@@ -30,3 +37,5 @@
     \node[above =of sum1] (aa) {}; 
     \draw[thick,-latex] (aa) node[right,yshift=-1em] {$P$} --(sum1.north);
 \end{tikzpicture}
+
+\end{document}

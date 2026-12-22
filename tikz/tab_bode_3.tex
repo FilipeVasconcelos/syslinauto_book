@@ -1,7 +1,15 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\usepackage{siunitx}
+
+\begin{document}
+
 \begin{tikzpicture}
     \begin{axis}
     [
-        width=\linewidth,
+        grid=none,
+        width=0.5\linewidth,
         axis line style = thick,
         axis x line=middle,
         axis y line=middle,
@@ -20,3 +28,5 @@
     \node[col4] at (axis cs:10,-7.5) {\footnotesize$-20\alpha$\si{\dB/dec}};
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

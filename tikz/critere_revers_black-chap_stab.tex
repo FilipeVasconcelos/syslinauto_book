@@ -1,6 +1,13 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
     \begin{axis}
     [
+        grid=none,
         height=9cm,
         width=9cm,
         axis lines = center,
@@ -76,3 +83,5 @@
     \node [\colrt,right]  at (axis cs: -200, -140.0) {\textbf{critique}};
 \end{axis}
 \end{tikzpicture}
+
+\end{document}

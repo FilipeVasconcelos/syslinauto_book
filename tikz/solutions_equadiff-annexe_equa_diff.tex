@@ -1,3 +1,11 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\usepackage{ifthen}
+\usepackage{amsmath,amssymb}	
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
     \pgfmathsetmacro{\t}{10}             
     \begin{axis}
@@ -27,3 +35,5 @@
     \end{axis}
     \node[] at (9,3) {$\dfrac{b}{a}$};
 \end{tikzpicture}
+
+\end{document}

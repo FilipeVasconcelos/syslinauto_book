@@ -1,8 +1,14 @@
-\begin{tikzpicture}[trim axis left]
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
+\begin{tikzpicture}%[trim axis left]
 \begin{axis}[
     ticklabel style = {font=\footnotesize},
-    width=0.9\textwidth,
-    height=0.22\textheight,
+    width=0.7\linewidth,
+    height=0.4\linewidth,
     xlabel={Pulsation (rad/s)},
     ylabel={Phase (deg)},
     xtick={1e-1,1,1e1}, 
@@ -21,3 +27,5 @@
     \draw[line width=2pt,col4,dashed] (axis cs:1,0) -- (axis cs:1,-90);
 \end{axis}
 \end{tikzpicture}
+
+\end{document}

@@ -1,6 +1,15 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\usepackage{amsmath,amssymb}	
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
     \begin{axis}
-    [   axis line style = thick,
+    [   
+        grid=none,
+        axis line style = thick,
         clip=false,
         height=5cm,
         width=10cm,
@@ -33,3 +42,5 @@
     (axis cs:pi*1.5+pi*0.5,-1.2);
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

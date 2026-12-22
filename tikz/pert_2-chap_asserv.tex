@@ -1,3 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
     \sbEntree{E}
     \sbComp[4.5]{a}{E}
@@ -37,3 +44,5 @@
     \node[right,yshift=2.5em,col1] at (P2.east){\small Perturbation en sortie};
     \node[right,yshift=-2.5em,col3]at (P3.east){\small Bruit de mesure};
 \end{tikzpicture}
+
+\end{document}

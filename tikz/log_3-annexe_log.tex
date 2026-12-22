@@ -1,3 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\usepackage{ifthen}
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
     \draw[-latex] (0,0) -- (11,0) ;
     \foreach \x in {2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,
@@ -26,3 +33,5 @@
     \draw[utb,latex-latex] (\lx,0.75) -- node[above] {$\alpha=2$} (\lnx,0.75);}
     }
 \end{tikzpicture}
+
+\end{document}

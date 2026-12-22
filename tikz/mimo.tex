@@ -1,3 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
     \sbEntree{E}
     \node [above of=E, node distance=2em,coordinate, name=E1] {};
@@ -21,3 +28,5 @@
     \sbRelier[$\vdots$]{B}{S}
     \sbRelier[$s_n(t)$]{SB2}{S2}
 \end{tikzpicture}
+
+\end{document}

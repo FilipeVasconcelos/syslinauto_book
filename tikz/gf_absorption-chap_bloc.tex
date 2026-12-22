@@ -1,3 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
     \gfEntree[0][0][]{}{E}
     \gfEntree[0][2.0][+]{$E_1$}{E1}
@@ -15,3 +22,5 @@
     \gfRelier[$KH_1$]{E1}{S}
     \gfRelier[$KH_2$][-][1.0]{E2}{S}
 \end{tikzpicture}
+
+\end{document}
