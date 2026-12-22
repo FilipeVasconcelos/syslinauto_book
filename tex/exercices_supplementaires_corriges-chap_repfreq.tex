@@ -44,7 +44,14 @@ H_3(p)=\dfrac{100}{(1+0.1p)(1+0.01p)(1+0.001p)}
 pulsation $\omega_{0\text{dB}}$, c'est à dire la pulsation pour laquelle le 
 gain vaut 0~\si{\dB}.}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-En lisant le diagramme de Bode 
+Les valeurs sont obtenues par lecture des diagrammes ou en résolvant 
+$|H(\jw)|=1$.
+
+\noindent(a) $\omega_{0\text{dB}}\sim\SI{1e5}{\radian\per\second}$
+
+\noindent(b) $\omega_{0\text{dB}}\sim\SI{1.35}{\radian\per\second}$
+
+\noindent(c) En lisant le diagramme de Bode 
 $\omega_{0\text{dB}}\sim\SI{300}{\radian\per\second}$
 
 Par le calcul on cherche $\omega$ tel que 
@@ -53,9 +60,9 @@ Par le calcul on cherche $\omega$ tel que
 \]
 soit encore
 \[
-    (1+10^{-2}\omega)(1+10^{-4}\omega)(1+10^{-6}\omega)=10^4    
+    (1+10^{-2}\omega^2)(1+10^{-4}\omega^2)(1+10^{-6}\omega^2)=10^4    
 \]
 La résolution de cette expression en $\omega$ donne
 \[
-    \omega_{0\text{dB}}\sim301.307 
+    \omega_{0\text{dB}}\sim\SI{301.37}{\radian\per\second}
 \]

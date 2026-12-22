@@ -24,7 +24,7 @@ D(p)=p^2+2\xi\omega_0p+\omega_0^2(1+K)
 \`A l'aide du premier critère de Routh (condition nécessaire de stabilité), nous
 savons que tous les coefficients du polynôme $D(p)$ doivent être de même signe.
 Il s'avère que cette condition est suffisante dans le cas où le système est 
-d'ordre $n<2$.
+d'ordre $n\leq2$.
 %-------------------------------------------------------------------------------
 \begin{align*}
     1+K>0 &\Rightarrow K > -1\\
@@ -165,10 +165,11 @@ A_{41}=-\begin{vmatrix}2 & 4 \\1&\frac{5}{2}\end{vmatrix}=-1,
 A_{42}=-\begin{vmatrix}2 & 1 \\1&0\end{vmatrix}=1,
 \]
 \[
-A_{51}=-\begin{vmatrix}1&\frac{5}{2}\\-1&1\end{vmatrix}=\dfrac{7}{2},
+A_{51}=-\dfrac{1}{(-1)}
+       \begin{vmatrix}1&\frac{5}{2}\\-1&1\end{vmatrix}=\dfrac{7}{2},
 \]
 \[
-A_{61}=-\dfrac{2}{7}\begin{vmatrix}1 & -1 \\\frac{7}{2}&0\end{vmatrix}=1,
+A_{61}=-\dfrac{2}{7}\begin{vmatrix}-1 & 1 \\\frac{7}{2}&0\end{vmatrix}=1,
 \]
 Le système est \textbf{instable} en boucle fermée par le critère de Routh.
 \noindent~\textbf{b)}\\
@@ -319,11 +320,11 @@ Notons qu'il est possible de factoriser une ligne par un entier :
 \]
 Avec,
 \[
-A_{31}=-\dfrac{1}{7}\begin{vmatrix}1 & 6 \\ 1& 6\end{vmatrix} = 0
+A_{31}=-\begin{vmatrix}1 & 6 \\ 1& 6\end{vmatrix} = 0
 \]
 et 
 \[
-A_{32}=-\dfrac{1}{7}\begin{vmatrix}1 & 8 \\ 1& 8\end{vmatrix} = 0
+A_{32}=-\begin{vmatrix}1 & 8 \\ 1& 8\end{vmatrix} = 0
 \]
 Lorsque l'on a à faire à une ligne de zéro on peut remplacer cette ligne 
 par la dérivée de l'équation auxiliaire. Cette équation correspond au polynôme 
@@ -413,7 +414,15 @@ A_{61}=-\dfrac{1}{A_{51}}\begin{vmatrix}3 & 8 \\ A_{51}& 0\end{vmatrix}=8
 \end{vmatrix}
 \]
 \colrow[blue,opacity=.2]{n1}{n2}[18pt]
-Le système est \textbf{stable} en boucle fermée par le critère de Routh.
+La colonne des pivots ne présente aucun changement de signe : aucun pôle n'est à
+partie réelle strictement positive. Mais la ligne de zéros indique des pôles 
+imaginaires purs, racines de l'équation auxiliaire :
+\[
+A(p)=(p^2+2)(p^2+4)=0 \Rightarrow p=\pm j\sqrt{2}\quad\text{et}\quad p=\pm 2j
+\]
+Le dernier pôle étant $p=-7$, la réponse converge vers des oscillations 
+entretenues : le système \textbf{n'est pas asymptotiquement stable} en boucle 
+fermée (il est à la limite de stabilité).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \exercice{Critère du revers de Nyquist~\difficile}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -425,7 +434,7 @@ d'un gain $K$ (cf. schéma bloc)
 \end{center}
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\question{\textbf{Tracer le lieu de Nyquist de $H_1$ et conclure sur 
+\question{\textbf{Tracer le lieu de Nyquist de $H$ et conclure sur 
 la possibilité de stabilité asymptotique du système ainsi asservi : 
 on précisera, dans l'affirmative, les conditions sur $K$, ainsi que les 
 marges de stabilité.}}
@@ -579,7 +588,7 @@ Au delà de cette valeur, le système est instable.
          {-\k*(x*(1-x^2)*4.5)  /(((1-x^2)^2+6.25*x^2)*((1-x^2)^2+4*x^2))});
         \node[col4] at (axis cs: 2,-5) {$K=6$};
         \draw[draw=none,fill=col4]
-        (axis cs:-0.20,0) circle (2pt) node[below] {I};
+        (axis cs:-1.20,0) circle (2pt) node[below left,col4] {I};
         \legend{stable,,,critique,,,instable}
     \end{axis}
 \end{tikzpicture}
@@ -715,8 +724,9 @@ On obtient bien le même résultat que par l'application du critère du revers.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 La FTBO présentant 2 pôles instables ($P=2$), le système sera stable 
-en boucle fermée pour $N=2$, il existe une seule région du lieu de Nyquist de 
-la FTBO pouvant prétendre à cela La figure ci-dessous présente les différentes
+en boucle fermée pour $N=-2$ (d'après $Z=N+P=0$), il existe 
+une seule région du lieu de Nyquist de la FTBO pouvant prétendre à cela. 
+La figure ci-dessous présente les différentes
 valeurs de $N$ pour l'ensemble du plan complexe.  
 %-------------------------------------------------------------------------------
 \begin{figure}[!h]
@@ -746,14 +756,14 @@ même orientation).
 Ainsi, la relation entre $K$ et cet intervalle est donnée par :
 \[
 \begin{cases}
-    K\Re{\mathrm{I}_1} < 1 \\
-    K\Re{\mathrm{I}_2} > 1 
+    K\Re{\mathrm{I}_1} < -1 \\
+    K\Re{\mathrm{I}_2} > -1 
 \end{cases}\quad\textrm{}
 \]
 ou encore :
 %-------------------------------------------------------------------------------
 \begin{align*}
-    \dfrac{1}{\Re{\mathrm{I}_1}}<K<\dfrac{1}{\Re{\mathrm{I}_2}} \\
+    -\dfrac{1}{\Re{\mathrm{I}_1}}<K<-\dfrac{1}{\Re{\mathrm{I}_2}} \\
 \end{align*}
 %-------------------------------------------------------------------------------
 On mesure sur le diagramme précédent la position des points I$_1$ et I$_2$ 

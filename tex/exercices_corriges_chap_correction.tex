@@ -111,7 +111,7 @@ Par le calcul il suffit d'appliquer le théorème de la valeur finale:
     \lim\limits_{p\to0} H_{BF}(p)=\dfrac{5}{6}\sim0.833
 \]
 pour $E(p)=\dfrac{1}{p}$.
-Le temps de réponse à 5\% est de l'ordre de \SI{5}{\second} et le premier 
+Le temps de réponse à 5\% est de l'ordre de \SI{4.2}{\second} et le premier 
 dépassement de 40\%.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -135,7 +135,7 @@ Le déphasage apporté par le système en boucle ouverte corrigée est donnée
 par l'argument de la fonction de transfert complexe en  $\omega_0$. Soit
 encore, 
 \[
-    \arg{\left(C_{PI}H(j\omega_0)\right)} = \phi_d + \arg{H(j\omega_0)}
+    \arg{\left(C_{AP}H(j\omega_0)\right)} = \phi_d + \arg{H(j\omega_0)}
 \]
 où $\phi_d$ est le déphasage apporté par le correcteur seul.
 Pour une marge de phase souhaité de $M_\phi$. On cherche donc $\phi_d$
@@ -146,7 +146,7 @@ Pour une marge de phase souhaité de $M_\phi$. On cherche donc $\phi_d$
     \phi_d=\SI{-120}{\degreeSI}-\arg{H(j\omega_0)}
 \]
 où $\arg{H(j\omega_0)}$ est le déphasage de la boucle ouverte non corrigée à 
-la pulsation $\omega_0)$ (que l'on obtient graphiquement sur le diagramme de 
+la pulsation $\omega_0$ (que l'on obtient graphiquement sur le diagramme de 
 Bode.)
 %-------------------------------------------------------------------------------
 \begin{figure}
@@ -273,7 +273,7 @@ ouverte non corrigée. On obtient :
     G_i=\SI{-10.97}{\dB}=10^{-10.97/20}=0.283
 \]
 \[
-    \phi_i=\arg{H(j\omega_0)}+\SI{180}{\degreeSI}-M_\phi=\SI{38.13}{\degreeSI}
+    \phi_i=\SI{-180}{\degreeSI}+M_\phi-\arg{H(j\omega_0)}=\SI{-38.13}{\degreeSI}
 \]
 avec $\arg{H(j\omega_0)}=\SI{-81.9}{\degreeSI}$ et 
 $\phi_i=\arg{C_{PI}(j\omega_0)}$
@@ -366,11 +366,11 @@ On a alors pour les paramètres des correcteurs :
 %-------------------------------------------------------------------------------
         \begin{align*}
             \tau_i&=\SI{0.572}{\second}\\
-            k_i&=0.9163
+            K_i&=0.9163
         \end{align*}
 %-------------------------------------------------------------------------------
 \[
-    k_p=2.97
+    K_p=2.97
 \]
 \end{itemize}
 %-------------------------------------------------------------------------------
@@ -380,13 +380,13 @@ On a alors pour les paramètres des correcteurs :
           correcteur}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \[
-    C_{AP}(p)=\dfrac{0.208 + 0.25p}{1+0.052p}
+    C_{AP}(p)=\dfrac{0.209 + 0.25p}{1+0.052p}
 \]
 \[
     C_{PI}(p)=\dfrac{0.916 + 0.524p}{0.572p}
 \]
 \[
-    C_{PID}(p)=\dfrac{0.569+1.006p+0.389p^2}{0.572p+ 0.029p^2}  
+    C_{PID}(p)=\dfrac{0.569+1.007p+0.390p^2}{0.572p+0.030p^2}  
 \]
 %Q16
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -419,8 +419,8 @@ On vérifie la phase et le gain à la pulsation de coupure.
 \begin{figure}[!h]
     \centering
     \includegraphics[width=0.75\textwidth]{bode_BOC_all.eps}
-    \caption{Diagramme de Bode de la boucle ouverte corrigée par 
-    le correcteur PID}
+    \caption{Diagrammes de Bode des boucles ouvertes non corrigée et corrigées 
+    par les trois correcteurs}
 \end{figure}
 %-------------------------------------------------------------------------------
 \clearpage
@@ -450,7 +450,7 @@ effets de chacun d'entre eux:
 %-------------------------------------------------------------------------------
         \begin{itemize}
             \item augmentation de la marge de stabilité 
-                  (moins d'oscillations, réduction du déplacement)
+                  (moins d'oscillations, réduction du dépassement)
             \item augmentation de la bande passante et donc de la rapidité
             \item le système n'est pas précis (elle augmente cependant par 
                   rapport au système non corrigé)

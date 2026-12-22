@@ -11,7 +11,7 @@ est proportionnelle de gain $A=\SI{200}{\watt\per\volt}$ à la tension de
 commande $u_c$. La puissance $P_2$ permettant de chauffer l'enceinte est 
 telle que 
 \[
-    P_2=MC\devi{\theta_e-\theta_a}{}
+    P_2=MC\devi{(\theta_e-\theta_a)}{}
 \]
 où $M$ est la masse du matériau de l'enceinte et $C$ sa capacité calorifique.
 La puissance perdue $P_3$ par l'enceinte est telle que :
@@ -45,7 +45,7 @@ La transformée de Laplace de l'équation différentielle précédente, nous don
 \]
 On détermine la fonction de transfert en boucle ouverte $H(p)$ telle que :
 \[
-    H(p)=\dfrac{AR}{MCRp+1} U_c(p)
+    H(p)=\dfrac{\Delta\theta(p)}{U_c(p)}=\dfrac{AR}{MCRp+1}
 \]
 On identifie donc les paramètres du premier ordre :
 \[
@@ -107,6 +107,7 @@ Le temps de réponse à 5\% est d'environ $3\tau_{BF}=\SI{112.5}{\second}$.
 (c'est à dire $u_c(\infty)-u_r(\infty)$) dans ces conditions.}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \[
-    u_c(\infty)-u_r(\infty)=\SI{8}{\volt}-0.05\SI{60}{\celsius}=\SI{5}{\volt}
+    u_c(\infty)-u_r(\infty)=
+    \SI{8}{\volt}-\SI{0.05}{\volt\per\celsius}\times\SI{60}{\celsius}=\SI{5}{\volt}
 \]
 
