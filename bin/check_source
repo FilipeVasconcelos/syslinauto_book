@@ -1,15 +1,24 @@
 #!/bin/bash
-GRE='\033[0;32m'
-NOC='\033[0m'
-bin/check_sep_all
-[ $? -ne 0 ] && exit 1
-bin/check_column_all tex
-[ $? -ne 0 ] && exit 1
-bin/check_column_all tikz 
-[ $? -ne 0 ] && exit 1
-bin/check_math_all tex
-[ $? -ne 0 ] && exit 1
-bin/check_math_all tikz 
-[ $? -ne 0 ] && exit 1
-bin/check_tikz_all tex
+# Vérifie les règles d'écriture des sources (tex/ et tikz/) :
+#   - séparateurs de commentaires de 80 caractères autour des sections et
+#     environnements (tex/) ;
+#   - pas de ligne de plus de 80 caractères ;
+#   - pas de $$ ;
+#   - pas de tikzpicture directement dans tex/ (les figures sont dans tikz/).
+# Tous les contrôles sont lancés ; code de sortie 1 si l'un échoue.
+cd "$(dirname "$0")/.." || exit 1
+GRE='\033[0;32m'; RED='\033[0;31m'; NOC='\033[0m'
+failed=()
+run() { echo "== $*"; "$@" || failed+=("$*"); echo; }
+run bin/check_sep_all
+run bin/check_column_all tex
+run bin/check_column_all tikz
+run bin/check_math_all tex
+run bin/check_math_all tikz
+run bin/check_tikz_all tex
+if [ ${#failed[@]} -ne 0 ]; then
+    echo -e "${RED}contrôles en échec :${NOC}"
+    printf '  %s\n' "${failed[@]}"
+    exit 1
+fi
 echo -e "${GRE}everything ok${NOC}"

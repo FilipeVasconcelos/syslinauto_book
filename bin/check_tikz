@@ -1,2 +1,3 @@
 #!/bin/bash
-grep -n "tikzpicture" $1
+# tikzpicture écrit directement dans un fichier de tex/ (à mettre dans tikz/)
+grep -Hn "tikzpicture" "$@"

@@ -3,7 +3,7 @@ import sys
 import argparse
 beginendenv=["figure","align","align*","center","table","bequation",
              "itemize","criteria","theorem","definition","tcolorbox"]
-braketenv=["chapter","section","subsection","susubsection","paragraph",
+braketenv=["chapter","section","subsection","subsubsection","paragraph",
          "exercice","question"]
 class bcolors:
     HEADER = '\033[95m'
@@ -70,7 +70,7 @@ def iofile(lines,context,data):
             if '{' in line and '{' :
                 psep=braket(line,psep)
             else:
-                print(f"ligne : {kline:4d} {context:>10s} special")
+                pass  # titre sur plusieurs lignes
                 looking=True 
         if context in beginendenv:
             psep=env(context,line)
@@ -88,7 +88,7 @@ def iofile(lines,context,data):
     #print(startcontext,endcontext)
     for start,end in zip(startcontext,endcontext):
         if not check_separator(data[0],data[1],start,end,lines):
-            print(bcolors.FAIL+f"problème séparateur ligne : {start} {context}"+bcolors.ENDC)
+            print(bcolors.FAIL+f"problème séparateur ligne : {start+1} {context}"+bcolors.ENDC)
 # =============================================================================
 if __name__=="__main__":
 
@@ -103,7 +103,7 @@ if __name__=="__main__":
     sep={"chapter":[4,"%"],
          "section":[3,"%"],
          "subsection":[2,"%"],
-         "susubsection":[1,"%"],
+         "subsubsection":[1,"%"],
          "paragraph":[1,"%"],
          "exercice":[1,"%"],
          "question":[1,"%"],

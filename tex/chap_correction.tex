@@ -424,19 +424,23 @@ met en évidence les propriétés suivantes :
 %-------------------------------------------------------------------------------
 L'effet de ce correcteur sur le système en boucle ouverte est particulièrement
 intéressant. À basse fréquence, le gain est fortement augmenté en raison de la
-présence du pôle à l'origine. Cela permet d'améliorer considérablement la précision
+présence du pôle à l'origine. Cela permet d'améliorer considérablement la
+précision
 du système et d'annuler l'erreur statique pour une entrée en échelon.
 
 À haute fréquence, le correcteur se comporte comme un correcteur proportionnel,
-ce qui limite le retard de phase introduit par l'action intégrale seule et permet
+ce qui limite le retard de phase introduit par l'action intégrale seule et
+permet
 de conserver de bonnes marges de stabilité.
 
 Il existe donc un compromis entre précision et stabilité :
 \textbf{le correcteur PI permet d'assurer une erreur statique nulle tout en
 limitant la dégradation de la stabilité grâce à la présence du zéro.}
 
-Le correcteur PI constitue ainsi un excellent compromis entre précision et stabilité.
-Il est largement utilisé en pratique, car il permet d'annuler l'erreur statique sans
+Le correcteur PI constitue ainsi un excellent compromis entre précision et
+stabilité.
+Il est largement utilisé en pratique, car il permet d'annuler l'erreur statique
+sans
 introduire une dégradation excessive du comportement dynamique du système.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -554,8 +558,10 @@ Le correcteur à avance de phase (AP) est défini par la fonction de transfert :
 avec $a>1$.
 %-------------------------------------------------------------------------------
 \begin{center}
-\includegraphics[width=0.47\textwidth]{bode_avancedephase_gain_chap_correction.pdf}
-\includegraphics[width=0.47\textwidth]{bode_avancedephase_phase_chap_correction.pdf}
+\includegraphics[width=0.47\textwidth]
+    {bode_avancedephase_gain_chap_correction.pdf}
+\includegraphics[width=0.47\textwidth]
+    {bode_avancedephase_phase_chap_correction.pdf}
 \end{center}
 %-------------------------------------------------------------------------------
 Le maximum de la phase se trouve à la moyenne géométrique du segment 
@@ -578,7 +584,8 @@ $\omega_m=1/\sqrt{5}\sim\SI{0.44}{\radian\per\second}$.
 \[
     \phi_m=\phi(\omega_m)=\arctan{a\tau\omega_m}-\arctan{\tau\omega_m}
 \]
-en utilisant la relation trigonométrique pour $\tan{(\theta_1-\theta_2)}$ et en posant 
+en utilisant la relation trigonométrique pour $\tan{(\theta_1-\theta_2)}$ et en
+posant 
 $\theta_1=\arctan{a\tau\omega_m}$ et $\theta_2=\arctan{\tau\omega_m}$, on écrit:
 \[
     \tan{\phi(\omega_m)}=\dfrac{a\tau\omega_m-\tau\omega_m}
@@ -753,7 +760,8 @@ $\omega_m=1/\sqrt{5}\sim\SI{0.44}{\radian\per\second}$.
     \phi_m=\phi(\omega_m)=\arctan{\tau\omega_m}-\arctan{\beta\tau\omega_m}
 \]
 en utilisant la relation trigonométrique pour $\tan{(\theta_1-\theta_2)}$ et 
-en posant $\theta_1=\arctan{\tau\omega_m}$ et $\theta_2=\arctan{\beta\tau\omega_m}$, 
+en posant $\theta_1=\arctan{\tau\omega_m}$ et
+$\theta_2=\arctan{\beta\tau\omega_m}$, 
 on écrit:
 \[
     \tan{\phi(\omega_m)}=\dfrac{\tau\omega_m-\beta\tau\omega_m}
@@ -796,7 +804,8 @@ comme brique de base. Il existe trois façon d'agencer
 ces blocs de base pour élaborer un correcteur PID.
 Dans ce chapitre, nous ne discuterons que de l'architecture 
 dite mixte~(cf. \Cref{annexe-pid}).
-\index{Correcteur!Proportionnel Integral Derive (PID)@Proportionnel Intégral Dérivé (PID)!mixte}
+\index{Correcteur!Proportionnel Integral Derive (PID)@Proportionnel Intégral
+Dérivé (PID)!mixte}
 %-------------------------------------------------------------------------------
 \begin{center}
     \includegraphics[width=0.7\textwidth]{pid_mixte_chap_correction.pdf}
@@ -822,7 +831,8 @@ Le correcteur PID dit filtré est un régulateur
 PID pour lequel le régulateur D est remplacé par un régulateur D filtré.
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
-    C_{\text{PID}}(p)=k_p\left(1+\dfrac{1}{\tau_ip}+\dfrac{\tau_dp}{1+\frac{\tau_d}{N}p}\right)
+    C_{\text{PID}}(p)=k_p\left(1+\dfrac{1}{\tau_ip}+\dfrac{\tau_dp}{1
+        +\frac{\tau_d}{N}p}\right)
 \end{bequation}
 %-------------------------------------------------------------------------------
 avec $N$ le paramètre permettant de régler le filtre passe-bas.

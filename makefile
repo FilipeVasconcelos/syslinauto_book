@@ -23,9 +23,10 @@ makeglossaries:
 standalone:
 	$(MAKE) -f makefile_standalone
 
-full: pdf bibtex makeindex makeglossaries
-	$(LATEX) $(mainfile)
-	$(LATEX) $(mainfile)
+# livre complet : latexmk (cf. latexmkrc) enchaîne pdflatex, bibtex,
+# makeindex et makeglossaries jusqu'à ce que les références soient stables
+full: standalone
+	latexmk
 	cp $(BUILD)/$(mainfile).pdf .
 
 clean:

@@ -10,7 +10,7 @@ s'adresse aux étudiants du cycle ingénieur.
 ## Compilation
 
 ### Prérequis
-- Distribution TeX Live (version complète recommandée) avec `pdflatex`, `bibtex`, `makeindex` et `makeglossaries`
+- Distribution TeX Live (version complète recommandée) avec `pdflatex`, `latexmk`, `bibtex`, `makeindex` et `makeglossaries`
 - `make`
 - Python et [Pygments](https://pygments.org/) (`pip install Pygments`), requis par le package `minted`
 - Packages locaux `mintedscilabfmv`, `tcoloresme` et `siunitxfmv` : fournis dans `preamble/`, ils ne sont **pas** installés automatiquement. Copiez-les dans votre arbre TeX utilisateur (Linux/macOS) :
@@ -36,7 +36,8 @@ echo '\includeonly{tex/annexe_des}' > includeonly.local   # supprimer le fichier
 
 ### Commandes
 ```
-make full    # figures TikZ, PDF, bibliographie, index, glossaires, puis 2 passes
+make full    # figures TikZ puis livre complet avec latexmk (cf. latexmkrc) :
+             # bibliographie, index, glossaires et passes jusqu'à références stables
 make pdf     # compile le PDF (une passe)
 make clean   # supprime le dossier build/
 ```

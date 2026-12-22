@@ -1,18 +1,10 @@
 #!/bin/bash
-GRE='\033[0;32m'
-RED='\033[0;31m'
-NOC='\033[0m'
-for file in $1/*.tex
-do
-    check=$(bin/check_column $file|grep "nombre de"|awk '{print $(NF)}')
-    if [ ${check} -ne 0 ]
-    then
-        echo -e "you should check for column overflow in ${RED}$file${NOC}"
-        echo "... and rerun this script to be sure"
-        echo "check lines :"
-        bin/check_column $file
-        exit 1
-    fi
-done
-echo -e "${GRE}no column overflow found in $1/*.tex${NOC}"
-exit 0
+# Usage : bin/check_column_all <dossier>   (à lancer depuis la racine)
+GRE='\033[0;32m'; RED='\033[0;31m'; NOC='\033[0m'
+out=$(bin/check_column "$1"/*.tex)
+if [ -n "$out" ]; then
+    echo "$out"
+    echo -e "${RED}$(echo "$out" | wc -l) ligne(s) de plus de 80 caractères dans $1/*.tex${NOC}"
+    exit 1
+fi
+echo -e "${GRE}aucune ligne de plus de 80 caractères dans $1/*.tex${NOC}"

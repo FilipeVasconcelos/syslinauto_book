@@ -53,6 +53,9 @@ def data(basename,K,xi,w0,ktmax=5,response="step"):
 
 def gentex(basename):
     with open(basename+'.tex','w') as f:
+        f.write("\\documentclass[tikz,border=3pt]{standalone}\n\n")
+        f.write("\\input{preamble/tikz}\n\n")
+        f.write("\\begin{document}\n\n")
         f.write("\\begin{tikzpicture}\n")
         f.write("""     \\begin{axis}
     [   
@@ -66,8 +69,13 @@ def gentex(basename):
     ]\n""")
         f.write("   \\addplot[signalb] table[x=t,y=response] {"+basename+".dat};\n")
         f.write("\\end{axis}\n")
-        f.write("\\end{tikzpicture}\n")
+        f.write("\\end{tikzpicture}\n\n")
+        f.write("\\end{document}\n")
 
+# Exemple, depuis la racine du dépôt (la figure lit tikz/<nom>.dat) :
+#   python3 python/gentikz_2ndorder.py tikz/<nom> 1 0.5 10 step 5
+# produit tikz/<nom>.dat et tikz/<nom>.tex, document standalone complet que
+# makefile_standalone compile dans figtikz/<nom>.pdf.
 if __name__=="__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("basename", help="basename.tex basename.dat",type=str)
