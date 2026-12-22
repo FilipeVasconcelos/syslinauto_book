@@ -12,6 +12,26 @@
 [description={Fonction/Signal dans le domaine de Laplace de la fonction $s(t)$}]
 {1Sp}{\ensuremath{S(p)}}
 \glsxtrnewsymbol
+[description={Entrée (consigne) dans le domaine temporel}]{1et}{\ensuremath{e(t)}}
+\glsxtrnewsymbol
+[description={Entrée (consigne) dans le domaine de Laplace}]{1Ep}{\ensuremath{E(p)}}
+\glsxtrnewsymbol
+[description={Écart entre la consigne et la sortie dans le domaine temporel}]{1epst}{\ensuremath{\epsilon(t)}}
+\glsxtrnewsymbol
+[description={Écart entre la consigne et la sortie dans le domaine de Laplace}]{1epsp}{\ensuremath{\epsilon(p)}}
+\glsxtrnewsymbol
+[description={Erreur statique (écart en régime permanent)}]{1epss}{\ensuremath{\epsilon_s}}
+\glsxtrnewsymbol
+[description={Part de l'écart due à l'entrée (consigne)}]{1epsE}{\ensuremath{\epsilon_E(p)}}
+\glsxtrnewsymbol
+[description={Part de l'écart due à la perturbation}]{1epsP}{\ensuremath{\epsilon_P(p)}}
+\glsxtrnewsymbol
+[description={Perturbation}]{1Pp}{\ensuremath{P(p)}}
+\glsxtrnewsymbol
+[description={Commande (sortie du correcteur)}]{1Up}{\ensuremath{U(p)}}
+\glsxtrnewsymbol
+[description={Mesure (sortie de la chaîne de retour)}]{1Mp}{\ensuremath{M(p)}}
+\glsxtrnewsymbol
 [description={Fonction échelon unité ou de Heaviside}]
 {2st}{\ensuremath{u(t)}}
 \glsxtrnewsymbol
@@ -33,15 +53,33 @@
 [description={Polynôme du dénominateur d'une fraction rationnelle}]
 {1Hp2}{\ensuremath{D(p)}}
 \glsxtrnewsymbol
+[description={Pôles de la fonction de transfert}]{1Hp2a}{\ensuremath{p_i}}
+\glsxtrnewsymbol
+[description={Zéros de la fonction de transfert}]{1Hp2b}{\ensuremath{z_j}}
+\glsxtrnewsymbol
+[description={Ordre du système}]{1Hp2c}{\ensuremath{n}}
+\glsxtrnewsymbol
+[description={Classe du système}]{1Hp2d}{\ensuremath{\alpha}}
+\glsxtrnewsymbol
+[description={Unité imaginaire, $j^2=-1$}]{1Hp2e}{\ensuremath{j}}
+\glsxtrnewsymbol
+[description={Logarithme népérien}]{1Hp2f}{\ensuremath{\ln}}
+\glsxtrnewsymbol
+[description={Logarithme décimal ($\log 10=1$), utilisé pour les décibels}]{1Hp2g}{\ensuremath{\log}}
+\glsxtrnewsymbol
 [description={Pulsation}]{1Hp3}{\ensuremath{\omega}}
 \glsxtrnewsymbol
 [description={Nombre complexe associé à la fonction de transfert $H(p)$}]
 {1Hp4}{\ensuremath{H(\jw)}}
 \glsxtrnewsymbol
-[description={Paramètre dimensionnelle d'amplitude de l'entrée }]
+[description={Amplitude de l'entrée}]
 {1E0}{\ensuremath{E_0}}
 \glsxtrnewsymbol
 [description={Gain statique}]{2Hp}{\ensuremath{K}}
+\glsxtrnewsymbol
+[description={Constante de temps}]{2Hp1}{\ensuremath{\tau}}
+\glsxtrnewsymbol
+[description={Pulsation de coupure à \SI{-3}{\dB}}]{2Hp2}{\ensuremath{\omega_c}}
 \glsxtrnewsymbol
 [description={Pulsation propre}]{3Hp}{\ensuremath{\omega_0}}
 \glsxtrnewsymbol
@@ -52,6 +90,16 @@
 {3Hp3}{\ensuremath{\Re{H(\jw)}}}
 \glsxtrnewsymbol
 [description={Coefficient d'amortissement}]{4Hp}{\ensuremath{\xi}}
+\glsxtrnewsymbol
+[description={Partie réelle des pôles complexes conjugués ($\sigma=\xi\omega_0$ pour le second ordre)}]{4Hp1}{\ensuremath{\sigma}}
+\glsxtrnewsymbol
+[description={Pseudo-pulsation}]{4Hp2}{\ensuremath{\omega_d}}
+\glsxtrnewsymbol
+[description={Pseudo-période}]{4Hp3}{\ensuremath{T_d}}
+\glsxtrnewsymbol
+[description={Pulsation de résonance}]{4Hp4}{\ensuremath{\omega_r}}
+\glsxtrnewsymbol
+[description={Facteur de surtension}]{4Hp5}{\ensuremath{Q}}
 \glsxtrnewsymbol
 [description=
 {Gain naturel de la réponse harmonique en fonction de la pulsation}]
@@ -65,6 +113,12 @@
 \glsxtrnewsymbol
 [description={Pulsation de coupure à \SI{0}{\dB}}]
 {6Hp2}{\ensuremath{\omega_{0\text{dB}}}}
+\glsxtrnewsymbol
+[description={Pulsation pour laquelle la phase de la boucle ouverte vaut \SI{-180}{\degree}}]{6Hp3}{\ensuremath{\omega_\pi}}
+\glsxtrnewsymbol
+[description={Marge de gain}]{6Hp4}{\ensuremath{M_G}}
+\glsxtrnewsymbol
+[description={Marge de phase}]{6Hp5}{\ensuremath{M_\phi}}
 \glsxtrnewsymbol
 [description={k-ème dépassement}]{7Hp}{\ensuremath{D_k}}
 \glsxtrnewsymbol
@@ -80,8 +134,38 @@
 [description={Fonction de transfert en boucle fermée}]
 {12Hp}{\ensuremath{H_{BF}(p)}}
 \glsxtrnewsymbol
+[description={Fonction de transfert de la chaîne directe}]{12Hp1}{\ensuremath{H_{CD}(p)}}
+\glsxtrnewsymbol
+[description={Fonction de transfert de la chaîne de retour}]{12Hp2}{\ensuremath{H_{CR}(p)}}
+\glsxtrnewsymbol
 [description={Fonction de transfert du correcteur}]
 {13Hp}{\ensuremath{C(p)}}
+\glsxtrnewsymbol
+[description={Gain proportionnel du correcteur}]{13Hp1}{\ensuremath{k_p}}
+\glsxtrnewsymbol
+[description={Constante de temps de l'action intégrale}]{13Hp2}{\ensuremath{\tau_i}}
+\glsxtrnewsymbol
+[description={Constante de temps de l'action dérivée}]{13Hp3}{\ensuremath{\tau_d}}
+\glsxtrnewsymbol
+[description={Paramètre du correcteur à avance de phase ($a>1$)}]{13Hp4}{\ensuremath{a}}
+\glsxtrnewsymbol
+[description={Phase maximale apportée par le correcteur à avance de phase}]{13Hp5}{\ensuremath{\phi_m}}
+\glsxtrnewsymbol
+[description={Pulsation de la phase maximale du correcteur à avance de phase}]{13Hp6}{\ensuremath{\omega_m}}
+\glsxtrnewsymbol
+[description={Vecteur d'état}]{14x}{\ensuremath{\boldsymbol{x}(t)}}
+\glsxtrnewsymbol
+[description={Matrice d'évolution (ou d'état)}]{14A}{\ensuremath{\boldsymbol{A}}}
+\glsxtrnewsymbol
+[description={Matrice (vecteur) de commande}]{14B}{\ensuremath{\boldsymbol{B}}}
+\glsxtrnewsymbol
+[description={Matrice (vecteur) d'observation}]{14C}{\ensuremath{\boldsymbol{C}}}
+\glsxtrnewsymbol
+[description={Matrice (scalaire) d'action directe ou de transmission}]{14D}{\ensuremath{\boldsymbol{D}}}
+\glsxtrnewsymbol
+[description={Matrice identité}]{14I}{\ensuremath{\boldsymbol{I}}}
+\glsxtrnewsymbol
+[description={Produit de convolution des fonctions $f$ et $g$}]{15conv}{\ensuremath{f*g}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

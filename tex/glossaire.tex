@@ -7,7 +7,8 @@
 {% 
   name={Temps de réponse},% 
   description={Le temps de réponse est le temps écoulé entre le moment de 
-  la sollicitation et le moment de sa réponse.
+  la sollicitation et l'instant à partir duquel la réponse reste comprise
+  dans une bande de $\pm5\%$ autour de sa valeur finale ($t_{5\%}$).
   }
 }
 \newglossaryentry{signal}%
@@ -19,8 +20,8 @@
 }
 \newglossaryentry{fonctiondetranfert}%
 {% 
-  name={Fonction de Transfert},% 
-  description={La fonction de transfert défini la relation
+  name={Fonction de transfert},% 
+  description={La fonction de transfert définit la relation
   entre l'entrée et la sortie d'un système linéaire.
   }
 }
@@ -28,7 +29,8 @@
 {% 
   name={Régulation},% 
   description={La régulation est un cas particulier d'asservissement 
-  consistant à garder une consigne constante en présence de perturbation.}
+  consistant à maintenir la sortie à la valeur d'une consigne constante 
+  malgré les perturbations.}
 }
 \newglossaryentry{asservissement}%
 {% 
@@ -53,7 +55,7 @@
   pour le système qu'ils souhaitent asservir. 
   Un système automatique est précis si la différence (l'écart) entre la 
   consigne et la sortie est nulle. Il est possible de définir une précision 
-  statique (en régime permanent) ou une précision dynamique (l'écart instantané)
+  statique (en régime permanent) ou une précision dynamique (l'écart instantané).
   }
 }
 \newglossaryentry{rapidite}%
@@ -61,7 +63,7 @@
   name={Rapidité},% 
   description={La rapidité est une performance recherchée par les automaticiens 
   pour le système qu'ils souhaitent asservir. 
-  La rapidité peut être quantifier par le temps de réponse 
+  La rapidité peut être quantifiée par le temps de réponse 
   ou le temps de montée. Un système est d'autant plus rapide que ces temps sont
   brefs.
   }
@@ -71,7 +73,7 @@
   name={Stabilité},% 
   description={Deux définitions sont possibles : (1) 
   Un système est dit stable lorsque écarté de son état d'équilibre, 
-  il tend à y revenir. Un système est dit stable si à une entrée bornée 
+  il tend à y revenir. (2) Un système est dit stable si à une entrée bornée 
   le système produit une sortie bornée. On parle alors de stabilité \gls{ebsb}.
   }
 }
@@ -79,7 +81,7 @@
 {% 
   name={Dépassement},% 
   description={Le dépassement (ou plutôt le premier dépassement) 
-  est lié à valeur maximale prise par une réponse temporelle en régime
+  est lié à la valeur maximale prise par une réponse temporelle en régime
   pseudo-périodique.  
   }
 }
@@ -102,8 +104,8 @@
 \newglossaryentry{tempsdemontee}%
 {% 
   name={Temps de montée},% 
-  description={Le temps de montée est la durée de l'intervalle de temps d'une
-  réponse temporelle passe d'une réponse 
+  description={Le temps de montée est la durée nécessaire pour que la 
+  réponse indicielle passe de 10\% à 90\% de sa valeur finale.
   }
 }
 \newglossaryentry{controle}%
@@ -116,8 +118,8 @@
 }
 \newglossaryentry{systemelineaire}%
 {% 
-  name={Système Linéaire},% 
-  description={Un système est dit linéaire si il respecte le principe
+  name={Système linéaire},% 
+  description={Un système est dit linéaire s'il respecte le principe
   de proportionnalité et le principe de superposition.
   }
 }
@@ -132,37 +134,37 @@
 {% 
   name={Pôle},% 
   description={Un pôle est formellement la racine du dénominateur d'une
-  fraction rationnelle irréductible Dans le contexte de l'étude d'un système
+  fraction rationnelle irréductible. Dans le contexte de l'étude d'un système
   linéaire, c'est la racine au dénominateur de
-  la fonction de transfert du système
+  la fonction de transfert du système.
   }
 }
 \newglossaryentry{repharmonique}%
 {% 
   name={Réponse harmonique},% 
   description={La réponse harmonique est la réponse d'un système à une 
-  sollicitation harmonique, ou autrement du à une sollicitation sinusoïdale.
+  sollicitation harmonique, ou autrement dit à une sollicitation sinusoïdale.
   }
 }
 \newglossaryentry{reptemporelle}%
 {% 
   name={Réponse temporelle},% 
   description={La réponse temporelle correspond à la réponse d'un système 
-  dans le domaine temporel à n'importe qu'elle sollicitation.
+  dans le domaine temporel à n'importe quelle sollicitation.
   }
 }
 \newglossaryentry{regtransitoire}%
 {% 
   name={Régime transitoire},% 
   description={Le régime transitoire est la contribution de la réponse 
-  temporelle qui disparaît lorsque le régime permanent persiste.
+  temporelle qui tend vers zéro lorsque le temps tend vers l'infini.
   }
 }
 \newglossaryentry{regpermanent}%
 {% 
   name={Régime permanent},% 
   description={Le régime permanent est la contribution de la réponse temporelle 
-  qui persiste lorsque le régime transitoire disparaît
+  qui persiste lorsque le régime transitoire disparaît.
   }
 }
 \newglossaryentry{regaperiodique}%
@@ -212,7 +214,7 @@
 }
 \newglossaryentry{diagblack}%
 {% 
-  name={Diagramme de Blach-Nichols},% 
+  name={Diagramme de Black-Nichols},% 
   description={Le diagramme de Black-Nichols est un graphe 
                utilisé en automatique pour étudier la réponse harmonique
                des systèmes linéaires. Il représente, dans un repère 
@@ -265,6 +267,7 @@
 \newglossaryentry{echelon}%
 {% 
   name={Échelon unité},% 
+  sort={Echelon unite},%
   description={L'échelon unité également connu comme 
               la fonction d'Heaviside ou bien encore fonction marche 
               d'escalier, est la fonction indicatrice de $\mathbb{R}^+$.
@@ -275,7 +278,7 @@
 \newglossaryentry{rampe}%
 {% 
   name={Signal rampe},% 
-  description={Le signal rampe est l'échelon unitaire multipliée par 
+  description={Le signal rampe est l'échelon unitaire multiplié par 
                l'application identité. Ce signal est connu sous le 
                nom d'Unité Linéaire Rectifiée 
                (ou ReLU pour \emph{Rectified Linear Unit}) dans
@@ -285,8 +288,145 @@
 {% 
   name={Signaux usuels},% 
   description={Les signaux usuels sont les trois entrées ou sollicitations
-              couramment utilisé pour l'étude des systèmes linéaires. 
+              couramment utilisés pour l'étude des systèmes linéaires. 
               (cf. \gls{impulsDirac},~\gls{echelon},~\gls{rampe})}
+}
+\newglossaryentry{zero}%
+{% 
+  name={Zéro},% 
+  description={Un zéro est une racine du numérateur d'une fonction de transfert.}
+}
+\newglossaryentry{ordre}%
+{% 
+  name={Ordre},% 
+  description={L'ordre d'un système est le degré du polynôme dénominateur de sa fonction de transfert.}
+}
+\newglossaryentry{classe}%
+{% 
+  name={Classe},% 
+  description={La classe d'un système est le nombre d'intégrateurs purs (pôles nuls) de sa fonction de transfert.}
+}
+\newglossaryentry{gainstatique}%
+{% 
+  name={Gain statique},% 
+  description={Le gain statique est le rapport entre la sortie et l'entrée en régime permanent pour une entrée en échelon, pour un système de classe nulle.}
+}
+\newglossaryentry{constantedetemps}%
+{% 
+  name={Constante de temps},% 
+  description={La constante de temps $\tau$ est le paramètre d'un système du premier ordre ; sa réponse indicielle atteint 63\% de sa valeur finale à $t=\tau$.}
+}
+\newglossaryentry{pulsationpropre}%
+{% 
+  name={Pulsation propre},% 
+  description={La pulsation propre $\omega_0$ est la pulsation des oscillations d'un système du second ordre non amorti.}
+}
+\newglossaryentry{amortissement}%
+{% 
+  name={Coefficient d'amortissement},% 
+  description={Le coefficient d'amortissement $\xi$ est le paramètre d'un système du second ordre qui fixe le régime de sa réponse (apériodique, critique ou pseudo-périodique).}
+}
+\newglossaryentry{polesdominants}%
+{% 
+  name={Pôles dominants},% 
+  description={Les pôles dominants sont les pôles les plus proches de l'axe imaginaire ; ils imposent la dynamique la plus lente de la réponse.}
+}
+\newglossaryentry{pulsationcoupure}%
+{% 
+  name={Pulsation de coupure},% 
+  description={La pulsation de coupure est la pulsation à laquelle le gain a chuté de \SI{3}{\dB} par rapport au gain statique.}
+}
+\newglossaryentry{bandepassante}%
+{% 
+  name={Bande passante},% 
+  description={La bande passante est l'intervalle de pulsations dans lequel le gain reste supérieur au gain statique diminué de \SI{3}{\dB}.}
+}
+\newglossaryentry{resonance}%
+{% 
+  name={Résonance},% 
+  description={La résonance est le maximum du gain d'un système du second ordre peu amorti ($\xi<\sqrt{2}/2$), atteint à la pulsation de résonance $\omega_r$.}
+}
+\newglossaryentry{surtension}%
+{% 
+  name={Facteur de surtension},% 
+  description={Le facteur de surtension $Q$ est le rapport entre le gain maximal à la résonance et le gain statique.}
+}
+\newglossaryentry{consigne}%
+{% 
+  name={Consigne},% 
+  description={La consigne est la grandeur d'entrée qui fixe la valeur souhaitée de la sortie.}
+}
+\newglossaryentry{perturbation}%
+{% 
+  name={Perturbation},% 
+  description={Une perturbation est une entrée non maîtrisée qui écarte la sortie de la consigne.}
+}
+\newglossaryentry{comparateur}%
+{% 
+  name={Comparateur},% 
+  description={Le comparateur est l'élément qui calcule l'écart entre la consigne et la mesure.}
+}
+\newglossaryentry{capteur}%
+{% 
+  name={Capteur},% 
+  description={Le capteur est l'élément de la chaîne de retour qui mesure la sortie.}
+}
+\newglossaryentry{actionneur}%
+{% 
+  name={Actionneur},% 
+  description={L'actionneur est l'élément qui convertit la commande en action physique sur le système.}
+}
+\newglossaryentry{ecart}%
+{% 
+  name={Écart},% 
+  sort={Ecart},%
+  description={L'écart $\epsilon(t)=e(t)-s(t)$ est la différence entre la consigne et la sortie. L'erreur statique $\epsilon_s$ est sa limite en régime permanent.}
+}
+\newglossaryentry{margegain}%
+{% 
+  name={Marge de gain},% 
+  description={La marge de gain $M_G$ est le gain supplémentaire, en décibels, qu'il faudrait apporter à la boucle ouverte pour atteindre le point critique à la pulsation $\omega_\pi$.}
+}
+\newglossaryentry{margephase}%
+{% 
+  name={Marge de phase},% 
+  description={La marge de phase $M_\phi$ est l'écart entre la phase de la boucle ouverte et \SI{-180}{\degree}, mesuré à la pulsation $\omega_{0\text{dB}}$.}
+}
+\newglossaryentry{pointcritique}%
+{% 
+  name={Point critique},% 
+  description={Le point critique est le point $-1$ du plan de Nyquist, qui correspond au point (\SI{0}{\dB}, \SI{-180}{\degree}) du plan de Black.}
+}
+\newglossaryentry{eqcaracteristique}%
+{% 
+  name={Équation caractéristique},% 
+  sort={Equation caracteristique},%
+  description={L'équation caractéristique $1+H_{BO}(p)=0$ a pour racines les pôles de la boucle fermée.}
+}
+\newglossaryentry{repetat}%
+{% 
+  name={Représentation d'état},% 
+  description={La représentation d'état modélise un système par un ensemble d'équations différentielles du premier ordre portant sur le vecteur d'état.}
+}
+\newglossaryentry{vecteuretat}%
+{% 
+  name={Vecteur d'état},% 
+  description={Le vecteur d'état est l'ensemble minimal de variables qui décrit entièrement l'état du système à un instant donné.}
+}
+\newglossaryentry{lieuevans}%
+{% 
+  name={Lieu d'Evans},% 
+  description={Le lieu d'Evans est le tracé, dans le plan complexe, des pôles de la boucle fermée lorsqu'un gain varie de 0 à l'infini.}
+}
+\newglossaryentry{systemecausal}%
+{% 
+  name={Système causal},% 
+  description={Un système est causal si sa sortie ne dépend pas des valeurs futures de son entrée.}
+}
+\newglossaryentry{systemeinvariant}%
+{% 
+  name={Système invariant},% 
+  description={Un système est invariant si un retard sur l'entrée produit le même retard sur la sortie.}
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

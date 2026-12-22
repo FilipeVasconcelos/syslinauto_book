@@ -17,7 +17,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Dans ce chapitre, nous allons étudier en détail la stabilité des systèmes
-linéaires asservis. Il faut dors et déjà noter que ce sont les états 
+linéaires asservis. Il faut dès à présent noter que ce sont les états 
 d'équilibres\footnote{(ou points fixes). Un état d'équilibre est une constante
 solution de l'équation différentielle du système. En général, 0 est toujours
 une solution de l'équation différentielle et donc considéré comme l'état 
@@ -55,7 +55,7 @@ d'équilibres est de s'en écarter en appliquant une impulsion brève et intense
 %-------------------------------------------------------------------------------
 D'autres scénarios sont possibles mais vont dépendre de la façon dont le 
 système est déséquilibré et de la forme de la surface d'énergie potentielle 
-(cf. \Cref{fig-stab} (c)). On parle alors de stabilité conditionnelle.
+(cf. \Cref{fig-stab} (c)). On parle alors d'équilibre métastable (stabilité locale).
 
 Dans le cas des \glspl{slci}, il est possible d'étudier la stabilité du système 
 en étudiant sa réponse impulsionnelle (l'impulsion de Dirac permet d'écarter 
@@ -101,8 +101,8 @@ bornées par des systèmes stable ou instable.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Instabilité des systèmes asservis! phénomène de pompage}
-\index{Phénomène de pompage}
+\index{Instabilite des systemes asservis@Instabilité des systèmes asservis!phenomene de pompage@phénomène de pompage}
+\index{Phenomene de pompage@Phénomène de pompage|see{Instabilité des systèmes asservis}}
 Nous avons vu au~\cref{chap-asservis} que l'asservissement permettait de
 rendre stable un système intrinsèquement instable. C'est le cas notamment d'un 
 intégrateur pur qui lorsque placé dans une boucle de contre-réaction devient
@@ -150,9 +150,9 @@ on obtient $s_3=K\epsilon_2=K(e_2-s_2)=-E_0(K+K^2)$.
 On obtient la relation suivante donnant la sortie en fonction de la 
 demi-période pour $i>1$:
 \[
-    s_i=(-1)^{i}KE_0\sum\limits_{j=0}^{i-1} K^j
+    s_i=(-1)^{i}KE_0\sum\limits_{j=0}^{i-2} K^j
 \]
-La suite géométrique présente dans cette expression diverge pour $K>1$.
+La suite géométrique présente dans cette expression diverge pour $K\geq1$.
 
 \textbf{Il est donc clair que l'instabilité est une conséquence de 
 l'asservissement par bouclage. Il est donc essentiel d'étudier 
@@ -187,33 +187,33 @@ Soit une fonction de transfert $H(p)$ présentant quatre pôles :
 \begin{itemize}
     \item un pôle réel simple $p_1$,
     \item un pôle réel double $p_2$,
-    \item deux pôles complexes conjugués $p_{3,4}=\alpha\pm\jw$
+    \item deux pôles complexes conjugués $p_{3,4}=\sigma\pm\jw$
 \end{itemize}
 %-------------------------------------------------------------------------------
 tel que :
 \[
     H(p)=\dfrac{N(p)}{(p-p_1)(p-p_2)^2(p-p_3)(p-p_4)}.
 \]
-En notant que $(p-p_3)(p-p_4)=(p-\alpha)^2+\omega^2$, 
+En notant que $(p-p_3)(p-p_4)=(p-\sigma)^2+\omega^2$, 
 la décomposition en éléments simples de la réponse impulsionnelle $S(p)$ 
 dans le domaine de Laplace devient :
 \[
     S(p)=\dfrac{A}{p-p_1}
         +\dfrac{B}{p-p_2}
         +\dfrac{C}{(p-p_2)^2}
-        +\dfrac{Dp+E}{(p-\alpha)^2+\omega^2}
+        +\dfrac{Dp+E}{(p-\sigma)^2+\omega^2}
 \]
 La transformée inverse de cette expression est de la forme:
 \[
     s(t)=\left(Ae^{p_1t}
               +Be^{p_2t}
               +Cte^{p_2t}
-              +De^{\alpha t}\cos{\omega t}
-              +\dfrac{\alpha D+E}{\alpha}e^{\alpha t}\sin{\omega t}\right)u(t)
+              +De^{\sigma t}\cos{\omega t}
+              +\dfrac{\sigma D+E}{\omega}e^{\sigma t}\sin{\omega t}\right)u(t)
 \]
 Il apparaît clair que les pôles doivent être à parties réelles strictement 
 négatives pour que les exponentielles, présentes dans la réponse temporelle, 
-tendent vers 0 pour $t\to0$.
+tendent vers 0 pour $t\to\infty$.
 %-------------------------------------------------------------------------------
 \clearpage
 \thispagestyle{empty}
@@ -245,27 +245,19 @@ Pour des pôles à parties réelles négatives, les réponses tendent toutes ver
 mais à des vitesses différentes. Plus le pôle est éloigné de l'axe des 
 imaginaires (plus la valeurs absolu de la partie réelle est importante) 
 plus rapide sera la convergence vers 0. Les pôles plus proche de l'axe des 
-imaginaires sont qualifiés de \textbf{pôles dominants}
+imaginaires sont qualifiés de \textbf{pôles dominants}\index{Poles dominants@Pôles dominants}
 (cf. \cref{sec-rapidite}).
 %-------------------------------------------------------------------------------
 \begin{criteria}{Condition fondamentale de stabilité}
-    Un système est stable si sa fonction de transfert ne possède aucun 
-    pôles à partie réelle positive.
+    Un système est stable si tous les pôles de sa fonction de transfert 
+    sont à partie réelle strictement négative.
 \end{criteria}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\paragraph{Système asservi}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-------------------------------------------------------------------------------
-%\begin{center}
-%    \includegraphics[width=0.5\textwidth]{asser-chap_stab.pdf}
-%\end{center}
 %-------------------------------------------------------------------------------
-%\[
-%H_{BF}(p)=\dfrac{N(p)}{D(p)}=\dfrac{a_mp^m+a_{m-1}p^{m-1}+\ldots+a_1p+a_0}
-%                                   {b_np^n+b_{n-1}p^{n-1}+\ldots+b_1p+b_0}
-%\]
 L'extrapolation de cette condition fondamentale de stabilité des systèmes 
 linéaires au systèmes asservis est triviale. En effet, dans le cas d'un 
 système asservi c'est la fonction de transfert en boucle fermée qui 
@@ -273,12 +265,11 @@ caractérise le système. Il suffit alors d'adapter la condition précédente à
 fonction de transfert en boucle fermée.
 %-------------------------------------------------------------------------------
 \begin{criteria}{Condition de stabilité d'un système asservi (1)}
-         Un système asservi est stable si sa fonction de transfert en 
-         boucle fermée ne possède aucun pôles à partie réelle positive.
+         Un système asservi est stable si tous les pôles de sa fonction de 
+         transfert en boucle fermée sont à partie réelle strictement négative.
 \end{criteria}
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\paragraph{Inconvénients de la condition fondamentale}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 L'inconvénient de cette condition est qu'elle nécessite de déterminer les
 pôles de la fonction de transfert en boucle fermée par le calcul. Il existe
@@ -307,7 +298,7 @@ construction graphique des lieux d'Evans (cf.~\Cref{annexe-evans})
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Critère algébrique de Routh-Hurwitz
-\index{Critère de stabilité! de Routh-Hurwitz}}
+\index{Critere de stabilite@Critère de stabilité!de Routh-Hurwitz}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -319,7 +310,7 @@ du système asservi.
 \]
 avec $N(p)$ et $D(p)$ deux polynômes en $p$.
 Pour appliquer le critère fondamentale de stabilité à cette fonction de 
-transfert, il nous faut étudier \textbf{le polynôme caractéristique}:
+transfert, il nous faut étudier \textbf{le polynôme caractéristique}\index{Polynome caracteristique@Polynôme caractéristique}:
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
     D(p)&=0 \nonumber\\
@@ -357,9 +348,9 @@ systèmes linéaires asservis, la première condition s'énonce
 de la façon suivante :
 %-------------------------------------------------------------------------------
 \begin{criteria}{Condition nécessaire de Routh-Hurwitz }
-    Un système asservi d'ordre $n$ est stable en boucle fermée 
-    si tous les coefficients ($b_i\forall i\neq n$) de son équation 
-    caractéristique sont de même signe que $b_n$.
+    Si un système asservi d'ordre $n$ est stable en boucle fermée, 
+    alors tous les coefficients ($b_i\forall i\neq n$) de son équation 
+    caractéristique sont non nuls et de même signe que $b_n$.
 \end{criteria}
 %-------------------------------------------------------------------------------
 \textbf{Cette condition nécessaire s'avère suffisante si le système est du 
@@ -372,12 +363,12 @@ pour appliquer une condition supplémentaire.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Dans le cas où la condition nécessaire est respectée et $n>2$, il faut 
-construire le \textbf{tableau de Routh} à partir des coefficients de l'équation 
+construire le \textbf{tableau de Routh}\index{Critere de stabilite@Critère de stabilité!de Routh-Hurwitz!tableau de Routh} à partir des coefficients de l'équation 
 caractéristique de la fonction de transfert en boucle fermée.
 \newpage
 \restoregeometry
 \captionsetup{width=0.9\linewidth}
-Le tableau de Routh est constitué de $n$ lignes et de $k$ colonnes 
+Le tableau de Routh est constitué de $n+1$ lignes et de $k$ colonnes 
 où $k=n/2+1$\footnote{On réalise ici une division entière. Par exemple 
 si $n=5$, $k=2+1=3$ et si $n=6$, $k=3+1=4$}. L'élément $A_{ij}$ correspond 
 à l'élément de la $i$-ème ligne et $j$-ème colonne.
@@ -454,7 +445,6 @@ est tel que $\begin{vmatrix} a & b \\ c & d \end{vmatrix}=ad-bc$} des
     \textcolor{col4}{b_{n-1}}   & \textcolor{col4}{b_{n-3}}    & b_{n-5}    
                                & \cdots & b_2            & b_0         \\
     \hline
-    %\hmm{A_{31}}{col4}   & A_{32}     & A_{33} & \cdots & \cdots  & \cdots \\
     A_{31}  & A_{32}     & A_{33}     & \cdots & \cdots         & \cdots   \\
     \vdots    & \vdots     & \vdots     & \vdots & \vdots         & \vdots \\
 \end{vmatrix}
@@ -478,7 +468,6 @@ A_{31}=-\dfrac{1}{b_{n-1}}
     \textcolor{col1}{b_{n-1}}   & b_{n-3}    & \textcolor{col1}{b_{n-5}}    
     & \cdots & b_2            & b_0         \\
     \hline
-    %A_{31}    & \hmm{A_{32}}{col1}     & A_{33} & \cdots & \cdots& \cdots  \\
     A_{31}    & A_{32}     & A_{33}     & \cdots & \cdots         & \cdots  \\
     \vdots    & \vdots     & \vdots     & \vdots & \vdots         & \vdots  \\
 \end{vmatrix}
@@ -510,7 +499,7 @@ On construit de la même manière la quatrième ligne :
 \Rightarrow
 A_{41}=-\dfrac{1}{A_{31}}
 \begin{vmatrix} 
-A_{21} & A_{22} \\ A_{31} & A_{22}
+A_{21} & A_{22} \\ A_{31} & A_{32}
 \end{vmatrix}
 \]
 
@@ -708,7 +697,7 @@ système soit stable en boucle fermée est donc :
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Critère de stabilité du revers\index{Critère de stabilité! du revers}}
+\section{Critère de stabilité du revers\index{Critere de stabilite@Critère de stabilité!du revers}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -801,9 +790,6 @@ Considérons une entrée $e(t)$ sinuso\"idale de la forme :
     e(t)=E_0\sin{\omega t}.
 \]
 \'Etant donné qu'au premier instant, on a $e(t)=\epsilon(t)$,
-%\[
-%    \epsilon(t)=E_0\sin{\omega t}
-%\]
 en régime permanent la sortie est de la forme (cf.~\Cref{chap-repfreq}) :
 \[
     s(t)=E_0|H_{BO}(\jw)|\sin{(\omega t+\phi)}.
@@ -848,17 +834,27 @@ et ainsi de suite :
 %-------------------------------------------------------------------------------
 on obtient après $n$ substitutions :
 \[
-\epsilon(p)=E(p)\sum_{i=0}^{n}K^i+K^n\epsilon(p)
+\epsilon(p)=E(p)\sum_{i=0}^{n-1}K^i+K^n\epsilon(p)
 \]
 La stabilité du système est alors liée à la convergence de cette somme.
 La somme diverge si $K\geq1$ et converge si $K<1$. 
 \textbf{Autrement dit le système est stable en boucle fermée 
 pour $\big|H_{BO}(\jw)\big|<1$.}
 
+Ce raisonnement est une intuition et non une démonstration : il 
+identifie la fonction $H_{BO}(p)$ à la constante $-K$, valable pour la seule 
+pulsation $\omega_\pi$, et l'équation $\epsilon(p)=E(p)+K\epsilon(p)$ admet 
+la solution $\epsilon(p)=E(p)/(1-K)$ même pour $K>1$. Le critère du revers 
+est en fait un cas particulier du critère de Nyquist 
+(\cref{sec-critere-nyquist}), valable lorsque la boucle ouverte est stable, 
+à minimum de phase, et que sa phase ne passe qu'une fois par 
+\SI{-180}{\degree}.
+
 Nous pouvons donc énoncer le critère de stabilité dit du revers :
 %-------------------------------------------------------------------------------
 \begin{criteria}{Critère de stabilité du revers}
-    Un système est stable en boucle fermée si lorsque le 
+    Pour une boucle ouverte stable et à minimum de phase, 
+    un système est stable en boucle fermée si lorsque le 
     déphasage en boucle ouverte est de -180\degreeSI~le module $|H_{BO}(\jw)|$ 
     est strictement inférieur à 1.
 \end{criteria}
@@ -881,7 +877,7 @@ réponse harmonique du système en boucle ouverte (cf.~\Cref{chap-repfreq}).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Critère du revers dans le plan de Nyquist
-\index{Critère de stabilité! du revers! dans le plan de Nyquist}}
+\index{Critere de stabilite@Critère de stabilité!du revers!dans le plan de Nyquist}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Pour énoncer le critère du revers dans le plan de Nyquist. Il nous faut tracer
@@ -919,7 +915,7 @@ Nous pouvons maintenant formuler le critère du revers du lieu de Nyquist :
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Critère du revers dans le plan de Black
-\index{Critère de stabilité! du revers! dans le plan de Black}}
+\index{Critere de stabilite@Critère de stabilité!du revers!dans le plan de Black}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Dans le plan de Black (c.-à-d. le gain en ordonnée \si{\dB} et le déphasage
@@ -945,11 +941,10 @@ stable, instable et critique.
     la \emph{droite}.
 \end{criteria}
 %-------------------------------------------------------------------------------
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Critère du revers dans le plan de Bode
-\index{Critère de stabilité! du revers! dans le plan de Bode}}
+\index{Critere de stabilite@Critère de stabilité!du revers!dans le plan de Bode}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Il est possible d'appliquer le critère du revers au lieu de transfert de Bode
@@ -961,16 +956,16 @@ pour respecter le critère du revers dans le plan de Bode
 \begin{criteria}{Critère du revers de Bode (1)}
     Un système est stable en boucle fermée si, pour la pulsation 
     $\omega_{1}$ telle que le module de la fonction de transfert en boucle 
-    ouverte est égal à 1 (c.a.d $H_{BO}(\omega_{1})=1$ ou $\SI{0}{\dB}$), 
+    ouverte est égal à 1 (c.a.d $|H_{BO}(j\omega_{1})|=1$ ou $\SI{0}{\dB}$), 
     le déphasage $\phi(\omega_1)$ est supérieur à -180\degreeSI
 \end{criteria}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
 \begin{criteria}{Critère du revers de Bode (2)}
     Un système est stable en boucle fermée si, pour la pulsation 
-    $\omega_{c}$ (pulsation critique) telle que l'argument de la fonction de 
+    $\omega_{\pi}$ telle que l'argument de la fonction de 
     transfert en boucle ouverte (déphasage) est égale à -180\degreeSI 
-    (c.a.d $\phi(\omega_c)=-180\degreeSI$), le gain $G_{dB}(\omega_c)$ est 
+    (c.a.d $\phi(\omega_\pi)=-180\degreeSI$), le gain $G_{dB}(\omega_\pi)$ est 
     négatif.
 \end{criteria}
 %-------------------------------------------------------------------------------
@@ -996,27 +991,25 @@ harmonique. Pour estimer la proximité de la réponse harmonique au point
 critique, nous définissons les marges de stabilité. 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\subsection{Marge de phase}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-------------------------------------------------------------------------------
-\begin{bdefinition}{Marge de phase}
+\begin{bdefinition}{Marge de phase}\index{Marge de stabilite@Marge de stabilité!marge de phase}
 La marge de phase $M_{\phi}$ est définie par :
-$M_\phi=\pi+\arg{H_{BO}(j\omega_{c0})}$ où $\omega_{c0}$ est la pulsation de 
-coupure pour laquelle le gain naturel $G(\omega_{c0})=|H_{BO}(j\omega_{c0})|=1$
+$M_\phi=\pi+\arg{H_{BO}(j\omega_{0\text{dB}})}$ où $\omega_{0\text{dB}}$ est la pulsation de 
+coupure pour laquelle le gain naturel $G(\omega_{0\text{dB}})=|H_{BO}(j\omega_{0\text{dB}})|=1$
 ( ou encore 0~\si{\dB} ) 
 \end{bdefinition}
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\subsection{Marge de gain}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-------------------------------------------------------------------------------
-\begin{bdefinition}{Marge de gain}
-La marge de gain $M_G$ est définir par $M_G=-20\log{|H(j\omega_\pi)|}$ où 
+\begin{bdefinition}{Marge de gain}\index{Marge de stabilite@Marge de stabilité!marge de gain}
+La marge de gain $M_G$ est définie par $M_G=-20\log{|H_{BO}(j\omega_\pi)|}$ où 
 $\omega_{\pi}$ est la pulsation pour laquelle le déphasage vaut 
--180\degreeSI $\phi(\omega_\pi)=\arg{(H_{BO}(j\omega_{c0}))}=-\pi$
+-180\degreeSI $\phi(\omega_\pi)=\arg{(H_{BO}(j\omega_\pi))}=-\pi$
 ou autrement l'argument du point critique dans le plan complexe.
 \end{bdefinition}
 %-------------------------------------------------------------------------------
@@ -1040,9 +1033,9 @@ partie imaginaire nulle ($\omega_\pi$) et on calcul directement la marge de gain
 en dB par la relation $M_G=-20\log{|H(j\omega_\pi)|}$.
 Pour déterminer la marge de phase graphiquement, on trace le cercle de rayon 1 
 (en module). L'intersection avec le lieu de Nyquist de la fonction de transfert 
-en boucle ouverte vous permet d'obtenir $H_{BO}(j\omega_{c0})$
+en boucle ouverte vous permet d'obtenir $H_{BO}(j\omega_{0\text{dB}})$
 et on détermine l'angle entre l'axe des réels et le segment passant par le point
-$H_{BO}(j\omega_{c0})$ et l'origine.
+$H_{BO}(j\omega_{0\text{dB}})$ et l'origine.
 %-------------------------------------------------------------------------------
 \begin{figure}[!h]
     \centering
@@ -1090,7 +1083,7 @@ ouverte. Pour obtenir la marge de gain $M_G$, on
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Critère de Nyquist\index{Critère de stabilité!de Nyquist}}
+\section{Critère de Nyquist\index{Critere de stabilite@Critère de stabilité!de Nyquist}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1185,8 +1178,10 @@ sur le sujet.}.
 Dans l'exemple de la~\cref{fig-contour_cauchy}, la fonction analytique $F(p)$ 
 possède 2 pôles et 3 zéros. Le contour contient $Z=3$ zéros et $P=1$ pôle.
 Le contour $\Gamma=F(\mathcal{C})$ fait alors $N=Z-P=2$ tours autour 
-de l'origine dans le sens trigonométrique ($N>0$). Remarquons que les tours 
-sont comptés positivement dans le sens trigonométrique (cf.~\cref{fig-ntours}).
+de l'origine dans le sens de parcours de $\mathcal{C}$, ici 
+anti-trigonométrique ($N>0$). Remarquons que les tours sont comptés 
+positivement dans le sens de parcours du contour $\mathcal{C}$ 
+(cf.~\cref{fig-ntours}).
 %-------------------------------------------------------------------------------
 \begin{marginfigure}
     \centering
@@ -1194,7 +1189,7 @@ sont comptés positivement dans le sens trigonométrique (cf.~\cref{fig-ntours})
     \includegraphics[width=0.7\textwidth]{nyquist_ntours_5-chap_stab.pdf}
     \caption{Représentation schématique du nombre de tours $N$ autour de 
              l'origine de l'image d'une fraction rationnelle d'un contour 
-             fermé. Le sens positif est celui du sens trigonométrique.
+             fermé. Le sens positif est celui du parcours du contour $\mathcal{C}$.
              \label{fig-ntours}}
 \end{marginfigure}
 %-------------------------------------------------------------------------------
@@ -1237,7 +1232,7 @@ le plan complexe soit bien pris en compte.
     \label{fig-contour_Nyquist2}}
 \end{marginfigure}
 %-------------------------------------------------------------------------------
-La~\cref{fig-contour_Nyquist2} (a) présente le contour de Nyquist. Celui-ci est 
+La~\cref{fig-contour_Nyquist2} présente le contour de Nyquist. Celui-ci est 
 composé de trois portions:
 %-------------------------------------------------------------------------------
 \begin{itemize}
@@ -1245,13 +1240,12 @@ composé de trois portions:
           avec $\omega\in[0,\infty[$,
     \item \textbf{II}: un demi-cercle de rayon $R$ entourant tout le 
           demi-plan complexe de partie réelle positive et pour lequel 
-          $p=Re^{j\theta}$ avec $R\rightarrow\infty$ et $\theta\in[0,\pi/2]$,
-    \item \textbf{III}: l'axe des imaginaires négatifs  pour laquelle $p=-\jw$ 
+          $p=Re^{j\theta}$ avec $R\rightarrow\infty$ et $\theta$ allant de 
+          $\pi/2$ à $-\pi/2$,
+    \item \textbf{III}: l'axe des imaginaires négatifs  pour laquelle $p=\jw$ 
           avec $\omega\in]-\infty,0]$, symétrique de \textbf{I}
 \end{itemize}
 %-------------------------------------------------------------------------------
-%La courbe image d'une fonction de transfert $H_{BO}(p)$
-%en boucle ouverte de ces deux portions. 
 L'image de la portion \textbf{I} sera donnée par $H_{BO}(\jw)$, ce qui 
 correspond au lieu de Nyquist pour $\omega\in[0,\infty[$. L'image de la 
 portion \textbf{II} est l'origine du plan complexe dans le cas où la fraction
@@ -1261,7 +1255,7 @@ linéaires}.
 L'image de la portion \textbf{III} peut être 
 déterminé à partir de l'image de la portion \textbf{I} par symétrie par 
 rapport à l'axe des réels\footnote{C'est la conséquence géométrique du fait que
-$\overline{H_{BO}(\jw)}=H_{BO}(-\jw)=\Re{H_{BO}(\jw)}-\Im{H_{BO}(\jw)}$. 
+$\overline{H_{BO}(\jw)}=H_{BO}(-\jw)=\Re{H_{BO}(\jw)}-j\Im{H_{BO}(\jw)}$. 
 Nous avons déjà rencontré cette propriété pour déterminer la réponse harmonique
 d'un système linéaire.}.
 \textbf{En conclusion, l'image par le contour de Nyquist d'une fonction de 
@@ -1277,23 +1271,15 @@ transfert est donnée par le lieu de Nyquist complet de sa réponse harmonique.}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Contour de Bromwich}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-La~\cref{fig-contour_Bromwich_1} (b) présente un contour de Bromwich dans le 
+La~\cref{fig-contour_Bromwich_1} présente un contour de Bromwich dans le 
 cas où $p=0$ est pôle de la fonction de transfert. Celui-ci est composé de 
 quatre portions, les trois premières correspondent à celles déjà 
 rencontrée précédemment dans le cas du contour de Nyquist, et :
 %-------------------------------------------------------------------------------
 \begin{itemize}
-    %\item \textbf{I} : l'axe des imaginaires positifs pour laquelle 
-    %      $p=\jw$ avec $\omega\in[0,\infty[$,
-    %\item \textbf{II}: un demi cercle de rayon $R$ entourant tout le demi-plan 
-    %      complexe de partie réelle positive 
-    %      et pour lequel $p=Re^{j\theta}$ avec $R\rightarrow\infty$ et 
-    %      $\theta\in[0,\pi/2]$,
-    %\item \textbf{III}: l'axe des imaginaires négatifs  pour laquelle $p=-\jw$ 
-    %      avec $\omega\in]-\infty,0]$, symétrique de \textbf{I}
     \item \textbf{IV}:  un demi cercle de rayon $r$ contournant l'origine 
           pour lequel $p=re^{j\theta}$ avec $r\rightarrow0$ et 
-          $\theta\in]0,\pi/2]$.
+          $\theta$ allant de $-\pi/2$ à $\pi/2$.
 \end{itemize}
 %-------------------------------------------------------------------------------
 Dans le cas où la fonction de transfert présente également 
@@ -1334,7 +1320,6 @@ fonction de transfert de départ.
              Nyquist. \label{fig-nyquist_complet_image_exemple1}}
 \end{figure}
 %-------------------------------------------------------------------------------
-%\clearpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Exemple d'image par le contour de Bromwich}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1360,18 +1345,18 @@ de relier le plan des imaginaires positifs et négatifs à l'infini.
 \captionsetup{width=0.9\linewidth}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{\'Enoncé et application du critère de Nyquist}
+\subsection{\'Enoncé et application du critère de Nyquist}\label{sec-critere-nyquist}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Le critère de Nyquist consiste à relier le principe de l'argument de Cauchy au 
-second critère de stabilité des systèmes asservis\label{critere2}.
-Nous rappelons en effet qu'un système est stable en boucle fermée si la i
+second critère de stabilité des systèmes asservis.
+Nous rappelons en effet qu'un système est stable en boucle fermée si la 
 fonction de transfert $1+H_{BO}$ ne présente pas de zéros à partie réelle 
 positive. Il nous est possible d'établir l'énoncé suivant :
 %-------------------------------------------------------------------------------
 \begin{btheorem}{\'Enoncé du critère de Nyquist
-    \index{Critère de Nyquist}} 
-D'après le principe de l'argument de Cauchy, appliqué à $H_{BO}(p)$ avec le 
+    \index{Critere de stabilite@Critère de stabilité!de Nyquist}\index{Critere de Nyquist@Critère de Nyquist|see{Critère de stabilité}}} 
+D'après le principe de l'argument de Cauchy, appliqué à $1+H_{BO}(p)$ avec le 
 contour de Nyquist (ou de Bromwich si nécessaire). Un système est stable en 
 boucle fermée si 
 \[
@@ -1385,8 +1370,8 @@ avec :
           fait le diagramme de Nyquist de $H_{BO}(p)$ dans le sens 
           anti-trigonométrique
           (équivalent au nombre de tours autour de l'origine de $1+H_{BO}(p)$)
-    \item $P$ le nombre de pôles positifs de $1+H_{BO}(p)$ (équivalent au 
-          nombre de pôles de $H_{BO}(p)$)
+    \item $P$ le nombre de pôles à partie réelle positive de $1+H_{BO}(p)$ 
+          (ce sont les pôles à partie réelle positive de $H_{BO}(p)$)
 \end{itemize}
 %-------------------------------------------------------------------------------
 \end{btheorem}
@@ -1408,8 +1393,8 @@ Soit une fonction de transfert en boucle ouverte $H_1(p)$ telle que :
 \end{marginfigure}
 %-------------------------------------------------------------------------------
 On cherche à déterminer si le systèmes est stable en boucle fermée par le
-critère de Nyquist. La FTBO ne présente aucun pôle à partie réelles positives
-donc $P=0$. Traçons maintenant, le lieu de Nyquist complet de la FTBO. Celui-ci
+critère de Nyquist. La~\gls{ftbo} ne présente aucun pôle à partie réelles positives
+donc $P=0$. Traçons maintenant, le lieu de Nyquist complet de la~\gls{ftbo}. Celui-ci
 n'entoure pas le point critique ($N=0$) (cf. \cref{fig-h1}).
 
 Nous obtenons donc, par application du critère de Nyquist :
@@ -1435,7 +1420,7 @@ maintenant donnée par :
 %-------------------------------------------------------------------------------
 Celle-ci ne présente pas de pôles à partie réelle positive ($P=0$). Il est
 également possible d'observer que la la réponse harmonique en boucle ouverte
-entoure le point critique une fois dans le sens trigonométrique ($N=1$) 
+entoure le point critique une fois dans le sens anti-trigonométrique ($N=1$) 
 (cf. ~\cref{fig-h2}). 
 Par application du critère de Nyquist, on obtient donc :
 \[
@@ -1445,7 +1430,7 @@ Le système est donc instable en boucle fermée et présente un pôle instable.
 
 Nous laissons au lecteur la vérification par application
 des autres critères de stabilité (algébrique et graphique) vus lors de ce
-graphique.
+chapitre.
 
 \clearpage
 \restoregeometry

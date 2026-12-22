@@ -2,12 +2,12 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\chapter{Initiation à MATLAB\label{annexe-matlab}}
+\input{re/newgeometry}% avant \chapter : évite une page de titre seule
+\chapter{Initiation à MATLAB\label{annexe-matlab}}\index{Logiciel!MATLAB}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\input{re/newgeometry}
 \captionsetup{width=0.9\linewidth}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -45,7 +45,6 @@ de deux bibliothèques écrites en Fortran : LINPACK et EISPACK4.
 Alors professeur de mathématiques à l'université du Nouveau-Mexique, 
 il souhaite permettre à ses étudiants d'utiliser ces deux bibliothèques sans 
 connaître le Fortran. 
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -193,14 +192,9 @@ le signal à partir de la taille de \texttt{t} :
 %-------------------------------------------------------------------------------
 \begin{minted}[bgcolor=col1!10]{matlab}
 >> e_echelon = A * ones (size(t));
-%>> size(e_echelon)
 \end{minted}
 %-------------------------------------------------------------------------------
-%\begin{minted}[bgcolor=col4!10]{text}
-%ans =
 
-%           1        1001
-%\end{minted}
 %-------------------------------------------------------------------------------
 \input{re/newgeometry}
 \captionsetup{width=0.9\linewidth}
@@ -247,7 +241,7 @@ Cette approximation est nécessaire dans un contexte numérique
     \caption{Représentation de l'impulsion de Dirac approchée. 
              Celle-ci tend vers l'impulsion de Dirac pour $a\to0$. 
              On remarquera que l'aire du rectangle est toujours égale à 1.
-             \label{fig-dirac2}}
+             \label{fig-dirac2-matlab}}
 \end{marginfigure}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
@@ -448,18 +442,10 @@ Les instructions suivantes permettent le tracer de cette réponse temporelle
 à l'aide de la fonction \texttt{lsim}.
 %-------------------------------------------------------------------------------
 \begin{minted}[bgcolor=col1!10]{matlab}
-% nombre de points simulé 
 nsamp=256
-% t0 = 0 
-% tf = 10
-% nombre de points 
 t=linspace(0,10,nsamp);
-% e(t) = 1 pour         0 < t < nsamp/2
-% e(t) = 0 pour nsamp/2+1 < t < nsamp
 e=[ones(1,nsamp/2) zeros(1,nsamp/2)] 
-% fonction de transfert
 H=tf(1,[1 1])
-%réponse de H par e
 s=lsim(H,e,t) 
 plot(t,s)
 \end{minted}
@@ -492,14 +478,10 @@ Soit la fonction de transfert d'un système de premier ordre :
 On souhaiter étudier les réponses indicielles pour différentes valeurs
 de $\tau=\{5,10,20\}$. On donne le script complet pour l'étude 
 \begin{minted}[bgcolor=col1!10]{matlab}
-%gain
 K=1
-%temps caractéristiques
 tau=[5 10 20];
-%vecteur temps
 t=linspace(0,80,256)
 hold on
-%boucle sur toutes les valeurs de tau
 for k=1:3
     H=tf(K,[tau(k) 1])
     step(H,t)

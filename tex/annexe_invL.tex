@@ -2,7 +2,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\chapter{Transformée de Laplace inverse~\label{annexe-invL}}
+\chapter{Transformée de Laplace inverse~\label{annexe-invL}}\index{Transformee de Laplace inverse@Transformée de Laplace inverse!formule de Bromwich}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -17,11 +17,13 @@
 Il existe une forme analytique de la transformée inverse basée sur
 la formule de Mellin-Fourier\cite{Ostertag}:
 \[
-s(t)=\laplacei{S(p)}=\int_{c-j\infty}^{c+j\infty} e^{pt}S(p)\dd{p}
+s(t)=\laplacei{S(p)}=\dfrac{1}{2\pi j}\int_{c-j\infty}^{c+j\infty} e^{pt}S(p)\dd{p}
 \]
 Cette inversion se fait donc par le biais d'une intégrale dans le plan
-complexe. Cette intégrale n'ayant pas de forme analytique, il n'est possible 
-d'approcher une solution qu'à l'aide d'outils numérique. 
+complexe. Pour une fraction rationnelle, le théorème des résidus donne cette 
+intégrale exactement : c'est ce que fait la décomposition en éléments 
+simples. Lorsque $S(p)$ n'est pas rationnelle, ou n'est connue que 
+numériquement, on approche la solution à l'aide d'outils numériques. 
 Dans cette annexe, nous discuterons deux implémentations en python de 
 deux de ces algorithmes : 
 l'algorithme de Gaver-Stehfest et l'algorithme fixe de Talbot comme présentés
@@ -39,7 +41,7 @@ comme \texttt{mpmath} peut être
 nécessaire pour obtenir des résultats de meilleure précision. Il est également
 connu que toutes les méthodes d'inversion numérique présente des problèmes
 aux temps longs lorsque la fonction à inverser présente des pôles ce qui 
-est très largement le cas des SLCI.
+est très largement le cas des~\glspl{slci}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -117,13 +119,13 @@ qui se présente sous la forme :
 f(t) = \dfrac{r}{M} 
 \left\{ 
 \dfrac{1}{2} F(r) e^{rt}+ \sum_{k=1}^{M-1} 
-\textrm{Re}\left[ e^{ts(\theta_k)} F(s(\theta_k)) (1+i\sigma(\theta_k))\right]
+\textrm{Re}\left[ e^{ts(\theta_k)} F(s(\theta_k)) (1+j\sigma(\theta_k))\right]
 \right\}
 \]
-avec $\theta_k=\frac{k\pi}{M}$, et les relations (19), (16) et (11) de [3] 
+avec $\theta_k=\frac{k\pi}{M}$, et les relations (19), (16) et (11) de~\cite{abate2004} 
 sont nécessaires pour implémenter la méthode à savoir 
-$r=\frac{2M}{5t}$,$\sigma(\theta)=\theta+(\theta\cot\theta-1)\cot\theta$,
-$s(\theta)=r\theta(\cot\theta+i)$.
+$r=\frac{2M}{5t}$, $\sigma(\theta)=\theta+(\theta\cot\theta-1)\cot\theta$,
+$s(\theta)=r\theta(\cot\theta+j)$.
 \inputminted{python}{codes/python/talbot-annexe_invL.py}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -160,10 +162,7 @@ pour comparer les résultats obtenus.
 \subsection*{Système du 1er ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%La fonction python ci-dessous permet de calculer la réponse indicielle au temps
-%$t$ d'un système du premier ordre pour des paramètres $K$ et $\tau$ données.
 %-------------------------------------------------------------------------------
-%\inputminted{python}{codes/python/1er_ordre-annexe_invL.py}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
 \begin{figure}[!hb]
@@ -188,7 +187,6 @@ pour comparer les résultats obtenus.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-------------------------------------------------------------------------------
-%\inputminted{python}{codes/python/2nd_ordre-annexe_invL.py}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
 \begin{figure}[!hb]

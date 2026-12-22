@@ -66,12 +66,6 @@
 \addto\captionsfrench{\renewcommand\appendixname{Annexe}
                       \renewcommand\appendixpagename{Annexes}
 }
-\usepackage[type={CC},
-            modifier={by-sa},
-            imagemodifier={-eu},
-            imageposition=right,
-            version={4.0},
-           ]{doclicense}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -102,9 +96,20 @@
     urlcolor=col1,
     bookmarks=true,
 }
+% doclicense charge hyperxmp, qui exige hyperref déjà chargé
+\usepackage[type={CC},
+            modifier={by-sa},
+            imagemodifier={-eu},
+            imageposition=right,
+            version={4.0},
+           ]{doclicense}
 \usepackage{url} 
 \usepackage[french,nameinlink,noabbrev]{cleveref}
 \crefname{appchap}{Annexe}{Annexes}
+% lignes des tables de transformées de Laplace (annexe_laplace.tex)
+\newcounter{lapligne}
+\crefname{lapligne}{ligne}{lignes}
+\Crefname{lapligne}{Ligne}{Lignes}
 \usepackage[hyphenbreaks]{breakurl} 
 \usepackage[acronym,symbols,nogroupskip,nonumberlist]{glossaries-extra}
 \usepackage{glossary-superragged}
@@ -259,7 +264,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %COLOR BOX 
 \usepackage[many,listings,skins,breakable]{tcolorbox}
-\usepackage{tcolorfmv}
+\usepackage{tcoloresme}
 \tcbsetforeverylayer{shield externalize}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -318,6 +323,11 @@
 % ------------------------------------------------------------------------------
 % includeonly individuel
 % ------------------------------------------------------------------------------
+% Pour compiler une partie seulement, écrire la ligne \includeonly{...} voulue
+% dans un fichier includeonly.local (ignoré par git, cf. .gitignore) plutôt que
+% de décommenter une ligne ci-dessous : le dépôt compile ainsi toujours le livre
+% complet. Exemple :  echo '\includeonly{tex/annexe_des}' > includeonly.local
+\InputIfFileExists{includeonly.local}{}{}
 %\includeonly{tex/preface}
 %\includeonly{tex/avantpropos}
 %\includeonly{tex/chap_slci}            % Système linéaire
@@ -335,7 +345,7 @@
 %\includeonly{tex/annexe_cplx}          % Rappel sur les nombres complexes
 %\includeonly{tex/annexe_seriefourier}
 %\includeonly{tex/annexe_equa_diff}     % Eq. diff. à coefficient constant
-\includeonly{tex/annexe_des}           % Décomposition en éléments simples
+%\includeonly{tex/annexe_des}           % Décomposition en éléments simples
 %\includeonly{tex/annexe_2nd}           % Système du second ordre
 %\includeonly{tex/annexe_scilab}        % Scilab
 %\includeonly{tex/annexe_matlab}         % MATLAB
@@ -359,6 +369,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \thispagestyle{empty}
 \input{tex/pagedegarde}
+\glsaddall% ici plutôt qu'avant les glossaires : ses \write y créaient une page blanche
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \clearpage
@@ -396,6 +407,7 @@
 \include{tex/chap_etat}                %9 Représentation d'état.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\KOMAoptions{open=any}% annexes et pages finales : pas de page blanche avant chaque chapitre
 \begin{appendices}
 \input{tex/annexe_alphagrec}           %A Alphabet grec
 \include{tex/annexe_usi}               %B Unités du Système International 
@@ -431,7 +443,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \clearpage
-\glsaddall
 \renewcommand{\glsnamefont}[1]{\textbf{#1}}
 \doublespacing
 \printglossary[title={Acronymes},type=\acronymtype]
@@ -444,17 +455,15 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %LAST PAGE 
-\cleartoleftpage
-$\,$
+\cleartoleftpage% 4e de couverture sur une page paire (verso)
 \thispagestyle{empty}
-\begin{titlepage}
-    \AddToShipoutPictureBG*{%
-    \AtPageLowerLeft{%
-        \includegraphics
-        [width=\paperwidth,height=\paperheight]{fig/cover/quatrieme_page.eps}%
-                    }%
-    }
-\end{titlepage}
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{%
+    \includegraphics
+    [width=\paperwidth,height=\paperheight]{fig/cover/quatrieme_page.eps}%
+                }%
+}
+\mbox{}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \end{document}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -17,8 +17,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Représentation d'\'Etat}
-Le présent chapitre n'est qu'une initiation la représentation d'état des 
+\index{Representation d'etat@Représentation d'état}
+Le présent chapitre n'est qu'une initiation à la représentation d'état des 
 systèmes dynamiques qui est une approche extrêmement riche en résultats et 
 en applications. Nous ne faisons qu'effleurer les notions pour
 faire le pont avec celles présentées lors des chapitres précédents. 
@@ -45,7 +45,7 @@ multivariables par l'approche fréquentielle, mais les problèmes deviennent
 très rapidement difficile à étudier pour un grand nombre d'entrée et de sortie.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Système multivariable\index{Système!multivariable}}
+\subsection{Système multivariable\index{Systeme@Système!multivariable}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Au contraire des systèmes monovariables, les systèmes multivariables présentent
@@ -53,25 +53,25 @@ plusieurs entrées et sorties (en nombre différents dans le cas général)
 \footnote{Il ne faut pas confondre un système
 multivariable avec les systèmes multi-entrées que nous avons rencontré lorsque
 par exemple nous avons considéré la prise en compte d'une perturbation dans
-un système composé de plusieurs sous-systèmes.}. Nous pouvons représenté ce 
+un système composé de plusieurs sous-systèmes.}. Nous pouvons représenter ce 
 type de système par le schéma suivant :
 %-------------------------------------------------------------------------------
 \begin{center}
     \includegraphics[width=0.5\textwidth]{figtikz/mimo.pdf}
 \end{center}
 %-------------------------------------------------------------------------------
-Pour un tel système de $n$ entrées/sorties, 
+Pour un tel système de $m$ entrées et $q$ sorties, 
 toutes les équations différentielles sont couplées. 
 C'est à dire que l'équation différentielle d'une sortie $s_i(t)$ quelconque 
-dépend de toutes les entrées $e_j(t)\quad\forall j\in[0,n]$. En passant 
+dépend de toutes les entrées $e_j(t)\quad\forall j\in[1,m]$. En passant 
 directement dans le domaine de 
 Laplace, on peut écrire un système d'équations reliant les sorties $S_i(p)$ 
 à toutes les entrées $E_j(p)$, tel que  :
 %-------------------------------------------------------------------------------
 \begin{align*}
-    S_1(p) =& H_{11}(p) E_1(p) + \ldots + H_{1n}(p) E_n(p) \\
+    S_1(p) =& H_{11}(p) E_1(p) + \ldots + H_{1m}(p) E_m(p) \\
     \vdots =& \\ 
-    S_n(p) =& H_{n1}(p) E_1(p) + \ldots + H_{nn}(p) E_n(p)
+    S_q(p) =& H_{q1}(p) E_1(p) + \ldots + H_{qm}(p) E_m(p)
 \end{align*}
 %-------------------------------------------------------------------------------
 où $H_{ij}$ sont les fonctions de transfert couplant l'entrée $j$ à la sortie 
@@ -82,27 +82,27 @@ de fonctions de transfert :
     \begin{pmatrix} 
         S_1(p)\\
         \vdots\\
-        S_n(p)
+        S_q(p)
     \end{pmatrix}=
     \begin{pmatrix} 
-        H_{11}(p) & H_{12}(p) &\ldots & H_{1n}(p) \\
-        H_{21}(p) & H_{22}(p) &\ldots & H_{2n}(p) \\
+        H_{11}(p) & H_{12}(p) &\ldots & H_{1m}(p) \\
+        H_{21}(p) & H_{22}(p) &\ldots & H_{2m}(p) \\
         \vdots    & \vdots    &\ldots & \vdots    \\ 
-        H_{n1}(p) & H_{n2}(p) &\ldots & H_{nn}(p) 
+        H_{q1}(p) & H_{q2}(p) &\ldots & H_{qm}(p) 
     \end{pmatrix}\cdot
     \begin{pmatrix} 
         E_1(p)\\
         \vdots\\
-        E_n(p)
+        E_m(p)
     \end{pmatrix}
 \end{align*}
 %-------------------------------------------------------------------------------
-Prenons le cas de 2 équations différentielles couplées $n=2$, on obtient 
+Prenons le cas de 2 entrées et 2 sorties ($m=q=2$), on obtient 
 le système d'équations  :
 %-------------------------------------------------------------------------------
 \begin{align*}
     S_1(p) &= H_{11}(p) E_1(p) + H_{12}(p) E_2(p) \\
-    S_2(p) &= H_{11}(p) E_1(p) + H_{22}(p) E_2(p)
+    S_2(p) &= H_{21}(p) E_1(p) + H_{22}(p) E_2(p)
 \end{align*}
 %-------------------------------------------------------------------------------
 ou dans sa forme matricielle, 
@@ -154,14 +154,7 @@ en associant les fonctions de transfert de la matrice au fonctions de transferts
 de couplage $H_{ij}$, il est possible de représenter le système par le graphe 
 de fluence suivant :
 %-------------------------------------------------------------------------------
-%\begin{align*}
-%    H_{11}(p) &= \dfrac{1}{p+1}\\
-%    H_{12}(p) &= \dfrac{3}{p+1}\\
-%    H_{21}(p) &= \dfrac{2}{p^2+3p+2} \\
-%    H_{22}(p) &= \dfrac{1}{p^2+3p+2}, 
-%\end{align*}
 %-------------------------------------------------------------------------------
-%il est possible de représenter le système par le graphe de fluence suivant :
 %-------------------------------------------------------------------------------
 \begin{center}
     \includegraphics[width=0.4\textwidth]{figtikz/gf-mimo.pdf}
@@ -183,8 +176,8 @@ de fluence suivant :
 \subsection{\'Equation d'état et équation de sortie}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Représentation d'\'Etat!\'Equation d'état}
-\index{Représentation d'\'Etat!\'Equation de sortie}
+\index{Representation d'etat@Représentation d'état!equation d'etat@équation d'état}
+\index{Representation d'etat@Représentation d'état!equation de sortie@équation de sortie}
 L'étude d'un système dynamique basée sur une approche fréquentielle (c.-à-d. 
 dans le domaine de Laplace) est pratique dans le cas des systèmes continus, 
 linéaires et monovariables. \textbf{La représentation d'état} des systèmes 
@@ -228,11 +221,11 @@ où $\boldsymbol{A}$ et $\boldsymbol{B}$ sont des matrices dans le cas
 général.
 Dans le cas où le système est monovariable et donc que $s(t)$ et $e(t)$ sont
 de simples fonctions, $\boldsymbol{A}$ est une matrice que l'on nomme la 
-\textbf{matrice d'évolution}, et $\boldsymbol{B}$ est le 
+\textbf{matrice d'évolution}\index{Representation d'etat@Représentation d'état!matrice d'evolution@matrice d'évolution}, et $\boldsymbol{B}$ est le 
 \textbf{vecteur commande}.
 
 La sortie d'un système dynamique $\bds(t)$ est un vecteur (dans le cas général) 
-qui dépend à la fois du vecteur d'entrée $\bde (t)$ et du vecteur d'état 
+qui dépend à la fois du vecteur d'entrée $\bde (t)$ et du vecteur d'état\index{Representation d'etat@Représentation d'état!vecteur d'etat@vecteur d'état} 
 $\bdx (t)$. La relation entre ces vecteurs est donnée par 
 \textbf{l'équation de sortie} ou \textbf{équation de mesure}:
 %-------------------------------------------------------------------------------
@@ -264,12 +257,17 @@ Dans la pratique, l'état $\bdx$ à l'instant $t+\dd{t}$ est donnée par,
     \boldsymbol{B}e(\tau)\dd{\tau}
 \]
 Notons, que cette expression fait intervenir l'exponentielle d'une matrice.
+En partant de $t=0$, on obtient la solution générale de l'équation d'état :
+\[
+    \bdx(t)=e^{\boldsymbol{A}t}\bdx(0)+
+    \int_0^{t}e^{\boldsymbol{A}(t-\tau)}\boldsymbol{B}e(\tau)\dd{\tau}
+\]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Représentation en schéma bloc}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Représentation d'\'Etat!Schéma-bloc}
+\index{Representation d'etat@Représentation d'état!schema-bloc@schéma-bloc}
 Pour un système monovariable, les équations d'état et de sortie, ne présentent
 que des fonctions simples en entrée $e(t)$ et sortie $s(t)$.
 \[
@@ -298,7 +296,7 @@ l'action directe de l'entrée sur la sortie est nulle $\boldsymbol{D=0}$.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Représentation d'\'Etat!Lien avec la fonction de transfert}
+\index{Representation d'etat@Représentation d'état!lien avec la fonction de transfert}
 Bien évidemment, il existe un lien entre la fonction de transfert et la 
 représentation d'état. Le passage de la représentation d'état à la fonction
 de transfert, nous permettra d'extrapoler les résultats de l'approche 
@@ -341,10 +339,13 @@ Pour laquelle, on reconnaît la fonction de transfert $H(p)=\frac{S(p)}{E(p)}$ :
 %-------------------------------------------------------------------------------
 Ce résultat nous permet d'extrapoler un résultat important de l'approche 
 fréquentielle aux propriétés de la matrice $\boldsymbol{A}$. En effet, les
-valeurs propres de $\boldsymbol{A}$ sont telles que 
-$\left(p\boldsymbol{I}-\boldsymbol{A}\right)=\boldsymbol{0}$. Puisque ce terme 
-se trouve au dénominateur de la fonction de transfert~\cref{eq-passageFT-RE},
-les valeurs propres se trouvent être les pôles du système dynamique de l'étude.
+valeurs propres\index{Representation d'etat@Représentation d'état!valeurs propres} de $\boldsymbol{A}$ sont telles que 
+$\det\left(p\boldsymbol{I}-\boldsymbol{A}\right)=0$. Puisque ce 
+déterminant se trouve au dénominateur de la fonction de 
+transfert~\cref{eq-passageFT-RE}, les pôles du système dynamique sont 
+des valeurs propres de $\boldsymbol{A}$. La réciproque n'est vraie que si 
+aucune simplification n'a lieu entre numérateur et dénominateur 
+(réalisation minimale, c'est-à-dire commandable et observable).
 
 Tous les résultats obtenus sur les pôles de la fonction de transfert peuvent
 être extrapolés aux valeurs propres de la matrice d'évolution $\boldsymbol{A}$.
@@ -357,7 +358,7 @@ Tous les résultats obtenus sur les pôles de la fonction de transfert peuvent
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système!masse-ressort}
+\index{Systeme@Système!masse-ressort}
 Pour terminer ce chapitre, nous allons appliquer l'approche de représentation
 d'état nouvellement introduite au système masse-ressort que nous avons 
 plusieurs fois rencontré dans ce document. 
@@ -367,7 +368,7 @@ plusieurs fois rencontré dans ce document.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 On reprend ici, la mise en équation du système mécanique masse-ressort 
-présentée au chapitre précédent (cf. \cref{para-masse_ressort} et figure 
+présentée au~\cref{chap-slci} (cf. \cref{para-masse_ressort} et figure 
 ci-contre). L'équation différentielle reliant la position de la masse $z(t)$ et 
 la force appliquée $f(t)$ est donnée par 
 \[
@@ -401,7 +402,7 @@ On pose donc :
 Notons que l'ordre des composantes du vecteur d'état n'a pas d'influence sur
 les propriétés du système. Cela correspond simplement à l'échange de deux lignes
 dans le système d'équations régissant l'état du système.
-Dans ses conditions l'équation de sortie est triviale puisque la sortie est
+Dans ces conditions l'équation de sortie est triviale puisque la sortie est
 une des deux variables d'état :
 \[
     z(t)=\boldsymbol{C}\begin{pmatrix} z(t)\\\dot{z}(t)\end{pmatrix} + Df(t)
@@ -516,7 +517,7 @@ Déterminons d'abord $\boldsymbol{M^{-1}}\boldsymbol{B}$
     \end{pmatrix}
     \begin{pmatrix} 0 \\[1em] \dfrac{1}{m} \end{pmatrix}=
      \dfrac{1}{\Delta}
-     \begin{pmatrix} \dfrac{1}{m} \\[1em] p \end{pmatrix}
+     \begin{pmatrix} \dfrac{1}{m} \\[1em] \dfrac{p}{m} \end{pmatrix}
 \]
 Nous développons le calcul de $\boldsymbol{C}\boldsymbol{M^{-1}}\boldsymbol{B}$ 
 pour obtenir la fonction de transfert du système :
@@ -525,7 +526,7 @@ pour obtenir la fonction de transfert du système :
     H(p)&=\boldsymbol{C}\boldsymbol{M^{-1}}\boldsymbol{B} \\
     H(p)&=\dfrac{1}{\Delta}
     \begin{pmatrix} 1 & 0 \end{pmatrix}
-    \begin{pmatrix} \dfrac{1}{m} \\[1em] p \end{pmatrix}\\
+    \begin{pmatrix} \dfrac{1}{m} \\[1em] \dfrac{p}{m} \end{pmatrix}\\
     H(p)&=\dfrac{1}{\Delta} \dfrac{1}{m}\\
     H(p)&=\dfrac{1}{mp^2+bp+k}
 \end{align*}

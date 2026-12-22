@@ -18,7 +18,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Les performances qui vont nous intéresser dans 
-ce chapitre sont la \textbf{précision} et la \textbf{rapidité}.
+ce chapitre sont la \textbf{précision}\index{Precision@Précision} et la \textbf{rapidité}\index{Rapidite@Rapidité}.
 Après avoir défini formellement ces performances en boucle ouverte, 
 nous allons déterminer l'effet de l'asservissement sur chacune de 
 ces performances. \textbf{Dans les deux cas, nous allons observer que 
@@ -44,19 +44,19 @@ On distingue deux cas selon le régime de la réponse, en effet :
 %-------------------------------------------------------------------------------
 \begin{itemize}
     \item en régime permanent, cet écart $\epsilon_s$ est nommé 
-		  \textbf{erreur statique; }
+		  \textbf{erreur statique; }\index{Precision@Précision!erreur statique}
     \item en régime transitoire, cet écart $\epsilon(t)=e(t)-s(t)$ est 
-		  nommé \textbf{erreur dynamique.}
+		  nommé \textbf{erreur dynamique.}\index{Precision@Précision!erreur dynamique}
 \end{itemize}
 %-------------------------------------------------------------------------------
 De plus, selon le type de sollicitation on parle de :
 %-------------------------------------------------------------------------------
 \begin{itemize}
-	\item l'\textbf{erreur indicielle} ou l'erreur de position, qui est 
+	\item l'\textbf{erreur indicielle}\index{Precision@Précision!erreur indicielle (de position)} ou l'erreur de position, qui est 
 		  l'erreur statique de la réponse indicielle;
-	\item l'\textbf{erreur de poursuite} ou erreur de vitesse, qui est 
+	\item l'\textbf{erreur de poursuite}\index{Precision@Précision!erreur de poursuite (de vitesse)} ou erreur de vitesse, qui est 
 		  l'erreur statique de la réponse à une rampe;
-	\item l'\textbf{erreur en accélération}, qui est l'erreur statique 
+	\item l'\textbf{erreur en accélération}\index{Precision@Précision!erreur en acceleration@erreur en accélération}, qui est l'erreur statique 
 		  de la réponse à une parabole.
 \end{itemize}
 %-------------------------------------------------------------------------------
@@ -64,12 +64,13 @@ Concrètement, pour étudier l'erreur statique on cherche la limite à l'infini
 de $\epsilon(t)$ ou encore en appliquant le théorème de la valeur finale :
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
-\epsilon_S=\epsilon(\infty)=\lim\limits_{t\to\infty} e(t)-s(t)
+\epsilon_s=\epsilon(\infty)=\lim\limits_{t\to\infty} e(t)-s(t)
 	            =\lim\limits_{p\to 0} p\big(E(p)-S(p)\big)
 \end{bequation}
 %-------------------------------------------------------------------------------
-Rappelons que pour pouvoir appliquer ce théorème la valeur finale doit 
-être finie ou en d'autre mot le système doit être stable.
+Rappelons que pour pouvoir appliquer ce théorème tous les pôles de 
+$p\epsilon(p)$ doivent être à partie réelle strictement négative (en 
+particulier, le système bouclé doit être stable).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Précision en boucle ouverte}
@@ -225,7 +226,7 @@ Pour une telle entrée, l'erreur statique devient :
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
 \epsilon_s=\lim\limits_{p\to 0}\dfrac{p^\alpha}{p^\alpha+K}\dfrac{2E_0}{p^2}
-          =\dfrac{p^{\alpha-2}}{p^\alpha+K}2E_0 
+          =\lim\limits_{p\to 0}\dfrac{p^{\alpha-2}}{p^\alpha+K}2E_0 
 \end{bequation}
 %-------------------------------------------------------------------------------
 Dans le cas d'un système de classe $\alpha<2$ en boucle ouverte, 
@@ -302,10 +303,10 @@ L'écart est alors donné par
 \[
 \epsilon(p)=E(p)-S(p)=\left(1-H_{P=0}\right)E(p)-H_{E=0}P(p)
 \]
-ou encore en notant $\epsilon_S(p)=\left(1-H_{P=0}\right)E(p)$ et 
+ou encore en notant $\epsilon_E(p)=\left(1-H_{P=0}\right)E(p)$ et 
 $\epsilon_P(p)=-H_{E=0}P(p)$
 \[
-    \epsilon(p)=\epsilon_S(p) + \epsilon_P(p)
+    \epsilon(p)=\epsilon_E(p) + \epsilon_P(p)
 \]
 Le premier terme correspond à l'écart de l'asservissement que nous avons 
 déjà étudié précédemment, le second terme, que l'on 
@@ -381,7 +382,7 @@ Dans un tel cas $H_1(p)=1$ et $H_2(p)=\dfrac{1}{p(p+1)}$. Ainsi,
 l'erreur due à la perturbation est donnée par :
 \[
 \epsilon_P=\lim\limits_{p\to0}p\epsilon_P(p)=
-\lim\limits_{p\to0}\dfrac{e^{-\tau p}}{p(p+1)+1}P_0=-P_0
+\lim\limits_{p\to0}-\dfrac{e^{-\tau p}}{p(p+1)+1}P_0=-P_0
 \]
 L'erreur statique de position totale est donc non nulle. La perturbation
 n'est pas rejetée comme on peut le voir sur la simulation de la réponse
@@ -402,7 +403,7 @@ temporelle globale de ce système (cf.~\cref{fig-pert1}).
 Dans un tel cas $H_1(p)=\dfrac{1}{p}$ et $H_2(p)=\dfrac{1}{(p+1)}$. Ainsi, 
 l'erreur due à la perturbation est donnée par :
 \[
-\epsilon_P=\lim\limits_{p\to0}\dfrac{pe^{-\tau p}}{p(p+1)+1}P_0=0
+\epsilon_P=\lim\limits_{p\to0}-\dfrac{pe^{-\tau p}}{p(p+1)+1}P_0=0
 \]
 L'erreur statique de position totale est donc nulle. La perturbation
 est rejetée, comme on peut le voir sur la simulation de la réponse
@@ -442,18 +443,17 @@ de performance.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Dans la pratique, on caractérise la rapidité d'une réponse temporelle par 
-l'intermédiaire de deux valeurs : $t_{5\%}$ le \textbf{temps de réponse à 5\%}
-et $t_m$ le \textbf{temps de montée}. 
+l'intermédiaire de deux valeurs : $t_{5\%}$ le \textbf{temps de réponse à 5\%}\index{Temps de reponse a 5@Temps de réponse à 5\%}
+et $t_m$ le \textbf{temps de montée}\index{Temps de montee@Temps de montée}. 
 On rappel ici les définitions de ces deux temps ainsi que 
 les résultats obtenues au~\cref{chap-model} pour les systèmes modèles.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Temps de réponse à 5\% et temps de montée}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-Le temps de réponse à 5\% d'un système correspond au temps mis par la réponse 
-pour atteindre 5\% de sa valeur finale $s(\infty)$. Dans le cas où la réponse 
-tend asymptotiquement en oscillant vers la valeur finale, le temps de
-réponse à 5\% correspond au temps pour lequel le signal de la réponse reste
-dans une bande à 5\% autour de la valeur finale. 
+Le temps de réponse à 5\% d'un système correspond au temps à partir 
+duquel la réponse reste dans une bande de $\pm5\%$ autour de sa valeur 
+finale $s(\infty)$. Pour une réponse qui tend vers sa valeur finale sans 
+la dépasser, c'est l'instant où elle atteint 95\% de $s(\infty)$. 
 %-------------------------------------------------------------------------------
 \begin{figure}[!h]
     \centering
@@ -491,7 +491,6 @@ faibles plus le système sera rapide.}
              dans le cas d'un réponse temporelle avec pseudo-oscillations}
 \end{figure}
 %-------------------------------------------------------------------------------
-%\clearpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Système du premier ordre}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -503,14 +502,14 @@ s(t)=K\left(1-e^{-t/\tau}\right)
 \]
 Le temps de réponse à 5\%, $t_{5\%}$, est tel que $s(t_{5\%})=0.95K$, 
 \[
-t_{5\%}=-\tau\log{0.05}\sim3\tau.
+t_{5\%}=-\tau\ln{0.05}\sim3\tau.
 \]
 Le temps de montée $t_m=t_2-t_1$ avec $t_1$ et $t_2$, les temps tels que :
 %-------------------------------------------------------------------------------
 \begin{align*}
     s(t_1)&=0.1K\\
     s(t_2)&=0.9K\\
-    t_m   &=-\tau\log{\dfrac{0.1}{0.9}}\sim2.2\tau
+    t_m   &=-\tau\ln{\dfrac{0.1}{0.9}}\sim2.2\tau
 \end{align*}
 %-------------------------------------------------------------------------------
 Le temps de réponse à 5\% et le temps de montée $t_m$ dépendent 
@@ -572,8 +571,6 @@ la~\cref{fig-2nd_temps_reponse_1}.
              (rouge) le temps de montée $t_m$.
              Ces deux temps sont donnés en unité réduite
              par rapport la pulsation propre $\omega_0$.
-             %Le minimum du temps de réponse à 5\% est atteint pour $\xi\sim0.7$
-             %pour lequel $\omega_0\cdot t_{5\%}\sim3$.
              Le droite en pointillé représente l'équation approchée 
              $t_{5\%}\cdot\omega_0\sim\dfrac{3}{\xi}$ pour les faibles valeurs 
              de $\xi$.
@@ -589,7 +586,7 @@ pseudo-périodique est donnée par
 s(t) = K \left( 1 - 
        \dfrac{1}{\sqrt{1-\xi^2}} 
        e^{-\xi\omega_0 t}
-       \sin{(\omega_d t+\phi)}\right).\label{eq-2-3_2nd} 
+       \sin{(\omega_d t+\phi)}\right).
 \]
 Celle-ci tend vers le gain statique $K$ pour $t\to\infty$
 %-------------------------------------------------------------------------------
@@ -605,7 +602,7 @@ Cette expression est nulle que si $\sin{(\omega_d t_{M}+\phi)}=0$.
 On obtient alors :
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
-t_{M}=\dfrac{\pi-\phi}{\omega_d}\label{eq-tM}
+t_{M}=\dfrac{\pi-\phi}{\omega_d}
 \end{bequation}
 %-------------------------------------------------------------------------------
 en fonction de $\xi$ uniquement cette relation devient :
@@ -620,15 +617,13 @@ t_{M}\cdot\omega_0=
 \end{bequation}
 %-------------------------------------------------------------------------------
 Remarquons que pour le temps de réponse à 5\% minimal, le temps de montée à 
-la valeur finale réduit sont proche. \textbf{Autrement dit, pour $\xi\sim0.7$ 
-on a :
-\[
-t_{M}=t_{5\%}
-\]}
+la valeur finale réduit et le temps de réponse réduit sont proches. 
+\textbf{Autrement dit, pour $\xi\sim0.7$, $t_M$ et $t_{5\%}$ sont du même 
+ordre} ($t_M\omega_0\approx3.3$ et $t_{5\%}\omega_0\approx2.9$).
 La~\cref{fig-2nd_temps_reponse_2} présente le temps de montée à 
 la valeur finale réduit $t_M$ en fonction de $\xi$ comme donné par 
 la relation~\cref{eq-tM}. On observe~\cite{granjon2015automatique} que pour 
-des valeurs courantes de $\xi$, il est possible d'encadré la valeur de 
+des valeurs courantes de $\xi$, il est possible d'encadrer la valeur de 
 $t_M\omega_0$ entre 2 et 4. Pour ces valeurs de $\xi$, on utilisera la 
 relation approchée 
 \[
@@ -652,7 +647,7 @@ relation approchée
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 À l'instar des systèmes du premier ordre, nous avons montré 
 au~\cref{chap-asservis} que les paramètres de la~\gls{ftbf} d'un système 
-du second ordre $K_{BF}$, $\xi_{BF}$ et $\omega_{0,BF})$ peuvent 
+du second ordre ($K_{BF}$, $\xi_{BF}$ et $\omega_{0,BF}$) peuvent 
 être obtenues à partir des paramètres de la~\gls{ftbo}. Notamment, nous avons
 montré les relations suivantes :
 %-------------------------------------------------------------------------------
@@ -690,14 +685,13 @@ en boucle fermée.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\subsubsection{Définition de la bande passante à -x\si{\dB}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 L'intervalle des fréquences allant des basses fréquences à la 
 fréquence donnant un lieu à un gain de -x\si{\dB} est appelée la bande 
 passante à -x\si{\dB}.
-Nous avons montrer au~\cref{chap-repfreq} que la fréquence de coupure $\omega_c$
-d'un système du premier ordre donné lieu un gain de -3\si{\dB} 
-(par rapport au gain statique). Cette bande passante à -3\si{\dB} permet 
+Nous avons montré au~\cref{chap-repfreq} que la pulsation de coupure $\omega_c$
+d'un système du premier ordre donne lieu à un gain de -3\si{\dB} 
+(par rapport au gain statique). Cette bande passante\index{Bande passante} à -3\si{\dB} permet 
 de quantifier les fréquences pour lesquelles le gain de la réponse harmonique 
 n'est pas grandement modifié. 
 %-------------------------------------------------------------------------------
@@ -711,7 +705,7 @@ n'est pas grandement modifié.
 \end{marginfigure}
 %-------------------------------------------------------------------------------
 La fréquence de coupure étant directement reliée à la constante de temps d'un 
-système du premier ordre ($\omega_0=\frac{1}{\tau}$), nous en déduisons que la
+système du premier ordre ($\omega_c=\frac{1}{\tau}$), nous en déduisons que la
 bande passante à -3\si{\dB} est directement reliée à la rapidité. 
 À partir de ce résultat, on généralise
 à tous les ordres, cette relation entre la bande passante à 
@@ -799,9 +793,6 @@ la rapidité d'un système que se soit en boucle ouverte ou en boucle fermée.
 \input{tex/exercices_chap_perf.tex}
 \setcounter{numexos}{0}
 \normalsize
-%\newpage
-%\restoregeometry
-%\captionsetup{width=0.9\linewidth}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

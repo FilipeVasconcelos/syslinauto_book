@@ -37,7 +37,6 @@ Laplace\footnote{Plusieurs termes sont utilisés dans la littérature. On parle
 de domaine complexe, domaine fréquentielle ou de domaine symbolique. On choisit 
 dans ce document de ne parler que du domaine de Laplace} et on notera 
 $\laplacei{F(p)}$ la transformée de Laplace inverse.
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -70,9 +69,8 @@ $\laplacei{F(p)}$ la transformée de Laplace inverse.
     si toutes les conditions initiales sont nulles.
     \item \emph{intégration} :
     \[
-        \laplace{\int_0^t f(u)du} = \dfrac{F(p)}{p} + \dfrac{g(0^-)}{p}
+        \laplace{\int_0^t f(u)du} = \dfrac{F(p)}{p}
     \]
-        avec :  $g(t)=\int_0^t f(u)du$
     \item \emph{théorème du retard en (t)} :
     \[
         \laplace{f(t-\tau)}=e^{-\tau p}F(p)
@@ -89,6 +87,7 @@ $\laplacei{F(p)}$ la transformée de Laplace inverse.
     \[
         \lim\limits_{t \to \infty} f(t)=\lim\limits_{p \to 0}\,p F(p)
     \]
+    si tous les pôles de $pF(p)$ sont à partie réelle strictement négative.
 \end{itemize}
 %-------------------------------------------------------------------------------
 \clearpage
@@ -100,6 +99,11 @@ $\laplacei{F(p)}$ la transformée de Laplace inverse.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-------------------------------------------------------------------------------
+% Numérotation automatique des lignes des tables : \lapligne{clé} incrémente le
+% numéro et pose le label lap-clé (rien si la clé est vide), à citer avec \cref.
+% (compteur lapligne et noms \crefname déclarés dans le préambule)
+\newcommand{\lapligne}[1]{\refstepcounter{lapligne}\thelapligne
+  \if\relax\detokenize{#1}\relax\else\label{lap-#1}\fi}
 \begin{table}[!h]
     \ra{1.9}
     \centering
@@ -107,52 +111,52 @@ $\laplacei{F(p)}$ la transformée de Laplace inverse.
     \toprule
     & $F(p)$ & $f(t)=\laplacei{F(p)}$ \\
     \midrule
-    1 & 
+    \lapligne{dirac} & 
     1 & 
     $\delta(t)$ \\
-    2 & 
+    \lapligne{} & 
     $e^{-\tau p}$ & 
     $\delta(t-\tau)$ \\
-    3 & 
+    \lapligne{echelon} & 
     $\dfrac{1}{p}$ &
     1 \\
-    4 & 
+    \lapligne{rampe} & 
     $\dfrac{1}{p^2}$ &
     t \\
-    5 & 
+    \lapligne{} & 
     $\dfrac{1}{p^3}$ & 
     $\dfrac{1}{2}t^2$ \\
-    6 & 
+    \lapligne{} & 
     $\dfrac{1}{p^n}$ & 
     $\dfrac{1}{(n-1)!}t^{n-1}$ \\
-    7 & 
+    \lapligne{exp} & 
     $\dfrac{1}{p+a}$ & 
     $e^{-at}$ \\
-    8 & 
+    \lapligne{texp} & 
     $\dfrac{1}{(p+a)^2}$ & 
     $te^{-at}$ \\
-    9 & 
+    \lapligne{} & 
     $\dfrac{1}{(p+a)^3}$ & 
     $\dfrac{1}{2}t^2e^{-at}$ \\
-    10 & 
+    \lapligne{} & 
     $\dfrac{1}{(p+a)^n}$ & 
     $\dfrac{1}{(n-1)!}t^{n-1}e^{-at}$ \\
-    11 & 
+    \lapligne{1er-echelon} & 
     $\dfrac{a}{p(p+a)}$ & 
     $1-e^{-at}$ \\
-    12 & 
+    \lapligne{1er-rampe} & 
     $\dfrac{a}{p^2(p+a)}$ & 
     $\dfrac{1}{a}\left[at-\left(1-e^{-at}\right)\right]$\\
-    13 & 
+    \lapligne{} & 
     $\dfrac{p}{(p+a)^2}$ & 
     $(1-at)e^{-at}$ \\
-    14 & 
+    \lapligne{2nd-critique-echelon} & 
     $\dfrac{a^2}{p(p+a)^2}$ & 
     $1-(1+at)e^{-at}$ \\
-    15 & 
+    \lapligne{} & 
     $\dfrac{a^2(p+z)}{p(p+a)^2}$ & 
     $z-\left(z+a(z-a)t\right)e^{-at}$ \\
-    16 & 
+    \lapligne{2nd-aperiodique} & 
     $\dfrac{b-a}{(p+a)(p+b)}$ & 
     $e^{-at}-e^{-bt}$ \\
     \bottomrule
@@ -168,62 +172,60 @@ $\laplacei{F(p)}$ la transformée de Laplace inverse.
     \toprule
     & $F(p)$ & $f(t)=\laplacei{F(p)}$ \\
     \midrule
-    17 & 
+    \lapligne{} & 
     $\dfrac{(b-a)p}{(p+a)(p+b)}$ & 
     $-ae^{-at}+be^{-bt}$\\
-    18 & 
+    \lapligne{} & 
     $\dfrac{(b-a)(p+z)}{(p+a)(p+b)}$ & 
     $(z-a)e^{-at}-(z-b)e^{-bt}$\\
-    19 & 
+    \lapligne{2nd-aperiodique-echelon} & 
     $\dfrac{ab}{p(p+a)(p+b)}$      & 
     $1+\dfrac{be^{-at}-ae^{-bt}}{a-b}$ \\
-    20 & 
+    \lapligne{} & 
     $\dfrac{ab(p+z)}{p(p+a)(p+b)}$ & 
     $z+\dfrac{b(z-a)e^{-at}-a(z-b)e^{-bt}}{a-b}$ \\
-    21 & 
+    \lapligne{} & 
     $\dfrac{1}{(p+a)(p+b)(p+c)}$   & 
     $\dfrac{e^{-at}}{(b-a)(c-a)}+
      \dfrac{e^{-bt}}{(c-b)(a-b)}+
      \dfrac{e^{-ct}}{(a-c)(b-c)}$ \\
-    22 & 
+    \lapligne{} & 
     $\dfrac{p+z}{(p+a)(p+b)(p+c)}$& 
     $\dfrac{(z-a)e^{-at}}{(b-a)(c-a)}+
      \dfrac{(z-b)e^{-bt}}{(c-b)(a-b)}+
      \dfrac{(z-c)e^{-ct}}{(a-c)(b-c)}$ \\
-    23 & 
+    \lapligne{sin} & 
     $\dfrac{\omega}{p^2+\omega^2}$ & 
     $\sin\omega t$ \\
-    24 & 
+    \lapligne{} & 
     $\dfrac{p}{p^2+\omega^2}$ & 
     $\cos\omega t$ \\
-    25 & 
+    \lapligne{} & 
     $\dfrac{p+z}{p^2+\omega^2}$ & 
     $\sqrt{\dfrac{z^2+\omega^2}{\omega^2}}\sin{(\omega t+\phi)}$ 
     avec $\phi=\arctan{\dfrac{\omega}{z}}$ \\
-    26 & 
+    \lapligne{} & 
     $\dfrac{\omega^2}{p(p^2+\omega^2)}$ 
     & $1-\cos\omega t$\\
-    27 & $\dfrac{\omega^2(p+z)}{p(p^2+\omega)^2}$ & 
-    $z-\sqrt{\dfrac{z^2+\omega^2}{\omega^2}}\cos{(\omega t+\phi)}$ 
+    \lapligne{} & $\dfrac{\omega^2(p+z)}{p(p^2+\omega^2)}$ & 
+    $z-\sqrt{z^2+\omega^2}\cos{(\omega t+\phi)}$ 
     avec $\phi=\arctan{\dfrac{\omega}{z}}$\\
-    %28 & $\dfrac{\omega}{p^2-\omega^2}$ & $\sinh{\omega t}$&\\[20pt]
-    %29 & $\dfrac{p}{p^2-\omega^2}$ & $\cosh{\omega t}$&\\[20pt]
-    28 & 
+    \lapligne{exp-sin} & 
     $\dfrac{\omega}{(p+a)^2+\omega^2}$ & 
     $e^{-at}\sin{\omega t}$ \\
-    29 & 
+    \lapligne{exp-cos} & 
     $\dfrac{p+a}{(p+a)^2+\omega^2}$ & 
     $e^{-at}\cos{\omega t}$ \\
-    30 & 
+    \lapligne{} & 
     $\dfrac{p+z}{(p+a)^2+\omega^2}$ & 
     $\sqrt{\dfrac{(z-a)^2+\omega^2}{\omega^2}}
      e^{-at}\sin{(\omega t+\phi)}$ 
      avec $\phi=\arctan{\dfrac{\omega}{z-a}}$\\
-    31 & 
+    \lapligne{} & 
     $\dfrac{\omega^2}{p^2+2\xi\omega p +\omega^2}$ 
     avec $\xi<1$& $\dfrac{\omega}{\sqrt{1-\xi^2}}
     e^{-\xi\omega t}\sin{\omega\sqrt{1-\xi^2} t}$\\
-    32 & 
+    \lapligne{} & 
     $\dfrac{\omega^2}{p(p^2+2\xi\omega p +\omega^2)}$ 
     avec $\xi<1$ & $1-\dfrac{1}{\sqrt{1-\xi^2}}
     e^{-\xi\omega t}\sin{\omega\sqrt{1-\xi^2}t+\phi}$ 

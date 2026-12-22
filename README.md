@@ -4,9 +4,8 @@
 
 Ce document est le résultat de l'enseignement dispensé de janvier 2018 
 à juin 2022 en deuxième année de l'ESME Sudria. Celui-ci était associé 
-au module de Systèmes Mécaniques et Automatiques (SMA). Mais le contenu
-est autant adapté aux étudiants du cycle préparatoire qu'aux étudiants
-de première année du cycle ingénieur.
+au module de Systèmes Mécaniques et Automatiques (SMA). Le contenu
+s'adresse aux étudiants du cycle ingénieur.
 
 ## Compilation
 
@@ -14,12 +13,26 @@ de première année du cycle ingénieur.
 - Distribution TeX Live (version complète recommandée) avec `pdflatex`, `bibtex`, `makeindex` et `makeglossaries`
 - `make`
 - Python et [Pygments](https://pygments.org/) (`pip install Pygments`), requis par le package `minted`
-- Packages locaux `mintedscilabfmv`, `tcolorfmv` et `siunitxfmv` : fournis dans `preamble/`, ils ne sont **pas** installés automatiquement. Copiez-les dans votre arbre TeX utilisateur (Linux/macOS) :
+- Packages locaux `mintedscilabfmv`, `tcoloresme` et `siunitxfmv` : fournis dans `preamble/`, ils ne sont **pas** installés automatiquement. Copiez-les dans votre arbre TeX utilisateur (Linux/macOS) :
   ```
   d="$(kpsewhich -var-value TEXMFHOME)/tex/latex/syslinauto"
   mkdir -p "$d" && cp preamble/*.sty "$d"
   ```
-  Vérification : `kpsewhich tcolorfmv.sty` doit afficher un chemin. Pensez à recopier les fichiers si le dépôt les met à jour.
+  Vérification : `kpsewhich tcoloresme.sty` doit afficher un chemin. Pensez à recopier les fichiers si le dépôt les met à jour.
+- Packages de l'auteur `tikzfmv`, `mathfmv`, `schemablocfmv`, `gfluence`, `vecteurs`, `tdexoq`, `routhtab` et `poles` : ils ne sont pas dans ce dépôt mais dans [FilipeVasconcelos/texmf](https://github.com/FilipeVasconcelos/texmf). Sans eux, ni les figures TikZ (`make standalone`) ni le livre ne compilent :
+  ```
+  git clone https://github.com/FilipeVasconcelos/texmf.git /tmp/texmf-fmv
+  d="$(kpsewhich -var-value TEXMFHOME)/tex/latex"
+  mkdir -p "$d" && cp -r /tmp/texmf-fmv/tex/latex/* "$d"
+  ```
+  Vérification : `kpsewhich tikzfmv.sty` doit afficher un chemin.
+- Avec une installation TeX Live partielle (paquets Debian/Ubuntu), il faut au minimum : `texlive-latex-extra texlive-science texlive-lang-french texlive-pictures texlive-fonts-extra texlive-font-utils texlive-bibtex-extra`, ainsi que `ghostscript` (conversion des figures EPS).
+
+### Compiler une partie du livre
+Pour ne compiler que certains chapitres, écrire la ligne `\includeonly{...}` voulue dans un fichier `includeonly.local` (ignoré par git) au lieu de décommenter `syslinauto.tex` :
+```
+echo '\includeonly{tex/annexe_des}' > includeonly.local   # supprimer le fichier pour revenir au livre complet
+```
 
 ### Commandes
 ```

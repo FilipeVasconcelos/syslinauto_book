@@ -38,7 +38,7 @@ chacun des termes.
 ou encore
 \[
     E_1(p)=\dfrac{1}{p^2}
-    \left(1+2e^{-p}+2e^{-3p}-e^{-4p}\right)
+    \left(1-2e^{-p}+2e^{-3p}-e^{-4p}\right)
 \]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -71,7 +71,7 @@ e_2(t)=
 \]
 En regroupant les termes on peut réécrire cette expression sous la forme :
 \[
-    e_2(t)=t^2u(t)-4(t-1)u(t-1)+(t-2)^2u(t-2)
+    e_2(t)=t^2u(t)-4(t-1)u(t-1)-(t-2)^2u(t-2)
 \]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{\textbf{Donner la transformée de Laplace $E_2(p)$ de ce signal.}}
@@ -80,7 +80,7 @@ On rappelle que la transformé de Laplace de la fonction $f(t)=t^2$
 est $F(p)=\dfrac{2}{p^3}$. On obtient alors pour la transformée 
 $E_2(p)$ de $e_2(t)$ :
 \[
-    E_2(p)=\dfrac{2}{p^3}-4e^{-p}\dfrac{1}{p^2}+e^{-2p}\dfrac{2}{p^3}
+    E_2(p)=\dfrac{2}{p^3}-4e^{-p}\dfrac{1}{p^2}-e^{-2p}\dfrac{2}{p^3}
 \]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -117,7 +117,7 @@ et
 \[
     e_4(t)=t\left(u(t)-u(t-1)\right)=tu(t) - (t-1)u(t-1) - u(t-1)
 \]
-où $u(t)$ est la fonction échelon et $r(t)$ la fonction rampe.
+où $u(t)$ est la fonction échelon.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{\textbf{Déterminer les fonctions $E_3(p)$ et $E_4(p)$ les 
 transformées de Laplace respectives de $e_3(t)$ et $e_4(t)$.}}
@@ -129,7 +129,7 @@ retardés et des signaux rampes. On a notamment,
 \]
 et
 \[
-    E_4(p)=\dfrac{1}{p^2}-\dfrac{-e^{-p}}{p^2}-\dfrac{e^{-p}}{p}
+    E_4(p)=\dfrac{1}{p^2}-\dfrac{e^{-p}}{p^2}-\dfrac{e^{-p}}{p}
 \]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -157,8 +157,8 @@ La transformée de Laplace $E(p)$ est simplement donnée par la somme,
           \dfrac{e^{-p}}{p}\right)
 \]
 \[
-    E(p)=\dfrac{1}{p}\left(1-e^{-2p}\right)+
-         \dfrac{1}{p^2}\left(1-2e^{-p}-e^{-2p}\right)
+    E(p)=\dfrac{1}{p}\left(1-e^{-2p}\right)-
+         \dfrac{1}{p^2}\left(1-e^{-p}\right)^2
 \]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -181,7 +181,7 @@ La transformée de Laplace $E(p)$ est simplement donnée par la somme,
 %-------------------------------------------------------------------------------
 La fonction $\delta_a(t)$ est simplement donnée par 
 \[
-    \color{col1}p_a(t)
+    \color{col1}\delta_a(t)
     =\color{col4}\dfrac{1}{a}u(t)\color{col3}-\dfrac{1}{a}u(t-a)
     =\normalcolor\dfrac{1}{a}\left(u(t)-u(t-a)\right)
 \] 
@@ -211,7 +211,7 @@ $\delta_a(t)$. En effet,
     \lim_{a\to0} \Delta_a(p) = \dfrac{1}{ap}(1-1+ap)=1.
 \]
 Puisque la transformée de Laplace d'une impulsion de Dirac est égale à 1, on a
-bien vérifié que $\lim_{a\to0} \delta_a(p)=\delta(t)$ où $\delta(t)$ est 
+bien vérifié que $\lim_{a\to0} \delta_a(t)=\delta(t)$ où $\delta(t)$ est 
 l'impulsion de Dirac.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -290,7 +290,7 @@ La transformée de Laplace $E_m(p)$ devient :
 \exercice{Décharge d'un condensateur}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-Dans cet exercice nous allons appliquer la méthode \og classique\fg pour la
+Dans cet exercice nous allons appliquer la transformée de Laplace pour la
 résolution d'une équation différentielle à coefficients constants.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -321,7 +321,7 @@ différentielle de la décharge d'un condensateur.}}
 Pour déterminer la solution $q(t)$ de l'équation différentielle, il suffit de 
 déterminer la transformée inverse de $Q(p)$.
 
-La transformée inverse de la fonction $F(p)=\dfrac{1}{p+a}$ est $f(t)=e^{-a}$.
+La transformée inverse de la fonction $F(p)=\dfrac{1}{p+a}$ est $f(t)=e^{-at}$.
 Donc sous la forme,
 \[
     Q(p)=q_0\dfrac{1}{p+\dfrac{1}{\tau}},
@@ -363,7 +363,7 @@ La transformée de Laplace de l'équation différentielle nous donne :
 \[
     Z(p)\left(mp^2+bp+k\right)=F(p)
 \]
-ainsi on peut écrire $X(p)$ sous la forme :
+ainsi on peut écrire $Z(p)$ sous la forme :
 \[
     Z(p)=\dfrac{1}{mp^2+bp+k}F(p)
 \]
@@ -386,8 +386,8 @@ voir cette sollicitation comme l'application d'une force $f(t)$ constante
 d'intensité $\dfrac{1}{a}$ intense pendant un temps $a$ très court 
 (c.-à-d. $a\to0$).    
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\question{\textbf{Identifier la solution algébrique $Z(p)$ pour une cette 
-sollicitation}}
+\question{\textbf{Identifier la solution algébrique $Z(p)$ pour une impulsion 
+de Dirac $f(t)=\delta(t)$}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 La transformée de Laplace de cette sollicitation $F(p)$ est égale à 1 à 
 la limite $a\to0$. On obtient alors pour la transformée de Laplace de la 
@@ -475,7 +475,8 @@ sous forme canonique elle s'écrit :
 \]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{\textbf{Déterminer les paramètres $K$ et $\tau$ en fonction des 
-coefficients $a_i$ et $b_i$ de tels sorte que $H(p)$ s'écrivent sous la forme}}
+coefficients $a_i$ et $b_i$ de telle sorte que $H(p)$ s'écrive sous la forme 
+$H(p)=\dfrac{K}{1+\tau p}$}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Par identification, les paramètres $K$ et $\tau$ sont données par 
 \[
@@ -513,7 +514,7 @@ le paramètre $K$.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{\textbf{Donner les zéros et les pôles de la fonction de transfert.}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-D'après la carte des pôles et zéros, le système est composé de trois zéros
+D'après la carte des pôles et zéros, le système est composé de trois pôles
 $p_1=-3$, $p_2=-1+2j$ et $p_3=-1-2j$ et de deux zéros $z_1=-5+j$ et $z_2=-5-j$.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -955,7 +956,7 @@ s(t) = \laplacei{S(p)}= -e^{-t}+te^{-t}+e^{-2t} = (t-1)e^{-t}+e^{-2t}
 \newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{\textbf{$\devi{s(t)}{2}+\devi{s(t)}{}+s(t)=e(t)$ avec
-$s(0)=\left.\devi{s(t)}{}\right|_{t=0}=0$ et $e(t)=1$.}}
+$s(0)=\left.\devi{s(t)}{}\right|_{t=0}=0$ et $e(t)=u(t)$.}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 La transformée de Laplace de l'équation différentielle donne :
 %-------------------------------------------------------------------------------
@@ -974,7 +975,7 @@ $p_{1,2}=-\dfrac{1}{2}\pm j\dfrac{\sqrt{3}}{2}$
 S(p) = \dfrac{1}{\left(\left(p+\dfrac{1}{2}\right)^2+
        \dfrac{3}{4}\right)}E(p)
 \]
-pour $e(t)=1$, $E(p)=\dfrac{1}{p}$
+pour $e(t)=u(t)$, $E(p)=\dfrac{1}{p}$
 \[
 S(p) =\dfrac{1}{p\left(p^2+p+1\right)}
 \]

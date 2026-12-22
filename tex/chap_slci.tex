@@ -56,7 +56,7 @@ les systèmes dynamiques linéaires.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{La notion de Système\index{Système}}
+\subsection{La notion de Système\index{Systeme@Système}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 La notion de \textbf{système} est centrale dans le monde de l'ingénierie.
@@ -92,7 +92,7 @@ la notion de système.
 \begin{marginfigure}
     \centering
     \includegraphics[width=\linewidth]{MarvinMinsky.eps}
-    \caption*{\textbf{Marvin Minsky} (1916-2001), mathématicien américain. 
+    \caption*{\textbf{Marvin Minsky} (1927-2016), mathématicien américain. 
               Auteur de l'expression \og intelligence artificielle\fg}
 \end{marginfigure}
 %-------------------------------------------------------------------------------
@@ -104,8 +104,8 @@ représenté par le schéma de la~\cref{fig-systeme}.
 Au niveau fonctionnel, \textbf{un système modifie des flux dynamiques 
 de matière, d'énergie et d'informations provenant 
 de son environnement.}
-\index{Système!monovariable}
-\index{Système!multivariable}
+\index{Systeme@Système!monovariable}
+\index{Systeme@Système!multivariable}
 C'est essentiellement cette dernière définition qui nous sera la plus utile.
 Un système sera alors considéré comme une \og boîte\fg traitant une 
 ou plusieurs entrées et élaborant une ou plusieurs sorties 
@@ -152,8 +152,8 @@ que nous rencontrerons au cours de notre étude.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Système linéaire}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système!linéaire}
-Un système est dit linéaire si il respecte les deux principes suivants:
+\index{Systeme@Système!lineaire@linéaire}
+Un système est dit linéaire s'il respecte les deux principes suivants:
 %-------------------------------------------------------------------------------
 \begin{itemize}
     \item \emph{Principe de proportionnalité :}
@@ -189,22 +189,19 @@ Un système est dit linéaire si il respecte les deux principes suivants:
 %-------------------------------------------------------------------------------
         avec $\alpha\ \text{et}\ \beta\in\mathbb{R}$, ou un nombre quelconques 
         d'entrées.
-        %\[ 
-        % s(t)=\sum_{k}^n \alpha_ks_k(t)
-        %\]
 \end{itemize}
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Système à temps continu}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système!à temps continu}
+\index{Systeme@Système!a temps continu@à temps continu}
 \textbf{Un système à temps continu met en œuvre des signaux 
 à temps continus}. Comme nous le verrons, ces signaux seront
 modélisés par des fonctions d'une variable continue $t$ de temps.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Système invariant}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système!invariant}
+\index{Systeme@Système!invariant}
 \textbf{Un système est dit invariant si la sortie ne dépend pas 
 explicitement du temps autrement que par l'intermédiaire de l'entrée.}
 
@@ -219,7 +216,7 @@ l'aide d'un schéma-bloc ci-dessous
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Système causal}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système!causal}
+\index{Systeme@Système!causal}
 %-------------------------------------------------------------------------------
 \begin{itemize}
     \item \emph{Principe de causalité :}
@@ -233,9 +230,10 @@ l'aide d'un schéma-bloc ci-dessous
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Système stable}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Système!stable}
-Il existe deux définitions équivalentes de la stabilité pour 
-un système linéaire:
+\index{Systeme@Système!stable}
+Il existe deux définitions de la stabilité pour un système linéaire, 
+équivalentes lorsque la fonction de transfert ne présente pas de 
+simplification entre un pôle instable et un zéro :
 %-------------------------------------------------------------------------------
 \begin{itemize}
     \item \textbf{Un système est dit stable si à une entrée bornée le système 
@@ -276,7 +274,7 @@ avec $n,m,c,\in\mathbb{N}$, $s(t)$ le signal de sortie, $e(t)$ le signal
 d'entrée et $a_i,b_i\in\mathbb{R}$ sont des coefficients constants. 
 
 Le degré de dérivation de la sortie $n$ le plus grand est appelé \textbf{ordre}.
-On parlera alors de \textbf{l'ordre du système} $n$. Le paramètre $c$ qui 
+On parlera alors de \textbf{l'ordre du système}\index{Ordre d'un systeme@Ordre d'un système} $n$. Le paramètre $c$ qui 
 correspond au degré de dérivation le plus petit de la sortie est appelé la
 \textbf{classe du système}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -287,12 +285,6 @@ son équation différentielle sera alors de la forme :
 \[
     a_2\devi{s(t)}{2}+a_1\devi{s(t)}{}+a_0 s(t)=b_0e(t)
 \]
-%ou encore pour un système d'ordre $n=3$, de classe 
-%$c=1$ et avec $m=1$, l'équation différentielle sera de la forme :
-%\[
-%    a_3\devi{s(t)}{3}+a_2\devi{s(t)}{2}+a_1\devi{s(t)}{}
-%    =b_0e(t)+b_1\devi{e(t)}{}
-%\]
 \input{re/newgeometry}
 \captionsetup{width=0.9\linewidth,labelfont=bf}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -341,8 +333,6 @@ $n=$1, $m=0$, $a_1=R$, $a_0=\dfrac{1}{C}$.
 Nous laissons au lecteur la résolution de cette équation différentielle 
 par une approche direct classique. Sa résolution utilisant la transformée 
 de Laplace, est présenté en exercice à la fin de ce chapitre.
-%Nous la rencontrerons à nouveau au~\cref{chap-model}, après avoir 
-%présenté la méthode générale pour la résolution de ce type d'équation.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Système masse-ressort\label{para-masse_ressort}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -377,7 +367,7 @@ position $z(t)$ de la masse (cf. le schéma-bloc de la \cref{fig-masse-ressort})
 
 On identifie simplement, cette équation différentielle à la forme générale 
 de l'\cref{eq-difflci} pour $s(t)=z(t)$, $e(t)=f(t)$, 
-$n=$2, $m=0$, $a_2=m$, $a_1=b$, $a_0=k_r$ et $b_0=$1.
+$n=$2, $m=0$, $a_2=m$, $a_1=b$, $a_0=k$ et $b_0=$1.
 La résolution complète sera donnée en exercice à la fin de ce chapitre.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -389,8 +379,9 @@ La résolution complète sera donnée en exercice à la fin de ce chapitre.
 \textbf{Un signal est une variation d'une grandeur qui porte l'information 
 de la sollicitation ou de la réponse d'un système.}
 
-Les signaux continus sont modélisés mathématiquement par des fonctions 
-continues du temps. Formellement, par une fonction $s$ telle que :
+Les signaux continus (à temps continu) sont modélisés mathématiquement par 
+des fonctions de la variable réelle $t$, pas nécessairement continues 
+(l'échelon ne l'est pas en $t=0$). Formellement, par une fonction $s$ telle que :
 %-------------------------------------------------------------------------------
 \begin{align*}
 s : \mathbb{R}&\rightarrow\mathbb{R} \\  
@@ -411,7 +402,6 @@ Il existe cependant d'autres types de signaux qui sont très souvent confondus
 du cas de signaux en temps continu}. Les signaux en temps discret
 sont généralement abordées lors d'un cours 
 avancé d'automatique en cycle ingénieur.
-%\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Propriétés des signaux continus}
@@ -433,7 +423,7 @@ $t=0$ permet de définir une origine des temps.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Retardé}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Signal!retardé}
+\index{Signal!retarde@retardé}
 Un signal $s(t-\tau)$ est dit \textbf{retardé} d'un temps $\tau$ 
 par rapport à $s(t)$, si on lui a fait subir un changement
 d'origine des temps par rapport au signal $s(t)$.
@@ -445,7 +435,7 @@ d'origine des temps par rapport au signal $s(t)$.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Périodique}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Signal!périodique}
+\index{Signal!periodique@périodique}
 Un signal est dit \textbf{périodique} s'il se reproduit identique à lui
 même au bout d'un même intervalle de temps ou période $T$. On définit alors 
 sa fréquence $f=1/T$ qui est l'inverse de la période $T$ ou la pulsation 
@@ -456,7 +446,7 @@ $\omega$ définie par rapport au cercle unité $\omega=2\pi f$.
     \includegraphics[width=0.6\textwidth]{periodique-chap_slci.pdf}
 \end{figure}
 %-------------------------------------------------------------------------------
-Le signal complet peut être totalement d'écrit en considérant un motif de base 
+Le signal complet peut être totalement décrit en considérant un motif de base 
 $s_0(t)$ tel que
 %-------------------------------------------------------------------------------
 \begin{align*}
@@ -480,7 +470,7 @@ ce cours. (cf.~\Cref{annexe-seriefourier}).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \index{Signal!stable}
 En se basant sur la définition donnée d'un système stable.
-Nous ne limiterons à dire qu'un signal stable est un signal 
+Nous nous limiterons à dire qu'un signal stable est un signal 
 borné. Les signaux usuels en entrée de nos systèmes sont bornés 
 et stables.
 
@@ -510,7 +500,6 @@ sollicitation constante et une sollicitation oscillante).
 \subsection{Signaux usuels rencontrés\ldots\label{sec-signaux_usuels}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%Nous aurons l'occasion de rencontrer de nombreuses fois certains signaux.
 Certains signaux sont des briques de base pour la construction de
 signaux plus complexes. Il est alors essentiel de bien les caractériser.
 Ici, nous distinguons les signaux généralement utilisés en 
@@ -519,7 +508,7 @@ entrée des signaux généralement rencontrées en sortie des \gls{slci}.
 \subsubsection{\ldots en entrée}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\paragraph{Impulsion de Dirac\index{Signaux usuels!Impulsion de Dirac}}
+\paragraph{Impulsion de Dirac\index{Signaux usuels!impulsion de Dirac}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 L'impulsion de Dirac
 $\delta(t)$ est une \og fonction\fg 
@@ -590,7 +579,7 @@ linéaire qui l'a élaboré.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{\'Echelon-unité}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Signaux usuels!échelon unité}
+\index{Signaux usuels!echelon unite@échelon unité}
 L'échelon-unité est défini par la fonction, noté $u(t)$, telle que :
 \[
     u(t)=
@@ -647,7 +636,7 @@ de la distribution de Dirac,
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Rampe-unité}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Signaux usuels!rampe unité}
+\index{Signaux usuels!rampe unite@rampe unité}
 Le signal rampe-unité\footnote{On retrouve parfois~\cite{sueurautomatique} 
 le terme d'échelon vitesse pour désigner la fonction rampe} est
 modélisé par la fonction $r(t)$ telle que :
@@ -675,16 +664,13 @@ de \textbf{réponse à une rampe}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Sinuso\"ide}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Signaux usuels!sinuso\"ide}
+\index{Signaux usuels!sinusoide@sinuso\"ide}
 Le signal périodique sinuso\"idal $s(t)$ est la fonction telle que :
 \[
     s(t)=A\sin{(\omega t +\phi)}\cdot u(t)
 \]
 avec $A$ son amplitude, $\omega$ sa pulsation (en \si{\radian\per\second}) 
 et $\phi$ sa phase (\si{\radian}).
-%La pulsation permet de définir la fréquence $f=\dfrac{\omega}{2\pi}$ 
-%en \si{\hertz}, elle même liée à la période $T=\dfrac{1}{f}$ en 
-%\si{\second}.
 %-------------------------------------------------------------------------------
 \begin{marginfigure}
     \centering
@@ -706,7 +692,7 @@ La réponse d'un système à une sinuso\"ide est appelée la
 \textbf{réponse harmonique} et son analyse fera l'objet de tout 
 un chapitre (\Cref{chap-repfreq}).
 
-Le~\cref{tab-sin_deph} rappel la terminologie associé au déphasage entre 
+Le~\cref{tab-sin_deph} rappelle la terminologie associée au déphasage entre 
 deux signaux sinuso\"idaux. 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{\ldots en sortie}
@@ -714,7 +700,7 @@ deux signaux sinuso\"idaux.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Exponentielle décroissante}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Signaux usuels!exponentielle décroissante}
+\index{Signaux usuels!exponentielle decroissante@exponentielle décroissante}
 La fonction exponentielle décroissante $s(t)$ est telle que :
 \[
     s(t)=e^{-at}\cdot u(t)
@@ -735,7 +721,7 @@ diverge pour $a<0$.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Sinuso\"ide amortie}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Signaux usuels!sinuso\"ide amortie}
+\index{Signaux usuels!sinusoide amortie@sinuso\"ide amortie}
 La fonction sinuso\"idale amortie $s(t)$ est la fonction telle que :
 \[
     s(t)=Ae^{-at}\sin{(\omega t +\phi)}\cdot u(t)
@@ -823,7 +809,7 @@ d'une sinuso\"ide.
 \label{subsec:decomp_usuels}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Décomposition d'un signal}
+\index{Decomposition d'un signal@Décomposition d'un signal}
 La fonction obtenue par le produit d'une fonction quelconque 
 par la fonction échelon unitaire $u(t)$ est une fonction causale.
 %-------------------------------------------------------------------------------
@@ -859,7 +845,7 @@ $e_2(t)$ pour $t>2$.
 En utilisant la propriété des fonctions échelon unitaire retardé, la fonction 
 $e(t)$ peut être décomposé en une simple somme de fonctions usuels:
 \[
-    e(t)=e_1(t)\left(u(t)-u(t-1)\right) + e_2(t)\left(u(t-1)-u(t-2))\right)
+    e(t)=e_1(t)\left(u(t)-u(t-1)\right) + e_2(t)\left(u(t-1)-u(t-2)\right)
 \]
 en regroupant les termes on obtient alors:
 \[
@@ -885,7 +871,7 @@ l'entrée et la sortie d'un système linéaire.
     \centering
     \includegraphics[width=\linewidth]{Pierre-Simon-Laplace_2}
     \caption*{\index{Laplace, Pierre-Simon}\textbf{Pierre-Simon, marquis 
-             de Laplace}, (1745-1827) mathématicien, astronome, physicien 
+             de Laplace}, (1749-1827) mathématicien, astronome, physicien 
              et homme politique français. (Paris, musée d'Orsay)}
 \end{marginfigure}
 %-------------------------------------------------------------------------------
@@ -903,14 +889,16 @@ l'entrée et la sortie d'un système linéaire.
 \subsection{Définition}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Transformée de Laplace}
+\index{Transformee de Laplace@Transformée de Laplace}
 La~\gls{tl}, notée $\mathscr{L}$, d'un signal causal $s$ 
 fonction d'une variable réelle $t$, est la fonction $S$ 
 de la variable complexe $p$, définie par :
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
-S(p)=\laplace{s(t)}=\int_{0}^{+\infty} e^{-pt}s(t)\dd{t}.\label{eq-lap}
+S(p)=\laplace{s(t)}=\int_{0^-}^{+\infty} e^{-pt}s(t)\dd{t}.\label{eq-lap}
 \end{bequation}
+La borne inférieure $0^-$ indique que l'intégrale prend en compte ce qui se 
+passe en $t=0$, en particulier une impulsion de Dirac.
 %-------------------------------------------------------------------------------
 On dit également que \textbf{$S(p)$ est l'image dans le domaine de 
 Laplace de la fonction $s(t)$ définie dans le domaine temporel.}
@@ -929,7 +917,7 @@ en déduit $s(t)$ par la transformation inverse
 Il existe une forme analytique de la transformée inverse basée sur
 la formule de Mellin-Fourier\cite{Ostertag}:
 \[
-    s(t)=\laplacei{S(p)}=\int_{c-j\infty}^{c+j\infty} e^{pt}S(p)\dd{p}
+    s(t)=\laplacei{S(p)}=\dfrac{1}{2\pi j}\int_{c-j\infty}^{c+j\infty} e^{pt}S(p)\dd{p}
 \]
 L'intégration de celle-ci est difficile à mettre en œuvre\footnote{
 Il existe différentes méthodes numériques de transformée de Laplace 
@@ -948,7 +936,7 @@ se placer dans un cas usuel (\cref{annexe-DES}).
 \subsection{Propriétés}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-Nous allons ici uniquement présenter les principales propriétés de la TL, 
+Nous allons ici uniquement présenter les principales propriétés de la~\gls{tl}, 
 on se rapportera à nouveau à l'\cref{annexe-lap} pour 
 une liste exhaustive de ces propriétés.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -972,7 +960,8 @@ Soit $s(t-\tau)u(t-\tau)$, un signal $s(t)$ causal présentant un retard $\tau$.
     \laplace{s(t-\tau)}=\int_{0}^{+\infty} e^{-pt}s(t-\tau)\dd{t}
 \]
 en appliquant le changement de variable $t'=t-\tau$, on obtient $t=t'+\tau$ 
-et $\dd{t}=\dd{t}$
+et $\dd{t}=\dd{t'}$. Le signal étant causal ($s(t')=0$ pour $t'<0$), la 
+borne $-\tau$ se ramène à 0 :
 \[
 \laplace{s(t-\tau)}
 =\int_{-\tau}^{+\infty} e^{-p(t'+\tau)}s(t')\dd{t'}
@@ -1062,13 +1051,15 @@ par intégration par parties,
     \laplace{v(t)}&=\left[-\dfrac{1}{p}v(t)e^{-pt}\right]_0^{+\infty}
                           -\int_{0}^{+\infty}
                           -\dfrac{1}{p}e^{-pt}s(t)\dd{t} \\
-    &=\dfrac{1}{p}\int_{0}^{+\infty} e^{-pt}s(t)\dd{t}+\dfrac{s(0)}{p}
+    &=\dfrac{1}{p}\int_{0}^{+\infty} e^{-pt}s(t)\dd{t}
 \end{align*}
+puisque le terme entre crochets est nul ($v(0)=0$ et $e^{-pt}\to0$ 
+lorsque $t\to+\infty$)
 %-------------------------------------------------------------------------------
 ou encore
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
-    \laplace{\int_{0}^{t}s(\tau)\dd{\tau}}=\dfrac{S(p)}{p}+\dfrac{s(0)}{p}
+    \laplace{\int_{0}^{t}s(\tau)\dd{\tau}}=\dfrac{S(p)}{p}
 \end{bequation}
 %-------------------------------------------------------------------------------
 Remarquons alors que \textbf{intégrer dans le domaine temporel consiste à 
@@ -1076,30 +1067,33 @@ diviser par $p$ dans le domaine de Laplace.}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Théorème de la valeur initiale}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Théorème!de la valeur initiale}
+\index{Theoreme@Théorème!de la valeur initiale}
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
-    s(0)=\lim\limits_{p\rightarrow+\infty} p S(p)\qquad \forall S(p)
+    s(0^+)=\lim\limits_{p\rightarrow+\infty} p S(p)
 \end{bequation}
 %-------------------------------------------------------------------------------
-où $s(0)$ est la valeur d'un signal $s(t)$ pour $t=0$.
+où $s(0^+)$ est la valeur d'un signal $s(t)$ juste après $t=0$, pour 
+$S(p)$ strictement propre (degré du numérateur inférieur à celui du 
+dénominateur).
 Ce théorème est utilisé pour déterminer la valeur initiale
 dans le domaine temporelle d'un signal dont on connaît 
 uniquement la transformée de Laplace.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Théorème de la valeur finale}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Théorème!de la valeur finale}
+\index{Theoreme@Théorème!de la valeur finale}
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
     s(\infty)=\lim\limits_{p\rightarrow0} p S(p)
 \end{bequation}
 %-------------------------------------------------------------------------------
 où $s(\infty)$ est la valeur d'un signal $s(t)$ pour $t\to\infty$.
-Ce théorème n'est valable que si $s(\infty)$ est définie. Ou comme on le 
-dira plus tard si le signal est stable.
+Ce théorème n'est valable que si $s(\infty)$ est définie, c'est-à-dire si 
+tous les pôles de $pS(p)$ sont à partie réelle strictement négative (ou, 
+comme on le dira plus tard, si le signal est stable).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\paragraph{Transformée de Laplace d'un produit de convolution}
+\paragraph{Transformée de Laplace d'un produit de convolution}\index{Produit de convolution}\index{Transformee de Laplace@Transformée de Laplace!d'un produit de convolution}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Le produit de convolution de deux signaux $h(t)$ et $e(t)$ que l'on 
 note $(h*e)(t)$ est défini par :
@@ -1127,12 +1121,12 @@ au paragraphe~\ref{sec-signaux_usuels}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Transformée d'une impulsion de Dirac}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Transformée de Laplace!d'une impulsion de Dirac}
+\index{Transformee de Laplace@Transformée de Laplace!d'une impulsion de Dirac}
 Par simple application des définitions 
 de la~\gls{tl} et de l'impulsion de Dirac, la transformée d'une 
 impulsion de Dirac $\delta(t)$ s'écrit:
 \[
-    \laplace{\delta(t)}=\int_{0}^{+\infty} e^{-pt}\,\delta(t)\dd{t}=1
+    \laplace{\delta(t)}=\int_{0^-}^{+\infty} e^{-pt}\,\delta(t)\dd{t}=1
 \]
 ou encore
 %-------------------------------------------------------------------------------
@@ -1143,7 +1137,7 @@ ou encore
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Transformée d'un échelon-unité}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Transformée de Laplace!d'un échelon-unité}
+\index{Transformee de Laplace@Transformée de Laplace!d'un echelon-unite@d'un échelon-unité}
 La transformée de Laplace d'un signal échelon-unité  s'écrit : 
 \[
 \laplace{u(t)}=\int_{0}^{+\infty}e^{-pt}\,u(t)\dd{t}
@@ -1160,7 +1154,7 @@ Dans le cas de la forme généralisée, il suffit de multiplier par une constant
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Transformée d'une rampe}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Transformée de Laplace!d'une rampe}
+\index{Transformee de Laplace@Transformée de Laplace!d'une rampe}
 La transformée de Laplace d'un signal rampe s'écrit :
 \[
 \laplace{r(t)}=\int_{0}^{+\infty} e^{-pt}r(t)\dd{t}
@@ -1194,7 +1188,7 @@ cubique\fg\ldots) :
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Transformée d'une exponentielle décroissante}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Transformée de Laplace!d'une exponentielle décroissante}
+\index{Transformee de Laplace@Transformée de Laplace!d'une exponentielle decroissante@d'une exponentielle décroissante}
 La transformée de Laplace d'une exponentielle décroissante s'écrit :
 \[
 \laplace{e^{-at}u(t)}=\int_{0}^{+\infty} e^{-pt}e^{-at}\dd{t}
@@ -1211,7 +1205,7 @@ Nous aurions pu utiliser la propriété du retard en $p$
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Transformée d'un sinus}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Transformée de Laplace!d'un sinus}
+\index{Transformee de Laplace@Transformée de Laplace!d'un sinus}
 La transformée de Laplace de la fonction sinus s'écrit :
 %-------------------------------------------------------------------------------
 \begin{align*}
@@ -1232,14 +1226,14 @@ ou encore
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Transformée d'un cosinus}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Transformée de Laplace!d'un cosinus}
+\index{Transformee de Laplace@Transformée de Laplace!d'un cosinus}
 La transformée de Laplace de la fonction cosinus s'écrit :
 %-------------------------------------------------------------------------------
 \begin{align*}
 \laplace{\cos{\omega t}\cdot u(t)}&=\int_{0}^{+\infty}e^{-pt}
 \dfrac{e^{\jw t}+e^{-\jw t}}{2}\dd{t}\\
 &=\dfrac{1}{2}\int_{0}^{+\infty}e^{-(p-\jw)t}\dd{t} + 
-\dfrac{1}{2j}\int_{0}^{+\infty}e^{-(p+\jw)t}\dd{t} \\
+\dfrac{1}{2}\int_{0}^{+\infty}e^{-(p+\jw)t}\dd{t} \\
 &=\dfrac{1}{2}\left( \dfrac{1}{p-\jw}+\dfrac{1}{p+\jw}\right)\\
 &=\dfrac{p}{p^2+\omega^2}
 \end{align*}
@@ -1302,8 +1296,8 @@ d'entrée et $a_i,b_i\in\mathbb{R}$. L'équation est dite d'ordre $n$.
 \end{marginfigure}
 %-------------------------------------------------------------------------------
 Sous cette forme, cette équation différentielle constitue ce que l'on 
-nomme \textbf{la loi temporelle} du système. Sans perte de généralité, on ne 
-considérera dans un premier temps que les systèmes pour lesquels toutes les 
+nomme \textbf{la loi temporelle} du système. Dans un premier temps, on ne 
+considérera que les systèmes pour lesquels toutes les 
 \textbf{conditions initiales sont nulles}, appelées également les conditions 
 d'Heaviside
 \newpage
@@ -1324,7 +1318,7 @@ La résolution algébrique de cette équation est simplement donnée par :
 \end{bequation}
 %-------------------------------------------------------------------------------
 La solution dans le domaine temporelle $s(t)$ de l'équation différentielle 
-est alors simplement obtenue par transformée de Laplace inverse de $S(p)$.
+est alors simplement obtenue par transformée de Laplace inverse\index{Transformee de Laplace inverse@Transformée de Laplace inverse} de $S(p)$.
 
 Cette méthode, résumée par l'organigramme de la~\cref{fig-laplace_schema}, 
 est appliqué à un exemple complet au paragraphe suivant.
@@ -1348,9 +1342,9 @@ avec pour conditions initiales :
 \end{align*}
 %-------------------------------------------------------------------------------
 Nous allons résoudre cette équation par deux méthodes différentes: 
-\textbf{la méthode direct de résolution d'équations différentielles avec 
+\textbf{la méthode directe de résolution d'équations différentielles avec 
 second membre}, et par l'\textbf{application de la transformée de Laplace}.
-Nous pourrons observer que l'application de la TL pour la résolution
+Nous pourrons observer que l'application de la~\gls{tl} pour la résolution
 des équations différentielles est une méthode plus systématique qui 
 s'affranchit de la forme particulière de l'équation différentielle 
 à laquelle on a à faire. Nous verrons que la transformée de Laplace devient 
@@ -1359,7 +1353,7 @@ totalement indispensable pour la caractérisation d'un \gls{slci}.
 \input{re/newgeometry}
 \captionsetup{width=0.9\linewidth,labelfont=bf}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\paragraph{Résolution par la méthode direct}
+\paragraph{Résolution par la méthode directe}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 L'équation caractéristique associée à cette équation différentielle est 
 donnée par 
@@ -1413,7 +1407,7 @@ initiales. Le graphe de la solution est également présenté
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Résolution par application de la transformée de Laplace}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Transformée de Laplace! résolution d'équation différentielle}
+\index{Transformee de Laplace@Transformée de Laplace!resolution d'equation differentielle@résolution d'équation différentielle}
 La transformée de Laplace est linéaire. Il nous est alors possible
 de l'appliquer aux différents termes de l'équation 
 différentielle~(\ref{eq-diff1}) séparément.
@@ -1441,10 +1435,10 @@ forme de la réponse $S(p)$ dans le domaine de Laplace.
 %-------------------------------------------------------------------------------
 \begin{align*}
     S(p)\left(p^2+2p+1\right)+p&=\dfrac{1}{p} \\
-    %S(p)\left(p+1\right)^2 &= \dfrac{1-p^2}{p}\\
     S(p)&= \dfrac{1-p^2}{p\left(p+1\right)^2}
 \end{align*}
 %-------------------------------------------------------------------------------
+Pour revenir dans le domaine temporel à l'aide du tableau des transformées 
 de Laplace usuels, nous allons décomposer cette
 fraction rationnelle en éléments simples (\Cref{annexe-DES}).
 \[
@@ -1472,7 +1466,7 @@ La réponse $S(p)$ se décompose donc de la façon suivante en éléments simple
 \]
 Il est maintenant plus aisé d'appliquer la transformation de Laplace inverse, 
 en utilisant le tableau des transformées de Laplace usuels 
-(cf. lignes 3 et 7 du tableau de l'\Cref{annexe-lap}) pour obtenir la 
+(cf. \cref{lap-echelon,lap-exp} du tableau de l'\Cref{annexe-lap}) pour obtenir la 
 réponse temporelle $s(t)$. Notamment,
 \[
     \laplacei{\dfrac{1}{p}}=1
@@ -1504,7 +1498,7 @@ de transfert qui réalise ce lien.
 \subsection{Définition}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Fonction de Transfert}
+\index{Fonction de transfert}
 La fonction de transfert $H(p)$ d'un système est donnée par le rapport de la 
 sortie $S(p)$ et l'entrée $E(p)$ dans le domaine de Laplace. 
 %-------------------------------------------------------------------------------
@@ -1529,9 +1523,6 @@ par le schéma-bloc suivant :
     \includegraphics[width=0.4\textwidth]{sb_bloc_FT-chap_slci.pdf}
 \end{center}
 %-------------------------------------------------------------------------------
-%Cette relation entre la sortie et l'entrée du système dans le domaine de 
-%Laplace provient directement de la relation temporelle associée à l'équation 
-%différentielle du phénomène physique mis en jeu.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Lien entre fonction de transfert et réponse impulsionnelle}
@@ -1555,7 +1546,6 @@ dans le cas de l'équation~\ref{eq-she},
     s(t)=\laplacei{S(p)}=\laplacei{H(p)E(p)}
     =\int_{-\infty}^{+\infty}h(t-\tau)e(\tau)\dd{\tau}
 \]
-%\newpage
 ou encore,
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
@@ -1587,8 +1577,6 @@ permet de faire apparaître les intégrateurs purs du système. La forme
 factorisée utilise les racines de la fraction rationnelle définissant la 
 fonction de transfert. Pour montrer l'équivalence de ces représentations 
 nous allons les construire à partir de la forme générale de l'\cref{eq-ftgen}.
-%et de la connaissance des racines de polynômes de la fraction rationnelle 
-%définissant la fonction de transfert.
 
 Une fonction de transfert peut être vue comme le fraction de deux polynômes 
 (formellement une fraction rationnelle) : un polynôme au numérateur $N(p)$ 
@@ -1597,8 +1585,8 @@ et un polynôme au dénominateur $D(p)$.
     H(p)=\dfrac{N(p)}{D(p)}
 \]
 Ces polynômes possèdent des racines dans $\mathbb{C}$. Les 
-\textbf{racines de $N(p)$ sont dits les zéros de $H(p)$} et 
-les \textbf{racines de $D(p)$ sont dits les pôles de $H(p)$}.
+\textbf{racines de $N(p)$ sont dits les zéros de $H(p)$}\index{Zero@Zéro} et 
+les \textbf{racines de $D(p)$ sont dits les pôles de $H(p)$}\index{Pole@Pôle}.
 Il en vient qu'une fonction de transfert possède $m$ zéros et $n$ pôles.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Exemple}
@@ -1628,7 +1616,7 @@ et ne possède pas de zéro.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Forme canonique de la fonction de transfert}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Fonction de Transfert! forme canonique}
+\index{Fonction de transfert!forme canonique}
 Développons les sommes de l'\cref{eq-ftgen},
 \[
     H(p)=\dfrac{b_0+b_1p+b_2p^2+\ldots+b_mp^m}{a_0+a_1p+a_2p^2+\ldots+a_np^n}.
@@ -1666,8 +1654,8 @@ système de classe $\alpha\ge0$ sous la forme,
     \label{eq-ftcan} 
 \end{bequation}
 %-------------------------------------------------------------------------------
-où $K_\alpha=\dfrac{b_0}{a_\alpha}$ est \textbf{le gain statique}, 
-$\alpha$ est \textbf{la classe du système} et les coefficients de la forme 
+où (pour $b_0\neq0$) $K_\alpha=\dfrac{b_0}{a_\alpha}$ est \textbf{le gain} du système, appelé \textbf{gain statique}\index{Gain statique} pour $\alpha=0$, 
+$\alpha$ est \textbf{la classe du système}\index{Classe d'un systeme@Classe d'un système} et les coefficients de la forme 
 canonique $a'_i$ et $b'_i$ sont déterminés à partir des coefficients 
 de l'équation différentielle régissant le système\footnote{Pour simplifier 
 la notation, les primes des coefficients de la forme canonique peuvent 
@@ -1706,15 +1694,15 @@ où le gain statique $K=$1.25.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Forme factorisée de la fonction de transfert}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Fonction de Transfert! forme factorisée}
+\index{Fonction de transfert!forme factorisee@forme factorisée}
 Soient les pôles $p_i$ avec $i\in[1,n]$ et les zéros $z_j$ 
 avec $j\in[1,m]$ de la fonction de transfert $H(p)$. 
 Il est alors possible de factoriser par les pôles et les zéros pour 
 écrire la fonction de transfert sous la forme:
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
-    H(p)=k\cdot\dfrac{\prod\limits_{j=0}^{m}(p-z_j)}
-                     {\prod\limits_{i=0}^{n}(p-p_i)},
+    H(p)=k\cdot\dfrac{\prod\limits_{j=1}^{m}(p-z_j)}
+                     {\prod\limits_{i=1}^{n}(p-p_i)},
 \end{bequation}
 %-------------------------------------------------------------------------------
 avec $k=\dfrac{b_m}{a_n}$. On remarquera que cette constante $k$ 
@@ -1746,7 +1734,7 @@ La fonction de transfert possède un zéro ($z_1=-2$) et deux pôles
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Carte des pôles et zéros d'une fonction de transfert}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Fonction de Transfert!carte des pôles et zéros}
+\index{Fonction de transfert!carte des poles et zeros@carte des pôles et zéros}
 Il est également possible de représenter une fonction de transfert 
 graphiquement à l'aide d'une carte des pôles et des zéros dans le plan complexe 
 (les racines d'un polynôme pouvant être complexes). Dans ce type 
@@ -1758,7 +1746,7 @@ lieu d'Evans
 \begin{marginfigure}
     \centering
     \includegraphics[width=\linewidth]{WalterEvans.eps} 
-    \caption*{\textbf{Walter Richard Evans}, (1920-1999),ingénieur, 
+    \caption*{\index{Evans, Walter}\textbf{Walter Richard Evans}, (1920-1999),ingénieur, 
               automaticien américain. Il développa la méthode graphique, 
               qui porte son nom, permettant d'étudier les pôles des 
               systèmes asservis.}
@@ -1785,7 +1773,7 @@ La forme factorisée de $H(p)$ est donc
 La~\cref{fig-carte} présente la carte des pôles de cette fonction de transfert.
 %-------------------------------------------------------------------------------
 \begin{figure}[!h]
-    \center
+    \centering
     \includegraphics[width=0.8\textwidth]{carte-chap_slci.pdf}
     \caption{Exemple d'une carte de pôles et zéros associés à la 
              fonction de transfert~\Cref{eq-ft_carte}\label{fig-carte}}
@@ -1793,87 +1781,6 @@ La~\cref{fig-carte} présente la carte des pôles de cette fonction de transfert
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\subsection{Notion de pôles dominants}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%Soient $p_1,\ldots,p_n$ les pôles d'un système stable\footnote{À partir 
-%des résultats obtenus dans ce chapitre il est déjà clair que la stabilité
-%d'un système dépend également des pôles de sa fonction de transfert}.
-%Le pôle $p_i$ est dit dominant si la valeur absolue
-%de sa partie réelle est largement plus petite que celle de tout autre pôles 
-%du système\footnote{Dans la pratique un rapport de 5 est 
-%suffisant pour considérer une domination d'un pôle sur les autres}
-%-------------------------------------------------------------------------------
-%\begin{bequation}[ams align]
-%	\big|\Re{p_i}\big| \ll \big|\Re{p_j}\big|\;\; \forall j\neq i
-%\end{bequation}
-%-------------------------------------------------------------------------------
-%Pour observer l'influence d'un pôle dominant sur 
-%la réponse temporelle d'un système linéaire, nous
-%nous allons l'illustrer par l'étude d'une fonction 
-%de transfert du second ordre en régime apériodique.
-%Une telle fonction de transfert est équivalente à deux
-%systèmes du premier ordre en série.
-
-%Prenons l'exemple de la fonction de transfert définie par  
-%\[
-%       H(p)=\dfrac{5}{(p+1)(5p+1)}
-%\]
-%et de décomposition en éléments simples telle que :
-%\[
-%       H(p)=\dfrac{A}{p+1}+\dfrac{B}{5p+1}
-%\]
-%Par identification on peut écrire $H(p)$ en fonction de
-%deux fonctions de transferts $H_1(p)$ et $H_2(p)$ tel que :
-%-------------------------------------------------------------------------------
-%\begin{align*}
-%	H(p)&=H_1(p)-H_2(p)\\
-%	H_1(p)&=\dfrac{6.25}{5p+1}\\
-%	H_2(p)&=\dfrac{1.25}{p+1}
-%\end{align*}
-%-------------------------------------------------------------------------------
-%Par définition, le pôle dominant est donné par $H_1(p)$.
-%Pour observer son effet traçons les réponses indicielles 
-%de ces trois fonctions de transfert.
-%-------------------------------------------------------------------------------
-%\begin{figure}[!h]
-%    \centering
-%    \input{tikz/pole_dominant-chap_slci.tex}
-%    \caption{}
-%\end{figure}
-%-------------------------------------------------------------------------------
-%-------------------------------------------------------------------------------
-%Exercice
-%La même approche appliquée pour la fonction cosinus, nous donne :
-%-------------------------------------------------------------------------------
-%\begin{bequation}[ams align]
-%    \laplace{\cos{\omega t}\cdot u(t)}=\dfrac{p}{p^2+\omega^2}
-%\end{bequation}
-%-------------------------------------------------------------------------------
-%Exercice
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\paragraph{Transformée d'une sinuso\"ide amortie}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%La transformée de Laplace d'un signal sinuso\"idal amortie s'écrit :
-%-------------------------------------------------------------------------------
-%\begin{align*}
-%\laplace{e^{-at}\sin{\omega t}\cdot u(t)}&=\int_{0}^{+\infty}e^{-pt}e^{-at}
-%\dfrac{e^{\jw t}-e^{-\jw t}}{2j}\dd{t}\\
-%&=\dfrac{1}{2j}\int_{0}^{+\infty}e^{-((p+a)-\jw)t}\dd{t} - 
-%\dfrac{1}{2j}\int_{0}^{+\infty}e^{-((p+a)+\jw)t}\dd{t} \\
-%&=\dfrac{1}{2j}\left( \dfrac{1}{(p+a)-\jw}-\dfrac{1}{(p+a)+\jw}\right)\\
-%&=\dfrac{\omega}{(p+a)^2+\omega^2}
-%\end{align*}
-%-------------------------------------------------------------------------------
-%ou encore
-%-------------------------------------------------------------------------------
-%\begin{bequation}[ams align]
-%    \laplace{e^{-at}\sin{\omega t}\cdot u(t)}=\dfrac{\omega}{(p+a)^2+\omega^2}
-%\end{bequation}
-%-------------------------------------------------------------------------------
-%Remarquons que pour cette transformée, nous aurions pu faire usage
-%de la propriété du théorème de l'amortissement (cf. propriétés du paragraphe 
-%précédent).
 \newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

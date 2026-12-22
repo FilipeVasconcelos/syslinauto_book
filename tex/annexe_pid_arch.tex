@@ -14,7 +14,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Pour élaborer un correcteur Proportionnel Intégral Dérivé (PID), il suffit
-de construire un correcteur avec les propritétés des trois correcteurs 
+de construire un correcteur avec les propriétés des trois correcteurs 
 élémentaires P, I et D comme brique de base. Il existe trois façon d'agencer
 ces blocs de base pour élaborer un correcteur PID:
 %-------------------------------------------------------------------------------
@@ -27,7 +27,7 @@ ces blocs de base pour élaborer un correcteur PID:
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{parallèle}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Correcteur!Proportionnel Intégral Dérivé (PID)! parallèle}
+\index{Correcteur!Proportionnel Integral Derive (PID)@Proportionnel Intégral Dérivé (PID)!parallele@parallèle}
 Un PID en parallèle est la structure du correcteur la plus évidente, en effet
 on combine directement la commande de
 %-------------------------------------------------------------------------------
@@ -49,7 +49,7 @@ l'écart
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{série}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Correcteur! Proportionnel Intégral Dérivé (PID)! série}
+\index{Correcteur!Proportionnel Integral Derive (PID)@Proportionnel Intégral Dérivé (PID)!serie@série}
 %-------------------------------------------------------------------------------
 \begin{center}
     \includegraphics[width=0.8\textwidth]{pid_serie_annexe_pid.pdf}
@@ -72,7 +72,7 @@ l'écart
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{mixte}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Correcteur!Proportionnel Intégral Dérivé (PID)! mixte}
+\index{Correcteur!Proportionnel Integral Derive (PID)@Proportionnel Intégral Dérivé (PID)!mixte}
 %-------------------------------------------------------------------------------
 \begin{center}
     \includegraphics[width=0.7\textwidth]{pid_mixte_annexe_pid.pdf}
@@ -88,8 +88,11 @@ l'écart
                                             +\tau_d^{(3)}p\right)
 \end{bequation}
 %-------------------------------------------------------------------------------
-Les trois structures du correcteur PID précédentes sont équivalentes, 
-les paramètres $k_p,\tau_i,\tau_d$ n'auront simplement pas les mêmes valeurs.
+Les trois structures du correcteur PID précédentes sont équivalentes 
+lorsque les relations de passage ci-dessous existent : les paramètres 
+$k_p,\tau_i,\tau_d$ n'auront simplement pas les mêmes valeurs. La structure 
+série ne permet cependant d'obtenir que des zéros réels (voir les conditions 
+sous les racines carrées).
 Il est possible d'exprimer des relations de passage entre ces trois structures :
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{3$\Rightarrow$ 1 et 1$\Rightarrow$ 3}
@@ -138,9 +141,11 @@ k_p^{(2)}=
     \tau_d^{(3)}=\dfrac{\tau_i^{(2)}\tau_d^{(2)}}{\tau_i^{(2)}+\tau_d^{(2)}}
 \end{cases}
 \begin{cases}
-    k_p^{(2)}=k_p^{(3)}\left(
-              1+\dfrac{\tau_d^{(3)}}{\tau_i^{(3)}}\right)\\[1.0em]
-    \tau_i^{(2)}=\tau_i^{(3)}+\tau_d^{(3)}\\[1.0em]
-    \tau_d^{(2)}=\dfrac{\tau_i^{(3)}\tau_d^{(3)}}{\tau_i^{(3)}+\tau_d^{(3)}}
+    \tau_i^{(2)}=\dfrac{\tau_i^{(3)}}{2}\left(1+\sqrt{1-4\dfrac{\tau_d^{(3)}}{\tau_i^{(3)}}}\right)\\[1.2em]
+    \tau_d^{(2)}=\dfrac{\tau_i^{(3)}}{2}\left(1-\sqrt{1-4\dfrac{\tau_d^{(3)}}{\tau_i^{(3)}}}\right)\\[1.2em]
+    k_p^{(2)}=k_p^{(3)}\dfrac{\tau_i^{(2)}}{\tau_i^{(3)}}
 \end{cases}
 \]
+Les paramètres $\tau_i^{(2)}$ et $\tau_d^{(2)}$ sont les racines de 
+$x^2-\tau_i^{(3)}x+\tau_i^{(3)}\tau_d^{(3)}=0$ : le passage de la structure 
+mixte à la structure série n'est possible que si $\tau_i^{(3)}\geq4\tau_d^{(3)}$.

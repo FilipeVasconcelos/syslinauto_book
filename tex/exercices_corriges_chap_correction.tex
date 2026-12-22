@@ -28,7 +28,7 @@ fonction de transfert.
     \includegraphics[width=0.75\textwidth]{bode_BONC.eps}
     \caption{Diagramme de Bode de la boucle ouverte non corrigée. 
              On a représenté le gain et la phase à la pulsation de coupure 
-             $\omega_{\SI{0}{\dB}}$ du système non corrigée.}
+             $\omega_{0\text{dB}}$ du système non corrigée.}
 \end{figure}
 %-------------------------------------------------------------------------------
 Comme attendu le déphasage est nulle à basse fréquence (BF) et de 
@@ -37,12 +37,12 @@ degré 3 au dénominateur). De même la pente du gain est nulle à BF et
 de \SI{-40}{\dB\per\dec}.
 %Q2
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\question{\textbf{Déterminer la pulsation $\omega_{\SI{0}{\dB}}$, telle que le 
+\question{\textbf{Déterminer la pulsation $\omega_{0\text{dB}}$, telle que le 
           gain de la fonction de transfert en boucle ouverte soit 
           égale à \SI{0}{\dB}}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 D'après le diagramme de Bode précédent, on mesure graphiquement une pulsation
-$\omega_{\SI{0}{\dB}}=\SI{2.383}{\radian\per\second}$.
+$\omega_{0\text{dB}}=\SI{2.383}{\radian\per\second}$.
 Par le calcul, on déterminer cette valeur comme la pulsation qui donne un 
 module de la fonction de transfert en boucle ouverte complexe égal à 1.
 On cherche donc $\omega$ tel que :
@@ -167,14 +167,14 @@ On mesure $\arg{H(j\omega_0)}=\SI{-162.8}{\degreeSI}$ :
 %Q6
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{\textbf{À partir des relations suivantes, déterminer les paramètres 
-$(\alpha,\tau_d,K_d)$ du correcteur à avance de phase}}
+$(a,\tau_d,K_d)$ du correcteur à avance de phase}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 On a alors :
 %-------------------------------------------------------------------------------
 \begin{align*}
-    \alpha&=\dfrac{1+\sin\phi_d}{1-\sin\phi_d}=5.239 \\
-    \tau_d&=\dfrac{1}{\omega_0\sqrt\alpha}=\SI{0.109}{\second}\\
-       K_d&=\dfrac{G_d}{\sqrt\alpha}=1.298
+    a&=\dfrac{1+\sin\phi_d}{1-\sin\phi_d}=5.239 \\
+    \tau_d&=\dfrac{1}{\omega_0\sqrt{a}}=\SI{0.109}{\second}\\
+       K_d&=\dfrac{G_d}{\sqrt{a}}=1.298
 \end{align*}
 %-------------------------------------------------------------------------------
 %Q7
@@ -213,7 +213,7 @@ On vérifie bien que la marge de phase $M_\phi$ est égale à \SI{60}{\degreeSI}
 On souhaite maintenant rendre le système précis à l'aide de l'effet intégral
 Cependant, on veut également garantir de nouveau une marge de phase $M_\phi$ de 
 \SI{60}{\degree}. Pour maintenir le système stable, il faut donc centrer le 
-correcteur PI à une pulsation $\omega_0<\omega_{\SI{0}{\dB}}$
+correcteur PI à une pulsation $\omega_0<\omega_{0\text{dB}}$
 %Q9
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{\textbf{Déterminer l'intervalle des pulsations pour laquelle 
@@ -357,7 +357,7 @@ On a alors pour les paramètres des correcteurs :
     \item[AP] 
 %-------------------------------------------------------------------------------
         \begin{align*}
-            \alpha&=22.89\\
+            a&=22.89\\
             \tau_d&=\SI{0.052}{\second}\\
             K_d&=0.209
         \end{align*}
