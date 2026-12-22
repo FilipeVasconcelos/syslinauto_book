@@ -28,8 +28,10 @@
         \addplot[ultra thick,col1,domain=0:10] {0};
         \draw[line width=1pt,col1,dashed] (axis cs:10,0) -- (axis cs:10,-90);
         \draw[line width=1pt,col1,dashed] (axis cs:30,0) -- (axis cs:30,-90);
-        \addplot[thick,col4,domain=0.0001:40,samples=256] {-45.0*exp(-((x-20)*(x-20))/30)};
-        \draw[line width=1pt,col4,dashed] (axis cs:0,-45) node[left] {$\phi_m$} -- (axis cs:20,-45);
+        \addplot[thick,col4,domain=0.0001:40,samples=256]
+        {-45.0*exp(-((x-20)*(x-20))/30)};
+        \draw[line width=1pt,col4,dashed] (axis cs:0,-45) node[left] {$\phi_m$}
+        -- (axis cs:20,-45);
         \draw[line width=1pt,col4,dashed] 
         (axis cs:20,0)  node[above] {$\omega_m$}  -- 
         (axis cs:20,-45) node[xshift=0em,below] 

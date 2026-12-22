@@ -18,7 +18,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Dans ce chapitre, nous allons établir la forme de la réponse d'un \gls{slci}~à 
-une entrée sinuso\"idale, dite \textbf{réponse harmonique}\index{Reponse harmonique@Réponse harmonique} en régime permanent.
+une entrée sinuso\"idale, dite \textbf{réponse harmonique}\index{Reponse
+harmonique@Réponse harmonique} en régime permanent.
 Nous présenterons ensuite en détail les différentes représentations graphiques 
 qui constitueront l'\textbf{analyse fréquentielle} de cette réponse harmonique.
 Nous verrons en fin de chapitre une étude analytique du transitoire 
@@ -45,7 +46,8 @@ est de la forme :
 \[
 S(p)=H(p)E(p)
 \]
-où $E(p)$ est la transformée de Laplace d'un sinus (cf. \cref{lap-sin} du tableau de 
+où $E(p)$ est la transformée de Laplace d'un sinus (cf. \cref{lap-sin} du
+tableau de 
 l'\cref{annexe-lap}), on obtient alors :
 \[
 S(p)=H(p)\dfrac{E_0\omega}{p^2+\omega^2}
@@ -145,7 +147,8 @@ nous la noterons donc $\phi(\omega)$ par la suite.
 \subsection{Réponse harmonique dans le domaine temporel}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Systeme du premier ordre@Système du premier ordre!reponse harmonique dans le domaine temporel@réponse harmonique dans le domaine temporel}
+\index{Systeme du premier ordre@Système du premier ordre!reponse harmonique dans
+le domaine temporel@réponse harmonique dans le domaine temporel}
 Considérons un \gls{slci}~défini par une fonction de transfert $H(p)$ du 
 premier ordre (\Cref{eq-ft1er}) de forme canonique:
 \[
@@ -263,7 +266,8 @@ d'un système quelconque en fonction de la fréquence d'excitation en entrée.
 Il se compose de deux graphiques :
 %-------------------------------------------------------------------------------
 \begin{itemize}
-    \item[i)] le tracé du gain en décibel\index{Decibel@Décibel} en fonction de la pulsation $\omega$:
+    \item[i)] le tracé du gain en décibel\index{Decibel@Décibel} en fonction de
+    la pulsation $\omega$:
 %-------------------------------------------------------------------------------
         \begin{bequation}[ams align] 
             G_{dB}(\omega)=20\log{G(\omega)}=20\log{|H(\jw)|} 
@@ -443,7 +447,8 @@ usuels :
           asymptotique pour $\omega\rightarrow 0$ et 
           $\omega\rightarrow +\infty$.
     \item[vi)] Tracer le diagramme de Bode \textbf{réel} et le diagramme 
-          de Bode \textbf{asymptotique}\index{Diagramme!de Bode!asymptotique} sur un graphe semi-logarithmique.
+          de Bode \textbf{asymptotique}\index{Diagramme!de Bode!asymptotique}
+          sur un graphe semi-logarithmique.
 \end{itemize}
 %-------------------------------------------------------------------------------
 \newpage
@@ -636,7 +641,8 @@ $\omega_c=\frac{1}{\tau}$ qui délimite ces deux domaines.
 \`A cette fréquence, le gain en décibel est de $G_{dB}(\omega_c)=20\log{K}-3$ 
 et la phase $\phi(\omega_c)=-\arctan{(1)}=-\frac{\pi}{4}$.
 Le gain de -3dB est la valeur approximative de $20\log{\sqrt{2}}$, communément
-utilisée pour définir la \textbf{fréquence de coupure}\index{Pulsation de coupure}.
+utilisée pour définir la \textbf{fréquence de coupure}\index{Pulsation de
+coupure}.
 
 \`A basse fréquence, c'est à dire lorsque $\tau\omega\ll1$ ou 
 encore $\omega\ll\omega_c$, le gain et la phase se comportent comme, 
@@ -764,7 +770,8 @@ $\omega\gg\omega_{c2}$
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align*]
-    G_{dB}(\omega)&\sim20\log{K_1K_2}-20\log{\dfrac{\omega^2}{\omega_{c1}\omega_{c2}}}\\
+    G_{dB}(\omega)&\sim20\log{K_1K_2}-20\log{
+        \dfrac{\omega^2}{\omega_{c1}\omega_{c2}}}\\
     \phi(\omega)&\sim-180\degreeSI
 \end{bequation}
 %-------------------------------------------------------------------------------
@@ -919,7 +926,9 @@ taux d'amortissement est
     \xi<\dfrac{\sqrt{2}}{2}
 \end{bequation}
 %-------------------------------------------------------------------------------
-La \textbf{pulsation de résonance}\index{Pulsation de resonance@Pulsation de résonance}\index{Phenomene de resonance@Phénomène de résonance!pulsation de resonance@pulsation de résonance} est donc définie par : 
+La \textbf{pulsation de résonance}\index{Pulsation de resonance@Pulsation de
+résonance}\index{Phenomene de resonance@Phénomène de résonance!pulsation de
+resonance@pulsation de résonance} est donc définie par : 
 %-------------------------------------------------------------------------------
 \begin{bequation}[ams align]
     \omega_r=\omega_0\sqrt{1-2\xi^2}.
@@ -929,7 +938,8 @@ La valeur du gain maximal est obtenue à la pulsation de résonance,
 \[
 G(\omega_r)=\dfrac{K}{2\xi\sqrt{1-\xi^2}},
 \]
-ce qui permet de définir le \textbf{facteur de surtension}\index{Facteur de surtension} $Q$ qui est le 
+ce qui permet de définir le \textbf{facteur de surtension}\index{Facteur de
+surtension} $Q$ qui est le 
 rapport entre le maximum atteint par le gain et la valeur de l'asymptote 
 à basse fréquence, d'où 
 %-------------------------------------------------------------------------------
@@ -1331,7 +1341,8 @@ Les parties réel et imaginaire de cette fonction de transfert sont données par
 \end{align*}
 %-------------------------------------------------------------------------------
 La \cref{fig-nyquist_2nd_1} présente les tracés des lieux de Nyquist 
-pour deux valeurs de $\xi$. On observe que ces lieux passent du demi-plan $\Re>0$ au demi-plan 
+pour deux valeurs de $\xi$. On observe que ces lieux passent du demi-plan
+$\Re>0$ au demi-plan 
 $\Re<0$ en coupant l'axe imaginaire en $-jK/(2\xi)$ pour $\omega=\omega_0$.
 Pour des valeurs de $\xi<\dfrac{\sqrt{2}}{2}$, on observe un renflement, sur 
 la partie droite du lieu de Nyquist, dû à l'augmentation
@@ -1342,7 +1353,8 @@ du module $|H(\jw)|$ (c.-à-d. du gain) associée au phénomène de résonance.
     \includegraphics[width=0.47\textwidth]{nyquist_2nd_1-chap_repfreq.pdf}
     \includegraphics[width=0.47\textwidth]{nyquist_2nd_3-chap_repfreq.pdf}
     \caption{Diagramme de Nyquist d'un système du second ordre 
-             (avec $K=1$, $\omega_0=1$ et (gauche) $\xi=0.6$ (droite) $\xi=0.4$). 
+             (avec $K=1$, $\omega_0=1$ et (gauche) $\xi=0.6$ (droite)
+             $\xi=0.4$). 
              Le lieu de Nyquist est situé dans le demi-plan des parties 
              imaginaires négatives.\label{fig-nyquist_2nd_1}}
 \end{figure}

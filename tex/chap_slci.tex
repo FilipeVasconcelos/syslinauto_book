@@ -274,7 +274,8 @@ avec $n,m,c,\in\mathbb{N}$, $s(t)$ le signal de sortie, $e(t)$ le signal
 d'entrée et $a_i,b_i\in\mathbb{R}$ sont des coefficients constants. 
 
 Le degré de dérivation de la sortie $n$ le plus grand est appelé \textbf{ordre}.
-On parlera alors de \textbf{l'ordre du système}\index{Ordre d'un systeme@Ordre d'un système} $n$. Le paramètre $c$ qui 
+On parlera alors de \textbf{l'ordre du système}\index{Ordre d'un systeme@Ordre
+d'un système} $n$. Le paramètre $c$ qui 
 correspond au degré de dérivation le plus petit de la sortie est appelé la
 \textbf{classe du système}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -381,7 +382,8 @@ de la sollicitation ou de la réponse d'un système.}
 
 Les signaux continus (à temps continu) sont modélisés mathématiquement par 
 des fonctions de la variable réelle $t$, pas nécessairement continues 
-(l'échelon ne l'est pas en $t=0$). Formellement, par une fonction $s$ telle que :
+(l'échelon ne l'est pas en $t=0$). Formellement, par une fonction $s$ telle que
+:
 %-------------------------------------------------------------------------------
 \begin{align*}
 s : \mathbb{R}&\rightarrow\mathbb{R} \\  
@@ -918,7 +920,8 @@ en déduit $s(t)$ par la transformation inverse
 Il existe une forme analytique de la transformée inverse basée sur
 la formule de Mellin-Fourier\cite{Ostertag}:
 \[
-    s(t)=\laplacei{S(p)}=\dfrac{1}{2\pi j}\int_{c-j\infty}^{c+j\infty} e^{pt}S(p)\dd{p}
+    s(t)=\laplacei{S(p)}=\dfrac{1}{2\pi j}\int_{c-j\infty}^{c+j\infty}
+    e^{pt}S(p)\dd{p}
 \]
 L'intégration de celle-ci est difficile à mettre en œuvre\footnote{
 Il existe différentes méthodes numériques de transformée de Laplace 
@@ -1095,7 +1098,9 @@ Ce théorème n'est valable que si $s(\infty)$ est définie, c'est-à-dire si
 tous les pôles de $pS(p)$ sont à partie réelle strictement négative (ou, 
 comme on le dira plus tard, si le signal est stable).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\paragraph{Transformée de Laplace d'un produit de convolution}\index{Produit de convolution}\index{Transformee de Laplace@Transformée de Laplace!d'un produit de convolution}
+\paragraph{Transformée de Laplace d'un produit de convolution}\index{Produit de
+convolution}\index{Transformee de Laplace@Transformée de Laplace!d'un produit de
+convolution}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Le produit de convolution de deux signaux $h(t)$ et $e(t)$ que l'on 
 note $(h*e)(t)$ est défini par :
@@ -1139,7 +1144,8 @@ ou encore
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Transformée d'un échelon-unité}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Transformee de Laplace@Transformée de Laplace!d'un echelon-unite@d'un échelon-unité}
+\index{Transformee de Laplace@Transformée de Laplace!d'un echelon-unite@d'un
+échelon-unité}
 La transformée de Laplace d'un signal échelon-unité  s'écrit : 
 \[
 \laplace{u(t)}=\int_{0}^{+\infty}e^{-pt}\,u(t)\dd{t}
@@ -1190,7 +1196,8 @@ cubique\fg\ldots) :
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Transformée d'une exponentielle décroissante}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Transformee de Laplace@Transformée de Laplace!d'une exponentielle decroissante@d'une exponentielle décroissante}
+\index{Transformee de Laplace@Transformée de Laplace!d'une exponentielle
+decroissante@d'une exponentielle décroissante}
 La transformée de Laplace d'une exponentielle décroissante s'écrit :
 \[
 \laplace{e^{-at}u(t)}=\int_{0}^{+\infty} e^{-pt}e^{-at}\dd{t}
@@ -1320,7 +1327,9 @@ La résolution algébrique de cette équation est simplement donnée par :
 \end{bequation}
 %-------------------------------------------------------------------------------
 La solution dans le domaine temporelle $s(t)$ de l'équation différentielle 
-est alors simplement obtenue par transformée de Laplace inverse\index{Transformee de Laplace inverse@Transformée de Laplace inverse} de $S(p)$.
+est alors simplement obtenue par transformée de Laplace
+inverse\index{Transformee de Laplace inverse@Transformée de Laplace inverse} de
+$S(p)$.
 
 Cette méthode, résumée par l'organigramme de la~\cref{fig-laplace_schema}, 
 est appliqué à un exemple complet au paragraphe suivant.
@@ -1409,7 +1418,8 @@ initiales. Le graphe de la solution est également présenté
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{Résolution par application de la transformée de Laplace}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Transformee de Laplace@Transformée de Laplace!resolution d'equation differentielle@résolution d'équation différentielle}
+\index{Transformee de Laplace@Transformée de Laplace!resolution d'equation
+differentielle@résolution d'équation différentielle}
 La transformée de Laplace est linéaire. Il nous est alors possible
 de l'appliquer aux différents termes de l'équation 
 différentielle~(\ref{eq-diff1}) séparément.
@@ -1468,7 +1478,8 @@ La réponse $S(p)$ se décompose donc de la façon suivante en éléments simple
 \]
 Il est maintenant plus aisé d'appliquer la transformation de Laplace inverse, 
 en utilisant le tableau des transformées de Laplace usuels 
-(cf. \cref{lap-echelon,lap-exp} du tableau de l'\Cref{annexe-lap}) pour obtenir la 
+(cf. \cref{lap-echelon,lap-exp} du tableau de l'\Cref{annexe-lap}) pour obtenir
+la 
 réponse temporelle $s(t)$. Notamment,
 \[
     \laplacei{\dfrac{1}{p}}=1
@@ -1656,8 +1667,10 @@ système de classe $\alpha\ge0$ sous la forme,
     \label{eq-ftcan} 
 \end{bequation}
 %-------------------------------------------------------------------------------
-où (pour $b_0\neq0$) $K_\alpha=\dfrac{b_0}{a_\alpha}$ est \textbf{le gain} du système, appelé \textbf{gain statique}\index{Gain statique} pour $\alpha=0$, 
-$\alpha$ est \textbf{la classe du système}\index{Classe d'un systeme@Classe d'un système} et les coefficients de la forme 
+où (pour $b_0\neq0$) $K_\alpha=\dfrac{b_0}{a_\alpha}$ est \textbf{le gain} du
+système, appelé \textbf{gain statique}\index{Gain statique} pour $\alpha=0$, 
+$\alpha$ est \textbf{la classe du système}\index{Classe d'un systeme@Classe d'un
+système} et les coefficients de la forme 
 canonique $a'_i$ et $b'_i$ sont déterminés à partir des coefficients 
 de l'équation différentielle régissant le système\footnote{Pour simplifier 
 la notation, les primes des coefficients de la forme canonique peuvent 
@@ -1748,7 +1761,8 @@ lieu d'Evans
 \begin{marginfigure}
     \centering
     \includegraphics[width=\linewidth]{WalterEvans.eps} 
-    \caption*{\index{Evans, Walter}\textbf{Walter Richard Evans}, (1920-1999),ingénieur, 
+    \caption*{\index{Evans, Walter}\textbf{Walter Richard Evans},
+    (1920-1999),ingénieur, 
               automaticien américain. Il développa la méthode graphique, 
               qui porte son nom, permettant d'étudier les pôles des 
               systèmes asservis.}
