@@ -1,37 +1,18 @@
 #!/bin/bash
-GRE='\033[0;32m'
-RED='\033[0;31m'
-NOC='\033[0m'
-EXCLUDES=(
-    "avantpropos.tex"
-)
-for file in $1/*.tex
-do
-    # Ignore les fichiers exclus
-    base=$(basename "$file")
-
-    # Vérifie si le fichier est dans la liste d'exclusion
-    skip=false
-    for exclude in "${EXCLUDES[@]}"
-    do
-        if [ "$base" = "$exclude" ]; then
-            echo $exclude excluded
-            skip=true
-            break
-        fi
-    done
-
-    $skip && continue
-
-    check1=$(bin/check_tikz ${file})
-    if [ ! -z "${check1}" ]
-    then 
-        echo -e "you should check for tikzpicture inside the code in ${RED}$file${NOC}"
-        echo    "create a specific tikz file"
-        echo "... and rerun this script to be sure"
-        bin/check_tikz $file
-        exit 1
-    fi
+# Usage : bin/check_tikz_all <dossier>   (à lancer depuis la racine)
+# Une figure TikZ doit être un document standalone de tikz/, compilé dans
+# figtikz/ et incluse avec \includegraphics.
+GRE='\033[0;32m'; RED='\033[0;31m'; NOC='\033[0m'
+EXCLUDES=(avantpropos.tex)
+files=()
+for file in "$1"/*.tex; do
+    [[ " ${EXCLUDES[*]} " == *" $(basename "$file") "* ]] && continue
+    files+=("$file")
 done
-echo -e "${GRE}no tikzpicture found in $1/*.tex${NOC}"
-exit 0
+out=$(bin/check_tikz "${files[@]}" | grep "begin{tikzpicture}")
+if [ -n "$out" ]; then
+    echo "$out"
+    echo -e "${RED}tikzpicture dans $1/*.tex : créer une figure dans tikz/${NOC}"
+    exit 1
+fi
+echo -e "${GRE}aucun tikzpicture dans $1/*.tex (exclus : ${EXCLUDES[*]})${NOC}"

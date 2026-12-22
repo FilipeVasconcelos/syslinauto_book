@@ -1,20 +1,17 @@
 #!/bin/bash
-GRE='\033[0;32m'
-RED='\033[0;31m'
-NOC='\033[0m'
-for file in tex/*.tex
-do
-    echo ${file}
-    check1=$(bin/check_sep $file |grep "#nombre de séparateurs %%%"|awk '{print $(NF)}')
-    check2=$(bin/check_sep $file |grep "#nombre de séparateurs ---"|awk '{print $(NF)}')
-    check3=$(bin/check_sep $file |grep "problème"|awk '{print $(NF)}')
-    if [ ${check1} -ne 0 ] || [ ${check2} -ne 0 ] || [ ! -z "${check3}" ]
-    then 
-        echo -e "you should check for separators errors in ${RED}$file${NOC}"
-        echo "... and rerun this script to be sure"
-        bin/check_sep $file
-        exit 1
+# Usage : bin/check_sep_all   (à lancer depuis la racine) ; vérifie tex/*.tex
+GRE='\033[0;32m'; RED='\033[0;31m'; NOC='\033[0m'
+status=0
+for file in tex/*.tex; do
+    out=$(bin/check_sep "$file")
+    n1=$(echo "$out" | grep "#nombre de séparateurs %%%" | awk '{print $NF}')
+    n2=$(echo "$out" | grep "#nombre de séparateurs ---" | awk '{print $NF}')
+    pb=$(echo "$out" | grep "problème")
+    if [ "$n1" -ne 0 ] || [ "$n2" -ne 0 ] || [ -n "$pb" ]; then
+        echo -e "${RED}$file${NOC}"
+        echo "$out" | grep -v "^#nombre de séparateurs .* 0$\|^---\|^Traitement\|^check nombre"
+        status=1
     fi
 done
-echo -e "${GRE}no separators errors found in tex/*.tex${NOC}"
-exit 0
+[ $status -eq 0 ] && echo -e "${GRE}séparateurs corrects dans tex/*.tex${NOC}"
+exit $status
