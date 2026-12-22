@@ -1,0 +1,46 @@
+\documentclass[tikz,border=3pt,12pt]{standalone}
+% 12pt et largeur du texte du livre : la figure est incluse à sa taille
+\usepackage{amsmath,amssymb}
+\input{preamble/tikz}
+\input{preamble/fmv}
+\setlength{\textwidth}{441pt}
+
+\begin{document}
+
+%nyquit
+\begin{tikzpicture}
+\begin{axis}[
+            axis x line=center,
+            axis y line=center,
+            xlabel style={below right},
+            ylabel style={left},
+            x tick label style={above},
+            y tick label style={right},
+            width=0.6\textwidth,
+            xlabel={$\Re{H_{BO}(\jw)}$},
+            ylabel={$\Im{H_{BO}(\jw)}$},
+            xmin=-1.1, xmax=1.1,
+            ymin=-1.1, ymax=1.1,
+            clip =false]
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% K=1
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        \pgfmathsetmacro{\k}{1.0}
+         \addplot[domain=0:0.5,samples=100,col3,thick,-{Latex[length=3mm]}] 
+         ({\k*((1-x^2)^2-5*x^2)/(((1-x^2)^2+6.25*x^2)*((1-x^2)^2+4*x^2))}, 
+         {-\k*(x*(1-x^2)*4.5)  /(((1-x^2)^2+6.25*x^2)*((1-x^2)^2+4*x^2))});
+         \addplot[domain=0.4:2,samples=100,col3,thick] 
+         ({\k*((1-x^2)^2-5*x^2)/(((1-x^2)^2+6.25*x^2)*((1-x^2)^2+4*x^2))}, 
+         {-\k*(x*(1-x^2)*4.5)  /(((1-x^2)^2+6.25*x^2)*((1-x^2)^2+4*x^2))});
+         \addplot[domain=1.9:10,samples=100,col3,thick] 
+         ({\k*((1-x^2)^2-5*x^2)/(((1-x^2)^2+6.25*x^2)*((1-x^2)^2+4*x^2))}, 
+         {-\k*(x*(1-x^2)*4.5)  /(((1-x^2)^2+6.25*x^2)*((1-x^2)^2+4*x^2))});
+        \node[col3] at (axis cs: 1,-1) {$K=1$};
+        \draw[draw=none,fill=col3]
+        (axis cs:-0.20,0) circle (2pt) node[above] {I};
+        \draw[draw=none,fill=col1]
+        (axis cs:-1,0)    circle (2pt) node[below,col1] {PC};
+    \end{axis}
+\end{tikzpicture}
+
+\end{document}
