@@ -8,13 +8,74 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\emph{transformée de Laplace d'une fonction périodique et $f(t)$ de 
-période $T$} :
-\[
-        F(p) = \dfrac{F_0(p)}{1-e^{-Tp}}
-\]
+% Peigne de Dirac (la lettre cyrillique "cha" demanderait une police T2A)
+\newcommand{\peigne}{\mathrm{I\mkern-3mu I\mkern-3mu I}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Transformée de Laplace d'un signal périodique}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\index{Transformee de Laplace@Transformée de Laplace!d'un signal periodique@d'un signal périodique}
+La transformée de Laplace d'un signal causal $f(t)$, périodique de 
+période $T$ pour $t\geq0$, s'écrit :
+%-------------------------------------------------------------------------------
+\begin{bequation}[ams align]
+    F(p) = \dfrac{F_0(p)}{1-e^{-pT}}\label{eq-lap_periodique}
+\end{bequation}
+%-------------------------------------------------------------------------------
 où $F_0(p)$ est la transformée de Laplace du motif $f_0(t)$ égal à 
-$f(t)$ sur le segment $[0,T]$ et nul partout ailleurs.
+$f(t)$ sur l'intervalle $[0,T[$ et nul partout ailleurs.
+
+Pour démontrer cette relation, on introduit le 
+\textbf{peigne de Dirac}\index{Peigne de Dirac}, noté $\peigne_T(t)$, 
+constitué d'une infinité d'impulsions de Dirac espacées d'une période $T$. 
+Le signal étant causal, on ne conserve que les impulsions telles que 
+$t\geq0$\footnote{Le peigne de Dirac est usuellement défini par une somme sur 
+tous les entiers relatifs $k\in\mathbb{Z}$. Le signal obtenu est alors 
+périodique sur $\mathbb{R}$ tout entier.} :
+\[
+    \peigne_T(t)=\sum_{k=0}^{+\infty}\delta(t-kT)
+\]
+Le produit de convolution du motif $f_0(t)$ par une impulsion de Dirac 
+retardée de $kT$ s'écrit :
+\[
+    (f_0*\delta_{kT})(t)
+    =\int_{-\infty}^{+\infty}f_0(t-\tau)\delta(\tau-kT)\dd{\tau}
+    =f_0(t-kT)
+\]
+où $\delta_{kT}(t)=\delta(t-kT)$. Autrement dit, \textbf{le produit de 
+convolution par une impulsion de Dirac retardée consiste à retarder le motif.}
+Le signal périodique, qui est la somme des motifs retardés de $kT$, est donc 
+le produit de convolution du motif par le peigne de Dirac :
+\[
+    f(t)=\sum_{k=0}^{+\infty}f_0(t-kT)=(f_0*\peigne_T)(t)
+\]
+La transformée de Laplace transforme le produit de convolution en un simple 
+produit (\cref{annexe-lap}), on obtient alors :
+\[
+    F(p)=F_0(p)\,\laplace{\peigne_T(t)}
+\]
+Il reste à déterminer la transformée de Laplace du peigne de Dirac. 
+Par linéarité et en appliquant le théorème du retard en $t$ à chacune des 
+impulsions, avec $\laplace{\delta(t)}=1$ :
+\[
+    \laplace{\peigne_T(t)}=\sum_{k=0}^{+\infty}\laplace{\delta(t-kT)}
+    =\sum_{k=0}^{+\infty}e^{-kpT}
+    =\sum_{k=0}^{+\infty}\left(e^{-pT}\right)^k
+\]
+On reconnaît dans cette dernière expression une série géométrique de premier 
+terme 1 et de raison $e^{-pT}$. Celle-ci converge si $|e^{-pT}|<1$, 
+c'est-à-dire lorsque la partie réelle de $p$ est strictement positive, et sa 
+somme est :
+\[
+    \laplace{\peigne_T(t)}=\dfrac{1}{1-e^{-pT}}
+\]
+En multipliant par la transformée du motif $F_0(p)$, on retrouve bien 
+l'\cref{eq-lap_periodique}. 
+Remarquons alors que \textbf{rendre périodique un motif dans le domaine 
+temporel consiste à diviser par $1-e^{-pT}$ dans le domaine de Laplace.}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -22,13 +83,225 @@ $f(t)$ sur le segment $[0,T]$ et nul partout ailleurs.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\index{Serie de Fourier@Série de Fourier}
+Un signal $f(t)$ périodique de période $T$ peut s'écrire comme la somme de sa 
+valeur moyenne et d'une infinité de signaux sinusoïdaux dont les pulsations 
+sont des multiples de la pulsation $\omega_1=2\pi/T$. C'est la 
+\textbf{série de Fourier} du signal\footnote{Cette décomposition est valable 
+pour les signaux rencontrés en automatique, continus et dérivables par morceaux.
+Lorsque le signal présente une discontinuité, la série prend la valeur 
+moyenne des limites à gauche et à droite.} :
+%-------------------------------------------------------------------------------
+\begin{bequation}[ams align]
+    f(t)=\dfrac{C_0}{2}+\sum_{n=1}^{+\infty}|C_n|
+         \cos{(n\omega_1 t+\phi_n)}\label{eq-serie_fourier}
+\end{bequation}
+%-------------------------------------------------------------------------------
+avec $C_n$ le coefficient de Fourier complexe, de module $|C_n|$ et 
+d'argument $\phi_n$, tel que :
+%-------------------------------------------------------------------------------
+\begin{bequation}[ams align]
+    C_n=\dfrac{2}{T}\int_0^T f(t)e^{-jn\omega_1 t}\dd{t}
+    \label{eq-coeff_fourier}
+\end{bequation}
+%-------------------------------------------------------------------------------
+Le terme $C_0/2$ est la valeur moyenne du signal. Le terme de 
+pulsation $\omega_1$ est appelé le \textbf{fondamental} et les termes de 
+pulsation $n\omega_1$, avec $n\geq2$, sont les 
+\textbf{harmoniques}\index{Harmonique} de rang $n$.
+
+En écrivant le cosinus sous sa forme exponentielle (\cref{annexe-NC}), et en 
+remarquant que $C_{-n}=\overline{C_n}$ pour un signal réel, on obtient la forme 
+complexe de la série de Fourier :
 \[
-    e(t)= \dfrac{|C_0|}{2}+\sum\limits_{n=1}^n |C_n|\cos{n\omega_1 t+\phi_n}
+    f(t)=\dfrac{1}{2}\sum_{n=-\infty}^{+\infty}C_n e^{jn\omega_1 t}
 \]
-Avec $C_n$ le coefficient de Fourier complexe tel que :
+Dans le cas d'un signal causal, ces relations restent valables pour $t>0$. 
+Il suffit de multiplier la série par l'échelon-unité $u(t)$.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Lien avec la transformée de Laplace du motif}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Le motif $f_0(t)$ étant nul en dehors de l'intervalle $[0,T[$, sa transformée 
+de Laplace s'écrit :
 \[
-    C_n=\dfrac{2}{T}\int\limits_0^T e(t)e^{-jn\omega_1 t}\dd{t}
+    F_0(p)=\int_0^T f(t)e^{-pt}\dd{t}
 \]
+En comparant avec l'\cref{eq-coeff_fourier}, on reconnaît la même intégrale 
+évaluée en $p=jn\omega_1$, on obtient donc :
+%-------------------------------------------------------------------------------
+\begin{bequation}[ams align]
+    C_n=\dfrac{2}{T}F_0(jn\omega_1)\label{eq-coeff_motif}
+\end{bequation}
+%-------------------------------------------------------------------------------
+\textbf{La transformée de Laplace du motif contient donc tous les coefficients 
+de Fourier du signal périodique.} Il n'est pas nécessaire de calculer une 
+nouvelle intégrale.
+
+Les pulsations $n\omega_1$ apparaissent également dans 
+l'\cref{eq-lap_periodique}. En effet, le dénominateur $1-e^{-pT}$ s'annule 
+lorsque $pT=2j\pi n$, c'est-à-dire pour $p=jn\omega_1$ avec $n\in\mathbb{Z}$. 
+Les pôles de $F(p)$ sont donc situés sur l'axe des imaginaires purs, comme pour 
+un signal sinusoïdal. La transformée de Laplace de la forme complexe de la 
+série de Fourier, avec $\laplace{e^{jn\omega_1 t}u(t)}=\dfrac{1}{p-jn\omega_1}$,
+donne la décomposition en éléments simples de $F(p)$ :
+\[
+    F(p)=\dfrac{1}{2}\sum_{n=-\infty}^{+\infty}\dfrac{C_n}{p-jn\omega_1}
+\]
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section[Réponse à une entrée périodique]
+{Réponse d'un SLCI à une entrée périodique}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Soit un \gls{slci}~stable de fonction de transfert $H(p)$ auquel on applique 
+en entrée le signal périodique causal $f(t)$. La sortie s'écrit dans le domaine 
+de Laplace :
+\[
+    S(p)=H(p)F(p)
+\]
+Comme dans le cas d'une entrée sinusoïdale (\cref{chap-repfreq}), les pôles de 
+$H(p)$ donnent lieu au régime transitoire, qui s'éteint puisque le système est 
+stable, alors que les pôles $jn\omega_1$ de l'entrée donnent lieu au régime 
+permanent. En régime permanent, la décomposition de $S(p)$ en éléments simples 
+s'écrit :
+\[
+    S(p)=\dfrac{1}{2}\sum_{n=-\infty}^{+\infty}
+         \dfrac{C_nH(jn\omega_1)}{p-jn\omega_1}
+\]
+La transformée de Laplace inverse permet d'obtenir la réponse temporelle. En 
+regroupant les termes conjugués $n$ et $-n$, on obtient :
+%-------------------------------------------------------------------------------
+\begin{bequation}[ams align]
+    s(t)=\dfrac{C_0}{2}H(0)+\sum_{n=1}^{+\infty}|C_n|\,G(n\omega_1)
+         \cos{\big(n\omega_1 t+\phi_n+\phi(n\omega_1)\big)}
+         \label{eq-rep_periodique}
+\end{bequation}
+%-------------------------------------------------------------------------------
+où $G(\omega)=|H(\jw)|$ et $\phi(\omega)=\arg{H(\jw)}$ sont le gain et la phase 
+de la réponse harmonique. Cette relation généralise l'\cref{eq-rh} : 
+\textbf{en régime permanent, la réponse à une entrée périodique est un signal 
+périodique de même période, dont chaque harmonique est amplifiée et déphasée 
+selon la réponse harmonique du système.} La valeur moyenne est, quant à elle, 
+multipliée par le gain statique $H(0)$.
+
+Le diagramme de Bode du système permet alors de déterminer les harmoniques qui 
+sont transmises et celles qui sont atténuées. Remarquons également qu'un 
+système du second ordre peu amorti peut entrer en résonance avec une harmonique 
+du signal, même lorsque la pulsation $\omega_1$ est éloignée de la pulsation de 
+résonance.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section[Exemple du signal créneau]
+{Exemple : signal créneau et système du premier ordre}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\paragraph{Série de Fourier du signal créneau}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Considérons un signal créneau causal $f(t)$ de période $T$ dont le motif vaut 
+$E_0$ sur la première demi-période et 0 sur la seconde. Le motif est la 
+différence de deux échelons, $f_0(t)=E_0u(t)-E_0u(t-T/2)$, sa transformée de 
+Laplace est donc :
+\[
+    F_0(p)=\dfrac{E_0}{p}\left(1-e^{-p\frac{T}{2}}\right)
+\]
+D'après l'\cref{eq-lap_periodique}, et en remarquant que 
+$1-e^{-pT}=\left(1-e^{-p\frac{T}{2}}\right)\left(1+e^{-p\frac{T}{2}}\right)$, 
+la transformée du signal créneau s'écrit :
+\[
+    F(p)=\dfrac{E_0}{p\left(1+e^{-p\frac{T}{2}}\right)}
+\]
+Les coefficients de Fourier sont donnés par l'\cref{eq-coeff_motif}. Avec 
+$\omega_1T=2\pi$ et $e^{-jn\pi}=(-1)^n$, on obtient pour $n\geq1$ :
+\[
+    C_n=\dfrac{2}{T}\dfrac{E_0}{jn\omega_1}\left(1-e^{-jn\pi}\right)
+       =\dfrac{E_0}{jn\pi}\big(1-(-1)^n\big)
+       =\begin{dcases}
+            \dfrac{2E_0}{jn\pi}&\quad\text{pour $n$ impair}\\
+            0&\quad\text{pour $n$ pair}
+        \end{dcases}
+\]
+et $C_0=2F_0(0)/T=E_0$ en prenant la limite $p\to0$. Les coefficients 
+non nuls ont pour module $2E_0/(n\pi)$ et pour argument $-\pi/2$, la série de Fourier du signal créneau est donc :
+\[
+    f(t)=\dfrac{E_0}{2}+\sum_{n\text{ impair}}\dfrac{2E_0}{n\pi}
+         \sin{(n\omega_1 t)}
+\]
+La~\cref{fig-fourier_creneau} présente cette série limitée à ses premiers 
+termes.
+%-------------------------------------------------------------------------------
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.8\textwidth]
+    {fourier_creneau-annexe_seriefourier.pdf}
+    \caption{(bleu) Signal créneau et sa série de Fourier limitée (vert) au 
+             fondamental et (rouge) à l'harmonique de rang 9.
+             \label{fig-fourier_creneau}}
+\end{figure}
+%-------------------------------------------------------------------------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\paragraph{Réponse d'un système du premier ordre}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+On applique ce signal à un système du premier ordre de gain statique $K$ et de 
+constante de temps $\tau$, initialement au repos :
+\[
+    H(p)=\dfrac{K}{1+\tau p}
+\]
+Le gain et la phase de la réponse harmonique (\cref{chap-repfreq}), évalués en 
+$n\omega_1$, donnent d'après l'\cref{eq-rep_periodique} le régime permanent :
+\[
+    s_\infty(t)=\dfrac{KE_0}{2}+\sum_{n\text{ impair}}
+        \dfrac{2KE_0}{n\pi\sqrt{1+(n\omega_1\tau)^2}}
+        \sin{\big(n\omega_1 t-\arctan{(n\omega_1\tau)}\big)}
+\]
+Le régime transitoire est dû au pôle $p=-1/\tau$ de $H(p)$. Le 
+coefficient associé dans la décomposition en éléments simples s'obtient par 
+évaluation :
+\[
+    A=\left(p+\dfrac{1}{\tau}\right)H(p)F(p)\bigg|_{p=-\frac{1}{\tau}}
+     =\dfrac{K}{\tau}F\left(-\dfrac{1}{\tau}\right)
+     =-\dfrac{KE_0}{1+e^{\frac{T}{2\tau}}}
+\]
+La réponse complète du système est donc :
+\[
+    s(t)=s_\infty(t)-\dfrac{KE_0}{1+e^{\frac{T}{2\tau}}}e^{-\frac{t}{\tau}}
+\]
+La~\cref{fig-fourier_reponse} présente cette réponse pour deux valeurs du 
+produit $\omega_1\tau$, qui compare la pulsation du fondamental à la pulsation 
+de coupure $1/\tau$ du système :
+%-------------------------------------------------------------------------------
+\begin{itemize}
+    \item pour $\omega_1\tau\ll1$, les premières harmoniques sont transmises 
+    sans atténuation. La sortie suit le signal créneau, seuls les fronts, qui 
+    dépendent des harmoniques de rang élevé, sont adoucis ;
+    \item pour $\omega_1\tau\gg1$, toutes les harmoniques sont atténuées. La 
+    sortie se réduit à la valeur moyenne $KE_0/2$ à laquelle s'ajoute 
+    une faible ondulation, dont l'amplitude est approchée par celle du 
+    fondamental $2KE_0/(\pi\omega_1\tau)$.
+\end{itemize}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\textwidth]
+    {fourier_reponse_1er-annexe_seriefourier.pdf}
+    \caption{Réponse d'un système du premier ordre à un signal créneau pour 
+             (gauche) $\omega_1\tau=0.3$ et (droite) $\omega_1\tau=6$. (bleu) signal 
+             créneau multiplié par $K$, (rouge) réponse complète et (vert) 
+             régime permanent.\label{fig-fourier_reponse}}
+\end{figure}
+%-------------------------------------------------------------------------------
+Ce dernier cas est celui de la commande d'un moteur à courant continu par 
+modulation de largeur d'impulsion (MLI). La période du signal est choisie 
+suffisamment petite devant la constante de temps du moteur pour que celui-ci ne 
+soit sensible qu'à la valeur moyenne de la tension d'alimentation.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

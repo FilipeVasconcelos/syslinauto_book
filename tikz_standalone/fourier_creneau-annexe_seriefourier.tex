@@ -1,0 +1,34 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\input{preamble/tikz}
+\begin{document}
+\begin{tikzpicture}
+    \begin{axis}[
+        grid=none,
+        height=5cm,
+        width=12cm,
+        axis x line=center,
+        axis y line=center,
+        xmin=-0.2,
+        xmax=2.7,
+        ymin=-0.25,
+        ymax=1.4,
+        xlabel={$t$},
+        ylabel={$f(t)$},
+        xlabel style={below right},
+        ylabel style={left},
+        ytick={0.5,1},
+        yticklabels={$\frac{E_0}{2}$,$E_0$},
+        xtick={0.5,1,2},
+        xticklabels={$\frac{T}{2}$,$T$,$2T$}]
+        \addplot[very thick,col1] coordinates
+            {(-0.2,0) (0,0) (0,1) (0.5,1) (0.5,0) (1,0) (1,1) (1.5,1)
+             (1.5,0) (2,0) (2,1) (2.5,1) (2.5,0) (2.7,0)};
+        \addplot[thick,col3,domain=0:2.7,samples=201]
+            {0.5+2/pi*sin(360*x)};
+        \addplot[thick,col4,domain=0:2.7,samples=601]
+            {0.5+2/pi*(sin(360*x)+sin(3*360*x)/3+sin(5*360*x)/5
+                      +sin(7*360*x)/7+sin(9*360*x)/9)};
+    \end{axis}
+\end{tikzpicture}
+\end{document}
