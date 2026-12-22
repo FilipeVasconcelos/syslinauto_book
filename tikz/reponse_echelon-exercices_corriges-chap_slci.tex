@@ -1,0 +1,35 @@
+\documentclass[tikz,border=3pt,12pt]{standalone}
+% 12pt et largeur du texte du livre : la figure est incluse à sa taille
+\usepackage{amsmath,amssymb}
+\input{preamble/tikz}
+\input{preamble/fmv}
+\setlength{\textwidth}{441pt}
+
+\begin{document}
+
+\begin{tikzpicture}
+    \begin{axis}[
+    scaled y ticks = false,
+    height=5cm,
+    width=9cm,
+    axis x line=center,
+    axis y line=center,
+    xmin=-0.5,
+    xmax=5,
+    ymin=-0.01,
+    ymax=0.04,
+    xlabel={$t$},
+    ylabel={$s(t)$},
+    xlabel style={below right},
+    ylabel style={left},
+    yticklabels={0,$\dfrac{3}{100}KE_0$},
+    ytick={0,0.03},
+    y tick label style={anchor=east}
+    ]
+
+    \addplot [very thick,color=blue,domain=0:10, samples=501]
+    {3/100-29/891*exp(-x)+1/405*exp(-10*x)+7/89100*exp(-100*x)};
+    \end{axis}
+\end{tikzpicture}
+
+\end{document}

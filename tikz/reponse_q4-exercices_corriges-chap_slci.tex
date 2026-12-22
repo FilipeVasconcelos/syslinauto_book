@@ -1,0 +1,37 @@
+\documentclass[tikz,border=3pt,12pt]{standalone}
+% 12pt et largeur du texte du livre : la figure est incluse à sa taille
+\usepackage{amsmath,amssymb}
+\input{preamble/tikz}
+\input{preamble/fmv}
+\setlength{\textwidth}{441pt}
+
+\begin{document}
+
+\begin{tikzpicture}
+    \begin{axis}[
+    scaled y ticks = false,
+    height=5cm,
+    width=9cm,
+    axis x line=center,
+    axis y line=center,
+    xmin=-0.5,
+    xmax=20.0,
+    ymin=0.0,
+    ymax=1.5,
+    xlabel={$t$},
+    ylabel={$s(t)$},
+    xlabel style={below right},
+    ylabel style={left},
+    yticklabels={0,$s(\infty)=1$},
+    xticklabels={0,4,8,12,16},
+    ytick={0,1.0},
+    xtick={0,4,8,12,16},
+    y tick label style={anchor=east}
+    ]
+    \addplot [very thick,color=blue,domain=0:20, samples=201]
+    {1-exp(-x/2)*cos(sqrt(3)/2*x)-(1/sqrt(3))*exp(-x/2)*sin(sqrt(3)/2*x)};
+    \addplot [very thick,color=black,domain=0:20, samples=11]{1};
+    \end{axis}
+\end{tikzpicture}
+
+\end{document}

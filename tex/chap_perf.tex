@@ -18,7 +18,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Les performances qui vont nous intéresser dans 
-ce chapitre sont la \textbf{précision}\index{Precision@Précision} et la \textbf{rapidité}\index{Rapidite@Rapidité}.
+ce chapitre sont la \textbf{précision}\index{Precision@Précision} et la
+\textbf{rapidité}\index{Rapidite@Rapidité}.
 Après avoir défini formellement ces performances en boucle ouverte, 
 nous allons déterminer l'effet de l'asservissement sur chacune de 
 ces performances. \textbf{Dans les deux cas, nous allons observer que 
@@ -52,11 +53,14 @@ On distingue deux cas selon le régime de la réponse, en effet :
 De plus, selon le type de sollicitation on parle de :
 %-------------------------------------------------------------------------------
 \begin{itemize}
-	\item l'\textbf{erreur indicielle}\index{Precision@Précision!erreur indicielle (de position)} ou l'erreur de position, qui est 
+	\item l'\textbf{erreur indicielle}\index{Precision@Précision!erreur indicielle
+	(de position)} ou l'erreur de position, qui est 
 		  l'erreur statique de la réponse indicielle;
-	\item l'\textbf{erreur de poursuite}\index{Precision@Précision!erreur de poursuite (de vitesse)} ou erreur de vitesse, qui est 
+	\item l'\textbf{erreur de poursuite}\index{Precision@Précision!erreur de
+	poursuite (de vitesse)} ou erreur de vitesse, qui est 
 		  l'erreur statique de la réponse à une rampe;
-	\item l'\textbf{erreur en accélération}\index{Precision@Précision!erreur en acceleration@erreur en accélération}, qui est l'erreur statique 
+	\item l'\textbf{erreur en accélération}\index{Precision@Précision!erreur en
+	acceleration@erreur en accélération}, qui est l'erreur statique 
 		  de la réponse à une parabole.
 \end{itemize}
 %-------------------------------------------------------------------------------
@@ -414,7 +418,8 @@ temporelle globale de ce système (cf.~\cref{fig-pert2}).
     \includegraphics[width=\textwidth]{pert2_data-chap_perf.pdf}
     \caption{Effet de la perturbation sur la réponse temporelle dans le cas
              où l'intégrateur est en amont de la perturbation. La simulation
-             de la réponse temporelle est obtenue pour les paramètres suivants : 
+             de la réponse temporelle est obtenue pour les paramètres suivants
+             : 
              $E_0=1$, $P_0=0.5$ et $\tau=15$\label{fig-pert2}}
 \end{figure}
 %-------------------------------------------------------------------------------
@@ -443,7 +448,8 @@ de performance.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Dans la pratique, on caractérise la rapidité d'une réponse temporelle par 
-l'intermédiaire de deux valeurs : $t_{5\%}$ le \textbf{temps de réponse à 5\%}\index{Temps de reponse a 5@Temps de réponse à 5\%}
+l'intermédiaire de deux valeurs : $t_{5\%}$ le \textbf{temps de réponse à
+5\%}\index{Temps de reponse a 5@Temps de réponse à 5\%}
 et $t_m$ le \textbf{temps de montée}\index{Temps de montee@Temps de montée}. 
 On rappel ici les définitions de ces deux temps ainsi que 
 les résultats obtenues au~\cref{chap-model} pour les systèmes modèles.
@@ -691,7 +697,8 @@ fréquence donnant un lieu à un gain de -x\si{\dB} est appelée la bande
 passante à -x\si{\dB}.
 Nous avons montré au~\cref{chap-repfreq} que la pulsation de coupure $\omega_c$
 d'un système du premier ordre donne lieu à un gain de -3\si{\dB} 
-(par rapport au gain statique). Cette bande passante\index{Bande passante} à -3\si{\dB} permet 
+(par rapport au gain statique). Cette bande passante\index{Bande passante} à
+-3\si{\dB} permet 
 de quantifier les fréquences pour lesquelles le gain de la réponse harmonique 
 n'est pas grandement modifié. 
 %-------------------------------------------------------------------------------

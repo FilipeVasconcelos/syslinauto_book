@@ -579,13 +579,8 @@ où $H_2(p)$ est une fonction de transfert d'un SLCI d'entrée $X(p)$
 et de sortie $S(p)$.
 %-------------------------------------------------------------------------------
 \begin{center}
-\begin{tikzpicture}
-    \sbEntree{E}
-    \sbBloc[3]{H2}{$H_2(p)=\dfrac{(p+30)}{(p^2+110p+1000)}$}{E}
-        \sbRelier[$X(p)$]{E}{H2}
-    \sbSortie[3]{S}{H2}
-        \sbRelier[$S(p)$]{H2}{S}
-\end{tikzpicture}
+    \includegraphics
+    {schema_h2-exercices_corriges-chap_slci.pdf}
 \end{center}
 %-------------------------------------------------------------------------------
 La seconde équation différentielle, dans le domaine de Laplace, donne :
@@ -607,28 +602,17 @@ où $H_1(p)$ est une fonction de transfert d'un SLCI d'entrée $E(p)$
 et de sortie $X(p)$ :
 %-------------------------------------------------------------------------------
 \begin{center}
-\begin{tikzpicture}
-    \sbEntree{E}
-    \sbBloc[3]{H1}{$H_1(p)=\dfrac{K}{(p+1)}$}{E}
-        \sbRelier[$E(p)$]{E}{H1}
-    \sbSortie[3]{S}{H1}
-        \sbRelier[$X(p)$]{H1}{S}
-\end{tikzpicture}
+    \includegraphics
+    {schema_h1-exercices_corriges-chap_slci.pdf}
 \end{center}
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{\textbf{Tracer le schéma fonctionnel complet du système.}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-------------------------------------------------------------------------------
 \begin{center}
-\begin{tikzpicture}
-    \sbEntree{E}
-    \sbBloc[3]{H1}{$H_1(p)$}{E}
-    \sbRelier[$E(p)$]{E}{H1}
-    \sbBloc[3]{H2}{$H_2(p)$}{H1}
-    \sbRelier[$X(p)$]{H1}{H2}
-    \sbSortie[3]{S}{H2}
-    \sbRelier[$S(p)$]{H2}{S}
-\end{tikzpicture}
+    \includegraphics
+    {schema_h1_h2-exercices_corriges-chap_slci.pdf}
 \end{center}
 %-------------------------------------------------------------------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -642,13 +626,8 @@ On a alors une expression de la forme $S(p) =H(p) E(p)$,
 avec $H(p)=H_2(p) H_1(p)=\dfrac{K(p+30)}{(p^2+110p+1000)(p+1)}$
 %-------------------------------------------------------------------------------
 \begin{center}
-\begin{tikzpicture}
-\sbEntree{E}
-\sbBloc[3]{H1}{$H(p)=H_2(p) H_1(p)$}{E}
-\sbRelier[$E(p)$]{E}{H1}
-\sbSortie[3]{S}{H1}
-\sbRelier[$S(p)$]{H1}{S}
-\end{tikzpicture}
+    \includegraphics
+    {schema_h-exercices_corriges-chap_slci.pdf}
 \end{center}
 %-------------------------------------------------------------------------------
 On sollicite le système avec un échelon $e(t)=E_0 u(t)$.
@@ -730,30 +709,8 @@ on vérifie que $s(+\infty)=\dfrac{3}{100}KE_0$, $s(0)=0$ et
 $\left.\devi{s(t)}{}\right|_{t=0}=0$
 %-------------------------------------------------------------------------------
 \begin{center}
-    \begin{tikzpicture}
-        \begin{axis}[
-        scaled y ticks = false,
-        height=5cm,
-        width=9cm,
-        axis x line=center,
-        axis y line=center,
-        xmin=-0.5,
-        xmax=5,
-        ymin=-0.01,
-        ymax=0.04,
-        xlabel={$t$},
-        ylabel={$s(t)$},
-        xlabel style={below right},
-        ylabel style={left},
-        yticklabels={0,$\dfrac{3}{100}KE_0$},
-        ytick={0,0.03},
-        y tick label style={anchor=east}
-        ]
-
-        \addplot [very thick,color=blue,domain=0:10, samples=501]
-        {3/100-29/891*exp(-x)+1/405*exp(-10*x)+7/89100*exp(-100*x)};
-        \end{axis}
-    \end{tikzpicture}
+    \includegraphics
+    {reponse_echelon-exercices_corriges-chap_slci.pdf}
 \end{center}
 %-------------------------------------------------------------------------------
 \newpage
@@ -786,31 +743,8 @@ s(t) = \laplacei{S(p)}=e^{-t}-e^{-2t}+2e^{-2t}=e^{-t}+e^{-2t}
 \]
 %-------------------------------------------------------------------------------
 \begin{center}
-    \begin{tikzpicture}
-    \begin{axis}
-    [   scaled y ticks = false,
-        height=5cm,
-        width=10cm,
-        axis x line=center,
-        axis y line=center,
-        xmin=-0.5,
-        xmax=3.1,
-        ymin=-0.01,
-        ymax=3.0,
-        xlabel={$t$},
-        ylabel={$s(t)$},
-        xlabel style={below right},
-        ylabel style={left},
-        yticklabels={0,$s(0)=2$},
-        ytick={0,2.0},
-        xtick={0,1,2,3},
-        xticklabels={0,1,2,3},
-        y tick label style={anchor=east}
-    ]
-    \addplot [signalb,domain=0:10 ] {exp(-x)+exp(-2*x)};
-    \addplot [envelop,domain=0:10] {exp(-x)};
-    \end{axis}
-    \end{tikzpicture}
+    \includegraphics
+    {reponse_q1-exercices_corriges-chap_slci.pdf}
 \end{center}
 %-------------------------------------------------------------------------------
 \newpage
@@ -845,31 +779,8 @@ s(t) = \laplacei{S(p)}=e^{-2t}-e^{-3t}
 \]
 %-------------------------------------------------------------------------------
 \begin{center}
-    \begin{tikzpicture}
-        \begin{axis}[
-        scaled y ticks = false,
-        height=5cm,
-        width=9cm,
-        axis x line=center,
-        axis y line=center,
-        xmin=-0.5,
-        xmax=3.0,
-        ymin=-0.01,
-        ymax=0.2,
-        xlabel={$t$},
-        ylabel={$s(t)$},
-        xlabel style={below right},
-        ylabel style={left},
-        yticklabels={0},
-        ytick={0},
-        y tick label style={anchor=east}
-        ]
-        \addplot [very thick,color=blue,domain=0:10, samples=501]
-        {exp(-2*x)-exp(-3*x)};
-        \addplot [very thick,color=black,domain=0:10, samples=501]
-        {exp(-3*x)};
-        \end{axis}
-    \end{tikzpicture}
+    \includegraphics
+    {reponse_q2-exercices_corriges-chap_slci.pdf}
 \end{center}
 %-------------------------------------------------------------------------------
 \newpage
@@ -924,33 +835,8 @@ s(t) = \laplacei{S(p)}= -e^{-t}+te^{-t}+e^{-2t} = (t-1)e^{-t}+e^{-2t}
 \]
 %-------------------------------------------------------------------------------
 \begin{center}
-    \begin{tikzpicture}
-        \begin{axis}[
-        scaled y ticks = false,
-        height=5cm,
-        width=9cm,
-        axis x line=middle,
-        axis y line=middle,
-        xmin=-0.5,
-        xmax=10.2,
-        ymin=-0.01,
-        ymax=0.2,
-        xlabel={$t$},
-        ylabel={$s(t)$},
-        xlabel style={below right},
-        ylabel style={left},
-        yticklabels={0},
-        ytick={0},
-        xtick={0,2,4,6,8},
-        xticklabels={0,2,4,6,8},
-        y tick label style={anchor=east}
-        ]
-        \addplot[very thick,color=blue,domain=0:10 , samples=501]
-        {(x-1)*exp(-x)+exp(-2*x)};
-        \addplot[very thick,color=black,domain=0:10, samples=501]
-        {exp(-2*x)};
-        \end{axis}
-    \end{tikzpicture}
+    \includegraphics
+    {reponse_q3-exercices_corriges-chap_slci.pdf}
 \end{center}
 %-------------------------------------------------------------------------------
 \newpage
@@ -1021,32 +907,8 @@ s(t) = \laplacei{S(p)}=
 \]
 %-------------------------------------------------------------------------------
 \begin{center}
-    \begin{tikzpicture}
-        \begin{axis}[
-        scaled y ticks = false,
-        height=5cm,
-        width=9cm,
-        axis x line=center,
-        axis y line=center,
-        xmin=-0.5,
-        xmax=20.0,
-        ymin=0.0,
-        ymax=1.5,
-        xlabel={$t$},
-        ylabel={$s(t)$},
-        xlabel style={below right},
-        ylabel style={left},
-        yticklabels={0,$s(\infty)=1$},
-        xticklabels={0,4,8,12,16},
-        ytick={0,1.0},
-        xtick={0,4,8,12,16},
-        y tick label style={anchor=east}
-        ]
-        \addplot [very thick,color=blue,domain=0:20, samples=201]
-        {1-exp(-x/2)*cos(sqrt(3)/2*x)-(1/sqrt(3))*exp(-x/2)*sin(sqrt(3)/2*x)};
-        \addplot [very thick,color=black,domain=0:20, samples=11]{1};
-        \end{axis}
-    \end{tikzpicture}
+    \includegraphics
+    {reponse_q4-exercices_corriges-chap_slci.pdf}
 \end{center}
 %-------------------------------------------------------------------------------
 

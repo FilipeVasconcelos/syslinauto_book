@@ -27,7 +27,8 @@ ces blocs de base pour élaborer un correcteur PID:
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{parallèle}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Correcteur!Proportionnel Integral Derive (PID)@Proportionnel Intégral Dérivé (PID)!parallele@parallèle}
+\index{Correcteur!Proportionnel Integral Derive (PID)@Proportionnel Intégral
+Dérivé (PID)!parallele@parallèle}
 Un PID en parallèle est la structure du correcteur la plus évidente, en effet
 on combine directement la commande de
 %-------------------------------------------------------------------------------
@@ -49,7 +50,8 @@ l'écart
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{série}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Correcteur!Proportionnel Integral Derive (PID)@Proportionnel Intégral Dérivé (PID)!serie@série}
+\index{Correcteur!Proportionnel Integral Derive (PID)@Proportionnel Intégral
+Dérivé (PID)!serie@série}
 %-------------------------------------------------------------------------------
 \begin{center}
     \includegraphics[width=0.8\textwidth]{pid_serie_annexe_pid.pdf}
@@ -72,7 +74,8 @@ l'écart
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \paragraph{mixte}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\index{Correcteur!Proportionnel Integral Derive (PID)@Proportionnel Intégral Dérivé (PID)!mixte}
+\index{Correcteur!Proportionnel Integral Derive (PID)@Proportionnel Intégral
+Dérivé (PID)!mixte}
 %-------------------------------------------------------------------------------
 \begin{center}
     \includegraphics[width=0.7\textwidth]{pid_mixte_annexe_pid.pdf}
@@ -121,13 +124,17 @@ Il est possible d'exprimer des relations de passage entre ces trois structures :
 \end{cases}
 \begin{cases}
 k_p^{(2)}=
-\dfrac{k_p^{(1)}}{2}\left(1+\sqrt{1-4\dfrac{\tau_d^{(1)}}{\tau_i^{(1)}(k_p^{(1)})^2}}\right)
+\dfrac{k_p^{(1)}}{2}\left(1+\sqrt{1-4
+    \dfrac{\tau_d^{(1)}}{\tau_i^{(1)}(k_p^{(1)})^2}}\right)
 \\[1.2em]
 
 \tau_i^{(2)} = 
-\dfrac{\tau_i^{(1)}k_p^{(1)}}{2}\left(1+\sqrt{1-4\dfrac{\tau_d^{(1)}}{\tau_i^{(1)}(k_p^{(1)})^2}}\right)\\[1.2em]
+\dfrac{\tau_i^{(1)}k_p^{(1)}}{2}\left(1+\sqrt{1-4
+    \dfrac{\tau_d^{(1)}}{\tau_i^{(1)}(k_p^{(1)})^2}}\right)\\[1.2em]
 
-\tau_d^{(2)} = \dfrac{2\tau_d^{(1)}}{k_p^{(1)}\left(1+\sqrt{1-4\dfrac{\tau_d^{(1)}}{\tau_i^{(1)}(k_p^{(1)})^2}}\right)}
+\tau_d^{(2)} =
+\dfrac{2\tau_d^{(1)}}{k_p^{(1)}\left(1+\sqrt{1-4
+    \dfrac{\tau_d^{(1)}}{\tau_i^{(1)}(k_p^{(1)})^2}}\right)}
 \end{cases}
 \]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -141,11 +148,14 @@ k_p^{(2)}=
     \tau_d^{(3)}=\dfrac{\tau_i^{(2)}\tau_d^{(2)}}{\tau_i^{(2)}+\tau_d^{(2)}}
 \end{cases}
 \begin{cases}
-    \tau_i^{(2)}=\dfrac{\tau_i^{(3)}}{2}\left(1+\sqrt{1-4\dfrac{\tau_d^{(3)}}{\tau_i^{(3)}}}\right)\\[1.2em]
-    \tau_d^{(2)}=\dfrac{\tau_i^{(3)}}{2}\left(1-\sqrt{1-4\dfrac{\tau_d^{(3)}}{\tau_i^{(3)}}}\right)\\[1.2em]
+    \tau_i^{(2)}=\dfrac{\tau_i^{(3)}}{2}\left(1+\sqrt{1-4
+        \dfrac{\tau_d^{(3)}}{\tau_i^{(3)}}}\right)\\[1.2em]
+    \tau_d^{(2)}=\dfrac{\tau_i^{(3)}}{2}\left(1-\sqrt{1-4
+        \dfrac{\tau_d^{(3)}}{\tau_i^{(3)}}}\right)\\[1.2em]
     k_p^{(2)}=k_p^{(3)}\dfrac{\tau_i^{(2)}}{\tau_i^{(3)}}
 \end{cases}
 \]
 Les paramètres $\tau_i^{(2)}$ et $\tau_d^{(2)}$ sont les racines de 
 $x^2-\tau_i^{(3)}x+\tau_i^{(3)}\tau_d^{(3)}=0$ : le passage de la structure 
-mixte à la structure série n'est possible que si $\tau_i^{(3)}\geq4\tau_d^{(3)}$.
+mixte à la structure série n'est possible que si
+$\tau_i^{(3)}\geq4\tau_d^{(3)}$.
