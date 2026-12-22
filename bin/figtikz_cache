@@ -1,0 +1,37 @@
+#!/bin/bash
+# Cache incrémental des figures TikZ (utilisé par la CI).
+#
+# Chaque figtikz/X.pdf est accompagné de figtikz/X.sha, empreinte de sa
+# source tikz/X.tex et des fichiers de données qu'elle lit (.dat, .csv).
+#   bin/figtikz_cache check : après restauration d'un cache, rend « à jour »
+#       pour make (touch) les PDF dont l'empreinte correspond encore ; make
+#       ne recompile alors que les figures modifiées ou nouvelles.
+#   bin/figtikz_cache save  : écrit l'empreinte de chaque PDF compilé.
+# Le préambule et le dépôt texmf font partie de la clé du cache : s'ils
+# changent, toutes les figures sont recompilées.
+cd "$(dirname "$0")/.." || exit 1
+empreinte() {
+    local src=$1 data
+    data=$(grep -oE '\{[^{}]+\.(dat|csv)\}' "$src" | tr -d '{}' | sort -u)
+    cat "$src" $data 2>/dev/null | sha256sum | cut -d' ' -f1
+}
+case $1 in
+    check)
+        ok=0; total=0
+        for src in tikz/*.tex; do
+            b=figtikz/$(basename "$src" .tex)
+            total=$((total+1))
+            if [ -f "$b.pdf" ] && [ -f "$b.sha" ] &&
+               [ "$(cat "$b.sha")" = "$(empreinte "$src")" ]; then
+                touch "$b.pdf"; ok=$((ok+1))
+            fi
+        done
+        echo "figures à jour : $ok / $total ; à compiler : $((total-ok))" ;;
+    save)
+        for src in tikz/*.tex; do
+            b=figtikz/$(basename "$src" .tex)
+            [ -f "$b.pdf" ] && empreinte "$src" > "$b.sha"
+        done ;;
+    *)
+        echo "usage : $0 check|save"; exit 1 ;;
+esac

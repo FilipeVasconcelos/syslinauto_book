@@ -2,51 +2,71 @@
 # Échoue si une référence est indéfinie, un label dupliqué ou si bibtex signale une erreur.
 name: PDF
 
-# Lancée sur les PR (pas quand seuls des fichiers de documentation changent).
-# Sur master, elle ne tourne que si les figures TikZ, le préambule ou ce fichier
-# changent, et seulement pour remplir le cache des figures (les caches d'une PR
-# ne sont pas visibles des autres PR, ceux de master le sont). Lancement manuel
-# possible (Run workflow).
+# Lancée sur les PR et sur master seulement si un fichier lu par le livre
+# change. Sur master, elle remplit aussi les caches (figures, build/) que
+# les PR réutilisent : les caches d'une PR ne sont pas visibles des autres
+# PR, ceux de master le sont. Lancement manuel possible (Run workflow).
 on:
   push:
     branches: [master]
     paths:
+      - 'tex/**'
       - 'tikz/**'
+      - 'fig/**'
       - 'preamble/**'
+      - 're/**'
+      - 'codes/**'
+      - 'scilab/**'
+      - 'notebook/nbconvert.tex'
+      - 'syslinauto.tex'
+      - 'syslinauto.bib'
+      - 'latexmkrc'
+      - 'makefile'
       - 'makefile_standalone'
+      - 'bin/figtikz_cache'
       - '.github/workflows/pdf.yml'
   pull_request:
-    paths-ignore:
-      - '**.md'
-      - 'README*'
-      - 'TODO*'
-      - '.gitignore'
+    paths:
+      - 'tex/**'
+      - 'tikz/**'
+      - 'fig/**'
+      - 'preamble/**'
+      - 're/**'
+      - 'codes/**'
+      - 'scilab/**'
+      - 'notebook/nbconvert.tex'
+      - 'syslinauto.tex'
+      - 'syslinauto.bib'
+      - 'latexmkrc'
+      - 'makefile'
+      - 'makefile_standalone'
+      - 'bin/figtikz_cache'
+      - '.github/workflows/pdf.yml'
   workflow_dispatch:
+
+# Un nouveau push annule l'exécution en cours de la même PR (ou branche).
+concurrency:
+  group: pdf-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   pdf:
     runs-on: ubuntu-24.04
+    # TeX Live 2025 complet, déjà installé (même version qu'en local)
+    container: texlive/texlive:TL2025-historic
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-
-      # Les paquets .deb téléchargés sont gardés en cache : apt ne les retélécharge pas.
-      - name: Cache apt
-        uses: actions/cache@v4
-        with:
-          path: ~/apt-archives
-          key: apt-ubuntu-24.04-texlive-v1
-
-      - name: TeX Live et Pygments
+      # outils absents de l'image TeX Live, installés seulement si besoin
+      - name: Outils (git, make, python3)
         run: |
-          sudo mkdir -p ~/apt-archives && sudo cp -n ~/apt-archives/*.deb /var/cache/apt/archives/ 2>/dev/null || true
-          sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
-            -o Dpkg::Options::=--force-unsafe-io -o APT::Keep-Downloaded-Packages=true \
-            texlive-latex-extra texlive-science texlive-lang-french texlive-pictures \
-            texlive-fonts-extra texlive-font-utils texlive-bibtex-extra python3-pygments ghostscript make
-          sudo cp -n /var/cache/apt/archives/*.deb ~/apt-archives/ 2>/dev/null || true
-          sudo chown -R "$USER" ~/apt-archives
+          missing=""
+          for t in git make python3; do command -v $t >/dev/null || missing="$missing $t"; done
+          if [ -n "$missing" ]; then
+            apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq $missing
+          fi
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - uses: actions/checkout@v4
 
       - name: Packages locaux (preamble/ et FilipeVasconcelos/texmf)
         run: |
@@ -57,37 +77,44 @@ jobs:
           cp preamble/*.sty "$d"
           kpsewhich tikzfmv.sty tcoloresme.sty
 
-      # Les 422 figures ne sont recompilées que si leurs sources, le préambule
-      # ou le dépôt texmf ont changé.
+      # Figures : on restaure le cache le plus récent compatible (même texmf,
+      # même préambule) et seules les figures dont la source a changé sont
+      # recompilées (bin/figtikz_cache).
       - name: Version de texmf
         id: texmf
         run: echo "sha=$(git -C /tmp/texmf-fmv rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Cache des figures TikZ
-        id: tikz
         uses: actions/cache@v4
         with:
-          path: figtikz/*.pdf
-          key: tikz-${{ steps.texmf.outputs.sha }}-${{ hashFiles('tikz/**', 'preamble/**', 'makefile_standalone') }}
+          path: |
+            figtikz/*.pdf
+            figtikz/*.sha
+          key: tikz-v2-${{ steps.texmf.outputs.sha }}-${{ hashFiles('preamble/**', 'makefile_standalone') }}-${{ hashFiles('tikz/**') }}
+          restore-keys: tikz-v2-${{ steps.texmf.outputs.sha }}-${{ hashFiles('preamble/**', 'makefile_standalone') }}-
 
       - name: Figures TikZ
-        if: steps.tikz.outputs.cache-hit != 'true'
-        run: make -f makefile_standalone -j"$(nproc)"
+        run: |
+          bin/figtikz_cache check
+          make -f makefile_standalone -j"$(nproc)"
+          bin/figtikz_cache save
+
+      # build/ de la dernière exécution (aux, index, glossaires, cache minted) :
+      # latexmk ne refait que les passes nécessaires.
+      - name: Cache de build/
+        uses: actions/cache@v4
+        with:
+          path: build
+          key: build-v1-${{ github.run_id }}
+          restore-keys: build-v1-
 
       - name: Livre complet
-        if: github.event_name != 'push'
         run: |
           rm -f includeonly.local
-          mkdir -p build/tex
-          latex="pdflatex -shell-escape -interaction=nonstopmode -output-directory=build"
-          $latex syslinauto
-          make bibtex makeindex makeglossaries
-          $latex syslinauto
-          $latex syslinauto
+          latexmk
           cp build/syslinauto.pdf .
 
       - name: Contrôles
-        if: github.event_name != 'push'
         run: |
           status=0
           if grep -q "error message" build/syslinauto.blg; then
@@ -103,7 +130,7 @@ jobs:
           exit $status
 
       - uses: actions/upload-artifact@v4
-        if: always() && github.event_name != 'push'
+        if: always()
         with:
           name: syslinauto-pdf
           path: |
