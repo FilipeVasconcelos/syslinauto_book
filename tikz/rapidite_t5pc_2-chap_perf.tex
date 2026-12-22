@@ -1,3 +1,9 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 \pgfmathdeclarefunction{func}{1}{%
     \pgfmathparse{%
     1-((1./sqrt(1-#1*#1))*exp(-#1*x)*
@@ -13,7 +19,9 @@
     \pgfmathsetmacro{\a}{0.48}               % amortissement xi
     \pgfmathsetmacro{\tr}{5.2}               % temps de réponse à 5%
     \begin{axis}
-    [   axis line style = thick,
+    [   
+        grid=none,
+        axis line style = thick,
         axis x line=center,
         axis y line=center,
 	ticks=none,
@@ -40,3 +48,5 @@
     \draw[fill=col4,col4] (axis cs:\tr,\pc) circle[radius=1.5pt] ;
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

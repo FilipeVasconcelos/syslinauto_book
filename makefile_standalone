@@ -1,12 +1,12 @@
-TIKZ_SRC=$(wildcard tikz_standalone/*.tex)
-TIKZ_PDF=$(patsubst tikz_standalone/%.tex,figtikz/%.pdf,$(TIKZ_SRC))
+TIKZ_SRC=$(wildcard tikz/*.tex)
+TIKZ_PDF=$(patsubst tikz/%.tex,figtikz/%.pdf,$(TIKZ_SRC))
 
 LATEX=pdflatex
 LATEXFLAGS=-interaction=batchmode -halt-on-error
 
 all: $(TIKZ_PDF)
 
-figtikz/%.pdf: tikz_standalone/%.tex | figtikz
+figtikz/%.pdf: tikz/%.tex | figtikz
 	$(LATEX) $(LATEXFLAGS) -output-directory=figtikz $<
 
 figtikz:

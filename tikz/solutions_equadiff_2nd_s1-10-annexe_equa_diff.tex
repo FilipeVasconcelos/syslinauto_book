@@ -1,3 +1,11 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\usepackage{ifthen}
+\usepackage{amsmath,amssymb}
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
     \pgfmathsetmacro{\t}{10}             
     \begin{axis}
@@ -41,3 +49,5 @@
     \end{axis}
     \node[] at (4.8,1.2) {$\dfrac{d}{c}$};
 \end{tikzpicture}
+
+\end{document}

@@ -1,3 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture} 
     \sbEntree{E1}
     \sbBloc[3]{B1}{$H_1$}{E1}
@@ -10,3 +17,5 @@
     \sbRelier[$S$]{B3}{S1}
     \node at (B2|-0,-1.5) {\LARGE$\equiv$};
 \end{tikzpicture}
+
+\end{document}

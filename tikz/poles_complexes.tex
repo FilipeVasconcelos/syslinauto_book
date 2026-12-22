@@ -1,11 +1,18 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
     \coordinate (o)  at (0.0,0.0);
     \coordinate (p1) at (-1.0,1.0);
     \coordinate (p2) at (-1.0,-1.0);
     \coordinate (re) at (1.0,0);
     \draw[very thick,-latex] (0,-1.5) -- (0,2.0) coordinate (im2) 
-    node(im) [left]                                               {Im};
-    \draw[very thick,-latex] (-2.5,0) -- (1.0,0) node [below] {Re};
+	node(im) [left]                                               {$\Im{p}$};
+	\draw[very thick,-latex] (-2.5,0) -- (1.0,0) node [below] {$\Re{p}$};
     \draw[col1,very thick,dotted] (p1) -- (p2) 
     node[col1,midway,xshift=-1em,yshift=-0.8em] {$-\sigma$};
     \draw[very thick] (o) -- (p1);
@@ -30,3 +37,5 @@
 %         angle eccentricity=1.5] 
 %    {angle = p2--o--im};
 \end{tikzpicture}  
+
+\end{document}

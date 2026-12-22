@@ -1,8 +1,14 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
     \begin{axis}
     [   legend style={draw=none},
         axis line style = thick,
-        width=0.47\linewidth,
+        width=0.6\linewidth,
         xmin=0,
         xmax=10,
         ymin=0,
@@ -20,3 +26,5 @@
     \legend{$\tau=1$,$\tau=2$,$\tau=3$,$\tau=4$,$\tau=5$,$\tau=6$}
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

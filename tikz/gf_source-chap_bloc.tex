@@ -1,3 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
     \gfEntree{$E$}{E}
     \gfNoeud{$X_1$}[-][-0.7]{E}{X1}
@@ -10,3 +17,5 @@
     \gfRelierB[$R_2$][+]{X1}{S}
     \gfBoucleE[$R_3$][+][0.2][1.0]{X2}
 \end{tikzpicture}
+
+\end{document}

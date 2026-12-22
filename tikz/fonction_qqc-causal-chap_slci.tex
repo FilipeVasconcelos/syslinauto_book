@@ -1,6 +1,13 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}[baseline=0]
     \begin{axis}
     [
+        grid=none,
         name=ff,
         height=4cm,
         width=6cm,
@@ -26,6 +33,7 @@
     \node at (6,1.5) {\Large$\times u(t)=$};  
     \begin{axis}
     [
+        grid=none,
         at={(ff.south east)}, 
         xshift=3cm,
         height=4cm,
@@ -51,3 +59,5 @@
         \addplot[signalb,domain=0:2.9,samples=100]{2*x^3-1.6*x^2-1.4*x+0.7};
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

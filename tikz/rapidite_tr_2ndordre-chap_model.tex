@@ -1,3 +1,9 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
     \begin{axis}
     [   legend style={draw=none,font=\normalsize},
@@ -21,3 +27,5 @@
         \addplot[mark=none,vtb] table {python/tr.tab};
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

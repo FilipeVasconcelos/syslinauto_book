@@ -1,6 +1,16 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{siunitxfmv}
+
+\begin{document}
+
 \begin{tikzpicture}
     \begin{axis}
     [
+        grid=none,
         name=axx,
         ticks=none,
         axis line style = thick,
@@ -40,6 +50,7 @@
     \begin{axis}
     [
         at={(axx.below south west)},yshift=-0.2cm,anchor=north west,
+        grid=none,
         ticks=none,
         axis line style = thick,
         xmode=log,
@@ -75,3 +86,5 @@
     {$\omega_{0\text{dB}}$} -- + (0,-7.5cm) ;
     \draw[col4,dashed] ($(pt1)+(0.9,0)$)node[above]{$\omega_{0\text{dB}}$}--+(0,-7.5cm);
 \end{tikzpicture}
+
+\end{document}

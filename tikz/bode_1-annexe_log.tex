@@ -1,9 +1,16 @@
-\begin{tikzpicture}
+\documentclass[tikz,border={48pt 3pt 3pt 3pt}]{standalone}
+
+\input{preamble/tikz}
+\usepackage{siunitx}
+
+\begin{document}
+
+\begin{tikzpicture}[trim axis left]
 \begin{axis}
     [   ticklabel style = {font=\footnotesize},
-        width=0.9\textwidth,
-        height=0.22\textheight,
-        ylabel={Gain (dB)},
+        width=0.7\linewidth,
+	height=0.4\linewidth,
+    	ylabel={Gain (\si{\decibel})},
         xtick={1e-3,1e-2,1e-1,1,1e1,1e2,1e3}, 
         ytick={-60,-50,-40,-30,-20,-10,0,10}, 
         xticklabels={$10^{-3}$,$10^{-2}$,$10^{-1}$,$10^{0}$,$10^{1}$,$10^{2}$,$10^{3}$},
@@ -19,3 +26,5 @@
     \addplot[signalr,dashed,domain=1e0:1e3]  {-20*log10(x)};
 \end{axis}
 \end{tikzpicture}
+
+\end{document}

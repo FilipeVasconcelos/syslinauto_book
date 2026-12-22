@@ -1,3 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
     \coordinate (pt) at (0,-1);
     \sbEntree{E1}
@@ -7,3 +14,5 @@
     \sbRelier[$S$]{comp}{S}
     \draw[-latex,thick](comp|-0,-1.5)--(comp.south) node[midway,left]{$E_2$};
 \end{tikzpicture}
+
+\end{document}

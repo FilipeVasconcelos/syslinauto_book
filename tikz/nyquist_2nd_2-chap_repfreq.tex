@@ -1,3 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
         \pgfplotscreateplotcyclelist{mycolorlist}{%
             col1\\%
@@ -147,3 +154,5 @@
     \legend{$\xi=0.05$,,,,,,$\xi=0.07$,,,,,,$\xi=0.1$,,,,,,$\xi=0.2$,,,,,,} 
 \end{axis}
 \end{tikzpicture}
+
+\end{document}

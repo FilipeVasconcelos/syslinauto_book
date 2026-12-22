@@ -1,3 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
     \tikzstyle{marktmp}=[mark=x,ultra thick,only marks,mark size=7pt]
     \tikzstyle{thickdotted}=[ultra thick,dotted]
@@ -6,8 +13,8 @@
     \tikzstyle{fcolstab}=[fill=white!90!col1]
     \tikzstyle{fcolinstab}=[fill=white!90!black]
     \begin{axis}[ticks=none,
-        width=1.6\textheight,
-        height=\textwidth,
+        width=24cm,
+        height=18cm,
         %width=\linewidth,
         axis x line=center,
         axis y line=center,
@@ -205,3 +212,5 @@
         \end{tikzpicture}
     };
 \end{tikzpicture}
+
+\end{document}

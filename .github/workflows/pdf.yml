@@ -11,7 +11,7 @@ on:
   push:
     branches: [master]
     paths:
-      - 'tikz_standalone/**'
+      - 'tikz/**'
       - 'preamble/**'
       - 'makefile_standalone'
       - '.github/workflows/pdf.yml'
@@ -68,7 +68,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: figtikz/*.pdf
-          key: tikz-${{ steps.texmf.outputs.sha }}-${{ hashFiles('tikz_standalone/**', 'preamble/**', 'makefile_standalone') }}
+          key: tikz-${{ steps.texmf.outputs.sha }}-${{ hashFiles('tikz/**', 'preamble/**', 'makefile_standalone') }}
 
       - name: Figures TikZ
         if: steps.tikz.outputs.cache-hit != 'true'

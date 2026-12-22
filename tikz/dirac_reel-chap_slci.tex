@@ -1,6 +1,16 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+
+\usepackage{amsmath,amssymb}	
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
     \begin{axis}
-    [   ticks=none,
+    [   
+        grid=none,
+        ticks=none,
         axis line style = thick,
         height=5cm,
         width=5cm,
@@ -24,3 +34,5 @@
     \node[col1] at (axis cs:-0.5,2) {$\dfrac{1}{a}$};
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

@@ -1,9 +1,15 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}[shift={(5,0)}]
     \begin{axis}
     [   legend style={draw=none,font=\normalsize},
         legend pos=south east,
         axis line style = thick,
-        width=0.6\textwidth,
+        width=0.7\linewidth,
         xmin=0,
         xmax=0.9,
         ymin=0,
@@ -23,3 +29,5 @@
     \legend{$s(t)$,$-s_1(t)$,$s_2(t)$,$s_3(t)$}
     \end{axis}%
 \end{tikzpicture}
+
+\end{document}

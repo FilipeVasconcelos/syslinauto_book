@@ -1,3 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\usepackage{amsmath,amssymb}
+\input{preamble/tikz}
+
+\begin{document}
+
 \pgfmathdeclarefunction{func}{1}{%
     \pgfmathparse{%
     1-((1./sqrt(1-#1*#1))*exp(-#1*x)*
@@ -7,7 +14,9 @@
 
 \begin{tikzpicture}
     \begin{axis}
-    [   legend style={draw=none},
+    [   
+        grid=none,
+        legend style={draw=none},
         legend pos=outer north east,
         legend cell align={left},
         width=0.6\textwidth,
@@ -44,3 +53,5 @@
         (axis cs:19.5,0.95) ;
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

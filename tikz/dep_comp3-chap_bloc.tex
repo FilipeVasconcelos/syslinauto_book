@@ -1,3 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
     \begin{scope}[local bounding box=scope1]
         \sbEntree{E1}
@@ -25,3 +32,5 @@
         \draw[-latex](comp|-0,-1.5)--(comp.south)node[midway,left]{$X_2$};
     \end{scope}
 \end{tikzpicture}
+
+\end{document}

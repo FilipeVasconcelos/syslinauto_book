@@ -1,6 +1,14 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
 \begin{axis}
     [
+        grid=none,
     height=9cm,
     width=9cm,
     axis lines = center,
@@ -112,3 +120,5 @@
     \draw[col3,dashed] (-0.47,-0.5)--(-0.47,0);
 \end{axis}
 \end{tikzpicture}
+
+\end{document}

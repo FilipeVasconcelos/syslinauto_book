@@ -1,3 +1,9 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 % temps de montée à la valeur finale
 \pgfmathdeclarefunction{func2}{1}{%
     \pgfmathparse{%
@@ -28,3 +34,5 @@
         \addplot[vtr,domain=0.1:1,samples=500]   {func2(x)};
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

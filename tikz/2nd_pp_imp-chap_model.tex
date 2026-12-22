@@ -1,3 +1,9 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 \pgfmathdeclarefunction{func}{1}{%
     \pgfmathparse{%
     ((1./sqrt(1-#1*#1))*exp(-#1*x)*
@@ -33,3 +39,5 @@
     }
     \end{axis}
 \end{tikzpicture}
+
+\end{document}

@@ -1,6 +1,15 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
 \begin{axis}
-    [   height=6.5cm,
+    [   
+        grid=none,
+        height=6.5cm,
         width=0.45\linewidth,
         axis lines = center,
         ticks=none,
@@ -45,3 +54,5 @@
              ({x*sin(deg(x))},{x*cos(deg(x))});
 \end{axis}
 \end{tikzpicture}%
+
+\end{document}

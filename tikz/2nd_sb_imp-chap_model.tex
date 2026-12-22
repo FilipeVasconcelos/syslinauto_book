@@ -1,3 +1,11 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\usepackage{amsmath,amssymb}
+\input{preamble/tikz}
+\input{preamble/fmv}
+
+\begin{document}
+
 \begin{tikzpicture}
     \sbEntree{E}
     \sbBloc[3]{H1}{$\dfrac{K_1}{1+\tau_1 p}$}{E}
@@ -7,3 +15,5 @@
     \sbSortie[3]{S}{H2}
     \sbRelier[$S(p)$]{H2}{S}
 \end{tikzpicture}
+
+\end{document}

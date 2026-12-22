@@ -1,6 +1,13 @@
+\documentclass[tikz,border=3pt]{standalone}
+
+\input{preamble/tikz}
+
+\begin{document}
+
 \begin{tikzpicture}
     \begin{axis}
     [
+        grid=none,
         height=4cm,
         width=9cm,
         axis x line=center,
@@ -28,3 +35,5 @@
         \draw[signalb] (axis cs:2,1) -- (axis cs:2,0);
     \end{axis}
 \end{tikzpicture}
+
+\end{document}
