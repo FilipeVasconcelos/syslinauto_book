@@ -38,10 +38,11 @@ echo '\includeonly{tex/annexe_des}' > includeonly.local   # supprimer le fichier
 ```
 make full    # figures TikZ, PDF, bibliographie, index, glossaires, puis 2 passes
 make pdf     # compile le PDF (une passe)
-make clean   # supprime les fichiers auxiliaires
+make clean   # supprime le dossier build/
 ```
 
 La compilation utilise `pdflatex -shell-escape` (nécessaire à `minted`). 
+Les fichiers auxiliaires (`.aux`, `.log`, `.toc`, index, glossaires, `_minted`…) sont écrits dans le dossier `build/` (ignoré par git) ; seul `syslinauto.pdf` est copié à la racine.
 Le dossier `figtikz/` est généré par `make standalone` à partir de plus de 400 figures : la première compilation est très longue.
 
 

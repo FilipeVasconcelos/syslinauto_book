@@ -1,26 +1,35 @@
-.SUFFIXES: .tex .aux .bib
-.PHONY: standalone pdf
+.PHONY: standalone pdf full bibtex makeindex makeglossaries clean cleanfig mrproper
 mainfile=syslinauto
+# Tous les fichiers produits par la compilation (aux, log, toc, mtc, idx, gls,
+# _minted...) vont dans $(BUILD) ; seul le PDF final est copié à la racine.
+BUILD=build
+LATEX=pdflatex -shell-escape -output-directory=$(BUILD)
 
-pdf: standalone
-	pdflatex -shell-escape ${mainfile}  
+pdf: standalone | $(BUILD)/tex
+	$(LATEX) $(mainfile)
+	cp $(BUILD)/$(mainfile).pdf .
+
+# Les .aux des fichiers \include{tex/...} sont écrits dans $(BUILD)/tex/
+$(BUILD)/tex:
+	mkdir -p $@
+
 bibtex:
-	bibtex ${mainfile} ||true
+	cd $(BUILD) && BIBINPUTS=..: bibtex $(mainfile) || true
 makeindex:
-	makeindex ${mainfile}
+	cd $(BUILD) && makeindex $(mainfile)
 makeglossaries:
-	makeglossaries ${mainfile}
+	makeglossaries -d $(BUILD) $(mainfile)
 
 standalone:
 	$(MAKE) -f makefile_standalone
-	
-full: standalone pdf bibtex makeindex makeglossaries
-	pdflatex -shell-escape ${mainfile}  
-	pdflatex -shell-escape ${mainfile}  
+
+full: pdf bibtex makeindex makeglossaries
+	$(LATEX) $(mainfile)
+	$(LATEX) $(mainfile)
+	cp $(BUILD)/$(mainfile).pdf .
 
 clean:
-	rm -f *.log *.auxlock *.ind *.ist   *.aux *.out *.bbl *.blg *.mtc* *.toc *.maf *.idx *.gls *.ilg *.glo *.glg *.acn *.acr     *.alg *.gl*-* *.slg *.slo *.sls tex/*.aux
-cleanfig: 
+	rm -rf $(BUILD)
+cleanfig:
 	rm -f figtikz/*.dpth figtikz/*.glo figtikz/*.glo-abr figtikz/*.idx figtikz/*.ist figtikz/*.log figtikz/*.mtc figtikz/*.mtc0 figtikz/*.slo figtikz/*.maf     figtikz/*.ilg figtikz/*.ind figtikz/*.acn figtikz/*.dep figtikz/*.mw
 mrproper: clean cleanfig
-

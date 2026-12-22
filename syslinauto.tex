@@ -86,7 +86,8 @@
 \usepackage{afterpage}
 \usepackage{eso-pic}              %\AddToShipoutPicture  
 \usepackage{calc}                
-\usepackage{imakeidx}
+% noautomatic : makeindex est lancé par le makefile, dans build/
+\usepackage[noautomatic]{imakeidx}
 \makeindex[columnsep=20pt,columnseprule]
 \usepackage{hyperref}
 \hypersetup{
@@ -272,6 +273,11 @@
 %MINTED 
 \usepackage{morewrites}
 \usepackage{minted}
+% Compilation avec -output-directory=build (cf. makefile) : minted v3 trouve
+% seul le dossier de sortie, minted v2 (TeX Live <= 2023) doit le connaître.
+\makeatletter
+\@ifpackagelater{minted}{2024/01/01}{}{\def\minted@outputdir{build/}}
+\makeatother
 \usepackage{mintedscilabfmv}
 \setminted[python]{%
     framesep=1mm,
