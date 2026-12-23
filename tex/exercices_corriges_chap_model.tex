@@ -26,12 +26,17 @@ $\omega_0$ et écrire la fonction de transfert.}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \`A partir du dépassement : 
 \[
-\xi=\dfrac{\ln{D}}{\sqrt{\pi^2+(\ln{D})^2}}\sim0.35 
+\xi=\dfrac{-\ln{D}}{\sqrt{\pi^2+(\ln{D})^2}}\sim0.35 
 \]
 \`A partir du temps du premier dépassement :
 $t_1\sim\SI{3.35}{\second}$
 \[
-\omega_0=\dfrac{\pi}{t_1\sqrt{1-\xi^2}}\sim\SI{1}{\radian\per\sec} 
+\omega_0=\dfrac{\pi}{t_1\sqrt{1-\xi^2}}\sim\SI{1}{\radian\per\second} 
+\]
+La fonction de transfert s'écrit donc :
+\[
+H(p)=\dfrac{K\omega_0^2}{p^2+2\xi\omega_0p+\omega_0^2}
+    \sim\dfrac{1.5}{p^2+0.7p+1}
 \]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{\textbf{Calculer les pôles du système et les placer les sur une cartes
@@ -149,8 +154,8 @@ par le bloc suivant :
     [width=0.4\textwidth]{sb_chute_libre-exercices_corriges-chap_model.pdf}
 \end{center}
 %-------------------------------------------------------------------------------
-C'est à dire que l'entrée correspond à la constante gravitationnelle auquel 
-on multiplie la fonction échelon. L'expérience commence quand
+C'est à dire que l'entrée correspond à l'accélération de la pesanteur $g$ 
+multipliée par la fonction échelon. L'expérience commence quand
 \og on prend en compte la gravité\fg.
 La sortie est la vitesse que l'on cherche à déterminer.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -235,8 +240,8 @@ second ordre~\moyen}
 \end{itemize}
 %-------------------------------------------------------------------------------
 Il est possible de déterminer le coefficient d'amortissement $\xi$ et la 
-pulsation propre $\omega_0$ à l'aide des abaques correspondant a
-ux~\cref{fig-2nd_depassement_2,fig-2nd_temps_reponse} vus précédemment
+pulsation propre $\omega_0$ à l'aide des abaques correspondant 
+aux~\cref{fig-2nd_depassement_2,fig-2nd_temps_reponse} vus précédemment
 
 Notamment, à partir du dépassement, on cherche l'intersection avec la courbe
 pour déterminer $\xi$. Ci-dessous, on détermine une valeur de $\xi=0.59$
@@ -254,11 +259,11 @@ Par le calcul, il est possible d'établir $\xi$ en inversant la relation
     \xi=\sqrt{\dfrac{(\ln D)^2}{(\ln D)^2+\pi^2}}
 \end{align*}
 %-------------------------------------------------------------------------------
-Ce qui nous donne une valeur théorique de \SI{0.59115} comparable à la valeur
+Ce qui nous donne une valeur théorique de \num{0.59115} comparable à la valeur
 obtenue graphiquement.
 
 À partir de cette valeur $\xi$, nous pouvons lire une valeur du temps de réponse
-à 5\% réduit de 5.35.
+à 5\% réduit de 5.25.
 %-------------------------------------------------------------------------------
 \begin{center}
     \includegraphics
@@ -267,7 +272,13 @@ obtenue graphiquement.
 \end{center}
 %-------------------------------------------------------------------------------
 Ce qui nous donne une pulsation propre de 
-$\omega_0=\dfrac{5.35}{0.008}=\SI{668.75}{\radian\per\second}$.
+$\omega_0=\dfrac{5.25}{0.008}\sim\SI{656}{\radian\per\second}$.
+La sortie étant égale à l'entrée en régime permanent, le gain statique est 
+$K=1$. La fonction de transfert s'écrit donc :
+\[
+H(p)=\dfrac{\omega_0^2}{p^2+2\xi\omega_0p+\omega_0^2}
+    \sim\dfrac{4.31\cdot10^5}{p^2+776p+4.31\cdot10^5}
+\]
 %-------------------------------------------------------------------------------
 Avec ces paramètres, il est possible de simuler la réponse temporelle pour 
 vérifier que les propriétés attendues sont bien présentes.
@@ -306,16 +317,22 @@ par :
 \[
     s(t)=KE_0\left(1-e^{-t/\tau}\right)
 \]
-ici avec $K=15$,$\tau=0.5$ et $E_0=x$ :
+ici avec $K=15$, $\tau=0.5$ et $E_0=x$, pour $0\leq t\leq\SI{0.1}{\second}$ :
 \[
     s(t)=15x\left(1-e^{-2t}\right)
+\]
+Pour $t>\SI{0.1}{\second}$, l'entrée vaut 5 et la sortie évolue de $s(0.1)$ 
+vers $15\times5=75$ :
+\[
+    s(t)=75+\big(s(0.1)-75\big)e^{-2(t-0.1)}
+    \quad\text{avec}\quad s(0.1)=15x\left(1-e^{-0.2}\right)
 \]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question{Trouver $x$ pour qu'à $t=\SI{0.1}{\second}$ la réponse atteigne 
 sa valeur finale et ne la quitte pas}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-On cherche $x$ tel que $s(0.1)=75$, 75 étant la valeur du gain statique 
-par $E_0$ à partir de \SI{0.1}{\second}.
+On cherche $x$ tel que $s(0.1)=75$, 75 étant le produit du gain 
+statique par l'amplitude de l'entrée à partir de \SI{0.1}{\second}.
 De ce fait :
 \[
     x=\dfrac{5}{1-e^{-0.2}}\sim27.5832

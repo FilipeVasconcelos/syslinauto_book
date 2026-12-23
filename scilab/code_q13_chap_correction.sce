@@ -10,4 +10,5 @@ tau_i=1/(w0*tan(phi_i))
 Gi=1/(10^(db_1/20))
 ki=(Gi*tau_i*w0)/(sqrt(1+tau_i*w0*tau_i*w0))
 CPI=syslin('c',ki*(1+tau_i*p),tau_i*p) // FT du correcteur
+hbo_c_pi=hbo_nc*CPI                    // FTBO corrigée PI
 bode(hbo_c_pi,'rad')

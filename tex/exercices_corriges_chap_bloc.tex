@@ -50,7 +50,7 @@ ci-dessous
 \question{\textbf{Déterminer la fonction de transfert $H_P(p)$ 
 du schéma-bloc précédent.}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-Pour déterminer la fonction de transfert $H_E(p)$, il nous faut réduire le
+Pour déterminer la fonction de transfert $H_P(p)$, il nous faut réduire le
 schéma-bloc précédent.
 %-------------------------------------------------------------------------------
 \begin{center}
@@ -251,7 +251,8 @@ Notons que la tension $V_2(p)$ est donnée par :
 \question{\textbf{À partir de ce graphe et appliquant la règle de Mason, 
 déterminer la fonction de transfert global de ce système.}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-Le graphe de fluence présente deux boucles disjointes :
+Le graphe de fluence présente deux boucles non disjointes (elles ont en 
+commun les n\oe uds $I_2$ et $V_2$) :
 %-------------------------------------------------------------------------------
 \begin{itemize}
     \item $\{I_1\rightarrow I_2\rightarrow V_2\rightarrow I_1\}$ 
@@ -262,7 +263,7 @@ Le graphe de fluence présente deux boucles disjointes :
 %-------------------------------------------------------------------------------
 Le déterminant du graphe est donc donné par :
 \[
-    \Delta=1-B_1-B_2=\dfrac{R_1R_2C^2p^2+R_2Cp+R_1Cp}{R_1R_2C^2p^2}
+    \Delta=1-(B_1+B_2)=\dfrac{R_1R_2Cp+R_1+R_2}{R_1R_2Cp}
 \]
 
 Le graphe ne présente qu'un parcours ouvert :
@@ -304,7 +305,7 @@ la relation suivante :
     S=a\mathcal{I}\big(E+S\big)
 \]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\question{\textbf{Donner le rapport de l'entrée sur la sortie}}
+\question{\textbf{Donner le rapport de la sortie sur l'entrée}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Le rapport de la sortie sur l'entrée est donnée par
 \[
@@ -322,7 +323,7 @@ différentielle suivante:}}
 \[
     \dot{s}(t)=\dot{e}(t)+as(t)
 \]
-Il est plus d'intégrer l'équation différentielle avant de la représenter
+Il est plus simple d'intégrer l'équation différentielle avant de la représenter
 graphiquement. Ainsi, elle devient :
 \[
     s(t)=e(t)+a\int_{-\infty}^t s(\tau) \dd{\tau}
@@ -343,7 +344,7 @@ la relation suivante :
     S=E+a\mathcal{I}S
 \]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\question{\textbf{Donner le rapport de l'entrée sur la sortie}}
+\question{\textbf{Donner le rapport de la sortie sur l'entrée}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Le rapport de la sortie sur l'entrée est donnée par :
 \[
