@@ -57,8 +57,8 @@ Le dossier `figtikz/` est généré par `make standalone` à partir de plus de 4
  * Chapitre 3 - Modélisation des SLCI 
  * Chapitre 4 - Analyse fréquentielle 
  * Chapitre 5 - Asservissement Linéaire 
- * Chapitre 6 - Performances des systèmes 
- * Chapitre 7 - Stabilité des systèmes asservis 
+ * Chapitre 6 - Stabilité des systèmes asservis 
+ * Chapitre 7 - Performances des systèmes 
  * Chapitre 8 - Correction des systèmes asservis
  * Chapitre 9 - Représentation d'état 
 ### Annexes :
